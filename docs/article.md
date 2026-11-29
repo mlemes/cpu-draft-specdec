@@ -10,7 +10,7 @@ A large language model writes text one token at a time. A token is a word or a p
 
 Speculative decoding exploits this idle compute. A small, fast model guesses several tokens ahead, and the large model checks all of the guesses in a single pass. Checking five tokens costs almost the same as generating one, because the weights are read once either way. When the guesses are good, several tokens come out of each expensive pass.
 
-This project asks a hardware question on top of that idea. A desktop PC also has a CPU, which is usually idle during GPU inference. The CPU studied here, an AMD Ryzen 5 5500X3D, has an unusually large 96 MB last-level (L3) cache. A draft model whose working weights fit in that cache could run from on-chip memory at high speed without touching main memory. Can such a CPU-resident draft speed up the GPU-resident model? And can a draft small enough to fit be trained to guess well?
+This project asks a hardware question on top of that idea. A desktop PC also has a CPU, which is usually idle during GPU inference. The CPU studied here, an AMD Ryzen 5 5500X3D, has an unusually large 96 MB last-level cache. A draft model whose working weights fit in that cache could run from on-chip memory at high speed without touching main memory. Can such a CPU-resident draft speed up the GPU-resident model? And can a draft small enough to fit be trained to guess well?
 
 ## 2. Setup
 
@@ -18,15 +18,15 @@ This project asks a hardware question on top of that idea. A desktop PC also has
 |---|---|
 | Large model (the *target*) | Qwen3-8B, 4-bit quantized (Q4_K_M), on an RTX 3070 with 8 GB |
 | Small model (the *draft*) | Trained in this project; about 50 million parameters in its compute path, on the CPU |
-| CPU | Ryzen 5 5500X3D, 6 cores, 96 MB L3 cache |
+| CPU | Ryzen 5 5500X3D, 6 cores, 96 MB last-level cache |
 | Inference engine | llama.cpp |
 | Training | PyTorch on the same RTX 3070 |
 | Evaluation domains | General English text (Wikipedia), Portuguese financial text (minutes of the Brazilian central bank's monetary policy committee), and structured requests answered in JSON (JavaScript Object Notation, a text format with named fields, such as `{"status": "ok"}`) |
 
 ```mermaid
 flowchart LR
-  subgraph CPU["CPU: Ryzen 5 5500X3D, 96 MB L3 cache"]
-    D["Draft (student)<br/>weights read per token sized to stay in L3"]
+  subgraph CPU["CPU: Ryzen 5 5500X3D, 96 MB last-level cache"]
+    D["Draft (student)<br/>weights read per token sized to stay in that cache"]
   end
   subgraph GPU["GPU: RTX 3070, 8 GB"]
     T["Target: Qwen3-8B Q4_K_M<br/>about 5 GB of weights"]
@@ -35,7 +35,7 @@ flowchart LR
   T -- "accepted tokens + one token of its own" --> D
 ```
 
-*Figure 1. Where each model runs. Both run in one llama.cpp process; tokens and the target's output scores cross between CPU and GPU over PCIe.*
+*Figure 1. Where each model runs. Both run in one llama.cpp process; tokens and the target's output scores cross between CPU and GPU over the expansion bus.*
 
 All data is public. The financial minutes used for evaluation are later documents than the ones used for training, so the model never sees the evaluation text.
 
@@ -116,7 +116,7 @@ These two thresholds are the targets for the trained draft.
 
 ### 3.4 Why the CPU and why the cache matters
 
-A draft that fits in the L3 cache does not need main-memory bandwidth, which the CPU has far less of than the GPU. Two measurements anchor this:
+A draft that fits in the last-level cache does not need main-memory bandwidth, which the CPU has far less of than the GPU. Two measurements anchor this:
 
 - Before any training, a timing test with a block of about 56 MB of weights, the planned size of the draft, took 1.14 ms per token on three CPU cores, with only 3–5% of the touched bytes coming from main memory.
 - The same computation, with the cache allocation artificially restricted to 6 MB through the CPU's cache-partitioning feature, took 2.41 ms per token. Cache residency alone is worth a factor of 2.5.
@@ -194,7 +194,7 @@ A student can start from random weights or from a shrunk copy of an existing mod
 ```mermaid
 flowchart LR
   TXT["Training text<br/>about 25M tokens"] --> TEA["Teacher scoring<br/>Qwen3-8B on GPU<br/>top-32 probabilities, 4.5 GB"]
-  TEA --> TRN["Student training<br/>KL loss of section 5.2"]
+  TEA --> TRN["Student training<br/>Kullback–Leibler loss<br/>of section 5.2"]
   PRN["Pruned Qwen3-0.6B<br/>section 5.4"] --> TRN
   TRN --> EVA["Offline evaluation<br/>greedy agreement α<br/>100 prompts per domain"]
   EVA --> CNV["Conversion to llama.cpp<br/>with vocabulary map, section 7.1"]
@@ -339,7 +339,7 @@ $\gamma = 6$ used 30 prompts per domain, the others 100. A repeat with 100 promp
 
 *In brief: under sampling, letting the draft propose by sampling matters more than the new loss, and the new loss adds a small further gain on prose.*
 
-All results so far use greedy decoding. With sampling, section 3.1 says a drafted token is accepted with probability $\min(1, p/q)$, so the acceptance rate is $1 - \mathrm{TV}(p, q)$ and depends on the draft's whole distribution, not just its top token. The training loss of section 5.2 (forward KL) is not the same objective: it heavily penalizes the student for missing any token the teacher considers possible, which pushes the student to spread probability over the teacher's tail. A loss that directly maximizes the overlap $\sum_x \min(p(x), q(x))$, computed over the teacher's top 32 tokens, targets acceptance itself.
+All results so far use greedy decoding. With sampling, section 3.1 says a drafted token is accepted with probability $\min(1, p/q)$, so the acceptance rate is $1 - \mathrm{TV}(p, q)$ and depends on the draft's whole distribution, not just its top token. The training loss of section 5.2 (forward Kullback–Leibler divergence) is not the same objective: it heavily penalizes the student for missing any token the teacher considers possible, which pushes the student to spread probability over the teacher's tail. A loss that directly maximizes the overlap $\sum_x \min(p(x), q(x))$, computed over the teacher's top 32 tokens, targets acceptance itself.
 
 To test this, the fresh-prose student (the best at that point) was trained for 24 million more tokens in two ways, once with the original loss and once with the overlap loss, at a lower learning rate. Greedy agreement was the same for both. The offline estimate of sampled acceptance at temperature 1 rose from 0.49 to 0.54 on English, from 0.63 to 0.65 on the financial text and from 0.85 to 0.87 on JSON with the overlap loss.
 

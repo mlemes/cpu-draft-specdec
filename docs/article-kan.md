@@ -25,15 +25,15 @@ A KAN layer puts a small learnable function on every connection instead (Liu et 
 flowchart LR
   subgraph ORD["Ordinary layer"]
     direction LR
-    xa(("x_i")) -- "w_ij · x_i<br/>1 number per connection" --> sa["Σ over inputs"] --> fa["fixed activation"] --> ya(("y_j"))
+    xa(("xᵢ")) -- "wᵢⱼ · xᵢ<br/>1 number per connection" --> sa["Σ over inputs"] --> fa["fixed activation"] --> ya(("yⱼ"))
   end
   subgraph KANL["KAN layer (as implemented here)"]
     direction LR
-    xb(("x_i")) -- "w_ij · act(x_i) + spline_ij(x_i)<br/>9 numbers per connection" --> sb["Σ over inputs"] --> yb(("y_j"))
+    xb(("xᵢ")) -- "wᵢⱼ · act(xᵢ) + splineᵢⱼ(xᵢ)<br/>9 numbers per connection" --> sb["Σ over inputs"] --> yb(("yⱼ"))
   end
 ```
 
-*Figure 1. One connection from input i to output j. The ordinary layer learns one weight per connection and applies the same fixed function to every output. The KAN layer learns a curve per connection: an ordinary weight on act(x), the standard activation, plus a cubic spline with 8 coefficients, defined on the grid [−2, 2] (`KANLinear` in `src/train/student.py`).*
+*Figure 1. One connection from input $i$ to output $j$. The ordinary layer learns one weight per connection and applies the same fixed function to every output. The KAN layer learns a curve per connection: an ordinary weight on $\mathrm{act}(x)$, the standard activation, plus a cubic spline with 8 coefficients, defined on the grid [−2, 2] (`KANLinear` in `src/train/student.py`).*
 
 Two lighter variants keep most of the ordinary layer:
 

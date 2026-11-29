@@ -65,12 +65,12 @@ $$
 sequenceDiagram
   participant D as Draft (CPU)
   participant T as Target (GPU)
-  Note over D: guesses x1 … xγ, one token at a time
-  D->>T: context + x1 … xγ
+  Note over D: guesses γ tokens x₁, x₂, …, one at a time
+  D->>T: context + the γ guessed tokens
   Note over T: one forward pass scores all γ + 1 positions
-  Note over T: accepts x1, x2, … up to the first rejection
+  Note over T: accepts x₁, x₂, … up to the first rejection
   T-->>D: accepted tokens + one token from the target
-  Note over D,T: example with γ = 4: x1, x2 accepted, x3 rejected<br/>→ 3 new tokens (x1, x2, replacement), x4 discarded
+  Note over D,T: example with γ = 4: x₁, x₂ accepted, x₃ rejected<br/>→ 3 new tokens (x₁, x₂, replacement), x₄ discarded
 ```
 
 *Figure 2. One cycle of speculative decoding. The next cycle starts from the extended text.*
@@ -384,7 +384,7 @@ flowchart LR
   end
 ```
 
-*Figure 5. Sequential and overlapped loops. Drafting ahead saves the drafting time only when the guess about block 1 was right, which happens with probability about α^(γ+1).*
+*Figure 5. Sequential and overlapped loops. Drafting ahead saves the drafting time only when the guess about block 1 was right, which happens with probability about $\alpha^{\gamma+1}$.*
 
 | $\gamma$ | Domain | Measured | Draft ahead | Ideal |
 |---|---|---|---|---|

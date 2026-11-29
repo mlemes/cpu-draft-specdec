@@ -2,7 +2,7 @@
 
 *Status: working article, updated 2026-11-23. It covers the feasibility study, distillation experiments, end-to-end speed measurements, a draft-free baseline, thread and draft-length sweeps, and an output-equality check.*
 
-**The answer in short.** Yes, a small draft model running on the CPU can speed up the GPU model, but by how much depends on the kind of text. On structured JSON output the speedup is about 2×. On Portuguese financial text it is about 1.3×. On general English it depends strongly on the settings: with four threads and four guesses per cycle the CPU draft barely helped (1.03×), while with six threads and two guesses it reached 1.22×. A plain n-gram lookup (no draft model at all) gives about 1.1× on English. The speedup also depends on how many tokens the draft proposes per cycle and on how many CPU threads it gets. Output matches the plain model's output on about half of the test prompts, and that gap is not yet explained (section 7.9).
+**The answer in short.** Yes, a small draft model running on the CPU can speed up the GPU model, but by how much depends on the kind of text. On structured JSON output the speedup is about 2×. On Portuguese financial text it is about 1.3×. On general English it depends strongly on the settings: with four threads and four guesses per cycle the CPU draft barely helped (1.03×), while with six threads and two guesses it reached 1.22×. A plain n-gram lookup (no draft model at all) gives about 1.1× on English. The speedup also depends on how many tokens the draft proposes per cycle and on how many CPU threads it gets. In a separate greedy test, the CPU draft produced the same complete output as the target alone on 30 of 60 prompts; the cause of the divergences is not yet explained (section 7.10).
 
 ## 1. The problem
 
@@ -43,7 +43,23 @@ All data is public. The financial minutes used for evaluation are later document
 
 ### 3.1 The procedure
 
-At each step, each model assigns a probability to every possible next token. The draft guesses several tokens, and the target checks them in order, keeping the guesses up to the first rejection. In symbols, let $p$ be the target's next-token distribution and $q$ the draft's. One cycle of speculative decoding with block length $\gamma$ works as follows:
+In one cycle the draft guesses a block of $\gamma$ tokens, the target checks the whole block in one pass, and the guesses are kept up to the first one the target disagrees with; the target then adds one token of its own (Figure 2). Under greedy decoding (always taking the most likely token), which most speed results in section 7 use, the check is simple: a guess is kept if and only if it equals the target's most likely token at that position.
+
+```mermaid
+sequenceDiagram
+  participant D as Draft (CPU)
+  participant T as Target (GPU)
+  Note over D: guesses γ tokens x₁, x₂, …, one at a time
+  D->>T: context + the γ guessed tokens
+  Note over T: one forward pass scores all γ + 1 positions
+  Note over T: accepts x₁, x₂, … up to the first rejection
+  T-->>D: accepted tokens + one token from the target
+  Note over D,T: example with γ = 4: x₁, x₂ accepted, x₃ rejected<br/>→ 3 new tokens (x₁, x₂, replacement), x₄ discarded
+```
+
+*Figure 2. One cycle of speculative decoding. The next cycle starts from the extended text.*
+
+With sampling the check is probabilistic. At each step, each model assigns a probability to every possible next token. In symbols, let $p$ be the target's next-token distribution and $q$ the draft's. One cycle of speculative decoding with block length $\gamma$ works as follows:
 
 1. The draft generates $\gamma$ tokens $x_1, \dots, x_\gamma$ one at a time, sampling each from $q(\cdot \mid \text{context}, x_{<i})$.
 2. The target scores the context plus all $\gamma$ drafted tokens in one forward pass. This yields $p(\cdot \mid \text{context}, x_{<i})$ for every position $i = 1, \dots, \gamma + 1$.
@@ -61,21 +77,7 @@ $$
 
    and the cycle ends. If all $\gamma$ tokens are accepted, the target's distribution at position $\gamma + 1$ is already available, so one extra token is sampled from it for free.
 
-```mermaid
-sequenceDiagram
-  participant D as Draft (CPU)
-  participant T as Target (GPU)
-  Note over D: guesses γ tokens x₁, x₂, …, one at a time
-  D->>T: context + the γ guessed tokens
-  Note over T: one forward pass scores all γ + 1 positions
-  Note over T: accepts x₁, x₂, … up to the first rejection
-  T-->>D: accepted tokens + one token from the target
-  Note over D,T: example with γ = 4: x₁, x₂ accepted, x₃ rejected<br/>→ 3 new tokens (x₁, x₂, replacement), x₄ discarded
-```
-
-*Figure 2. One cycle of speculative decoding. The next cycle starts from the extended text.*
-
-In exact arithmetic, sampling with this rule gives every continuation the same probability as sampling from the target alone: speculative decoding changes speed, not the text distribution. Section 7.9 asks a separate question under greedy decoding: do the two paths produce exactly the same text? In greedy decoding (always taking the most likely token) the rule reduces to a simple check: $x_i$ is accepted if and only if it equals the target's most likely token at that position.
+In exact arithmetic, sampling with this rule gives every continuation the same probability as sampling from the target alone: speculative decoding changes speed, not the text distribution. Section 7.10 asks a separate question under greedy decoding: do the two paths produce exactly the same text? In greedy decoding the rule reduces to the simple check described at the start of this section.
 
 ### 3.2 How many tokens per cycle
 
@@ -141,7 +143,7 @@ The last row reshaped the project. llama.cpp's speculative loop is strictly sequ
 A CPU draft can still pay off in two ways:
 
 1. **Overlap.** The CPU drafts the next block while the GPU verifies the current one. For the Llama model pair, the sequential CPU-draft cycle took 16.3 ms. If drafting overlapped verification, the projected cycle would take about 13.2 ms, roughly 7% faster than running the draft on the GPU. That is real but modest, and requires changing the engine.
-2. **Freeing the GPU.** A draft on the CPU uses no GPU memory and no GPU time. Section 7.6 shows that for a draft this small the memory saved is negligible, so the benefit is GPU time.
+2. **Freeing the GPU.** A draft on the CPU uses no GPU memory and no GPU time. Section 7.8 shows that for a draft this small the memory saved is negligible, so the benefit is GPU time.
 
 The project therefore continued with distillation first and treats the CPU placement mainly as a way to keep the GPU free.
 
@@ -189,7 +191,7 @@ A student can start from random weights or from a shrunk copy of an existing mod
 1. **Training text** (about 25 million tokens): Wikipedia in English and Portuguese, older central-bank minutes, and examples of structured JSON answers.
 2. **Teacher scoring:** the 8B model reads all training text on the GPU and stores its top 32 probabilities per position (about 2,240 tokens per second, three hours in total, 4.5 GB on disk).
 3. **Student training:** the student reads the same text and minimizes the loss above, with the domains mixed in fixed proportions.
-4. **Offline evaluation:** the 8B model generates greedy continuations of held-out prompts (100 per domain, up to 128 tokens each). For each generated position, the measure is whether the student's top token equals the target's. That fraction is the greedy acceptance rate $\alpha$, measured without running the full speculative loop. Confidence intervals come from resampling prompts.
+4. **Offline evaluation:** the 8B model generates greedy continuations of held-out prompts (100 per domain, up to 128 tokens each). For each generated position, the measure is whether the student's top token equals the target's. That fraction is the greedy acceptance rate $\alpha$, measured without running the full speculative loop. It is a per-position measure. The speculative engine reports a different one, the raw acceptance: accepted tokens divided by all proposed tokens, counting guesses discarded after an earlier rejection. Section 7.5 uses the raw measure; elsewhere the article converts the engine's counts back to per-position agreement. Confidence intervals come from resampling prompts.
 
 ```mermaid
 flowchart LR
@@ -230,7 +232,7 @@ Values are greedy acceptance rates with 95% confidence intervals.
 
 ### 6.1 Longer training and more structured data
 
-Follow-up runs kept the best recipe (distilled, pruned start) and changed one thing at a time. Five students result, named here and used under these names in the rest of the article: the **pilot student** (section 6, 24 million tokens); the **long student** (96 million tokens); the **structured student** (96 million tokens, 23% structured output); the **fresh-prose student** (the structured student plus 40 million tokens of new prose); and the **deep student** (18 layers instead of 12). Qwen3-0.6B, used as a comparison throughout, is called the off-the-shelf Qwen3-0.6B. The long student used the pilot recipe for four times as many training tokens, 96 million instead of 24 million, about 1 hour on the RTX 3070. Because the scored training text holds only about 25 million tokens, the student saw it about four times. The structured student kept the 96 million tokens but raised the share of structured output in the training mix from 8% to 23%, adding about 9,500 function-calling and JSON-mode conversations from the same public collection. None of these overlap the JSON evaluation prompts.
+Follow-up runs kept the best recipe (distilled, pruned start) and changed one thing at a time. Five students result, named here and used under these names in the rest of the article: the **pilot student** (section 6, 24 million tokens); the **long student** (96 million tokens); the **structured student** (96 million tokens, 23% structured output); the **fresh-prose student** (the structured recipe, with 40 million tokens of new prose replacing repeated prose); and the **deep student** (18 layers instead of 12). Qwen3-0.6B, used as a comparison throughout, is called the off-the-shelf Qwen3-0.6B. The long student used the pilot recipe for four times as many training tokens, 96 million instead of 24 million, about 1 hour on the RTX 3070. Because the scored training text holds only about 25 million tokens, the student saw it about four times. The structured student kept the 96 million tokens but raised the share of structured output in the training mix from 8% to 23%, adding about 9,500 function-calling and JSON-mode conversations from the same public collection. None of these overlap the JSON evaluation prompts.
 
 | Student | English | Portuguese financial | JSON |
 |---|---|---|---|
@@ -250,7 +252,7 @@ Follow-up runs kept the best recipe (distilled, pruned start) and changed one th
 
 ## 7. Measured speedups
 
-**How to read the tables in this section.** In the speed tables, the *English*, *Portuguese financial* and *JSON* columns show a *speedup*: tokens per second with the draft divided by tokens per second with the target model alone. 1.20 means 20% more tokens per second, 1.00 means no gain, and below 1.00 means the draft made generation slower. Numbers in parentheses are 95% confidence intervals. The *block length* $\gamma$ is how many tokens the draft proposes per cycle. *CPU* and *GPU* say where the draft ran; the target is always on the GPU. *English*, *Portuguese financial* and *JSON* are the three kinds of text tested.
+**How to read the tables in this section.** Unless a section says otherwise, the CPU draft runs on 4 threads. In the speed tables, the *English*, *Portuguese financial* and *JSON* columns show a *speedup*: tokens per second with the draft divided by tokens per second with the target model alone. 1.20 means 20% more tokens per second, 1.00 means no gain, and below 1.00 means the draft made generation slower. Numbers in parentheses are 95% confidence intervals. The *block length* $\gamma$ is how many tokens the draft proposes per cycle. *CPU* and *GPU* say where the draft ran; the target is always on the GPU. *English*, *Portuguese financial* and *JSON* are the three kinds of text tested.
 
 ### 7.1 Running the student inside llama.cpp
 
@@ -263,7 +265,7 @@ flowchart LR
 
 *Figure 4. How the student's reduced output is widened to the target's full vocabulary inside llama.cpp.*
 
-Two checks confirmed the conversion. The engine's probabilities for the converted student match those of the original training code. And in an initial comparison, speculative decoding with the student as the draft produced the same text as the target alone, as the method intends. A broader greedy test (section 7.9) found exact matches on only about half of the prompts. The converted student occupies 139 MB at 8-bit precision. About 82 MB of that is the input embedding table, of which only one row is read per token.
+Two checks confirmed the conversion. The engine's probabilities for the converted student match those of the original training code. And in an initial comparison, speculative decoding with the student as the draft produced the same text as the target alone, as the method intends. A broader greedy test (section 7.10) found exact matches on only about half of the prompts. The converted student occupies 139 MB at 8-bit precision. About 82 MB of that is the input embedding table, of which only one row is read per token.
 
 ### 7.2 Results
 
@@ -317,7 +319,7 @@ Values are greedy speedups over the target alone with 95% confidence intervals; 
 
 ### 7.4 The structured-output draft
 
-*In brief: adding structured data to the training mix leaves prose speed unchanged and takes JSON above 2× (2.17× with the draft on the GPU, 2.04× on the CPU).*
+*In brief: adding structured data to the training mix leaves prose speed unchanged and takes JSON above 2× (2.17× with the draft on the GPU at $\gamma = 4$; 2.04× with the draft on the CPU at $\gamma = 6$, from a 100-prompt repeat).*
 
 The structured student (section 6.1) was measured next. Its prose agreement is the same as that of the long student in section 7.3, so the interest is JSON.
 
@@ -335,7 +337,37 @@ $\gamma = 6$ used 30 prompts per domain, the others 100. A repeat with 100 promp
 
 **On JSON the CPU's slower drafting shows.** With the draft on the CPU the best JSON speedup is 2.04×, about 0.2 below the GPU draft. At an acceptance rate of 0.89 each cycle drafts and keeps many tokens, so drafting time is a larger share of the cycle than on prose. A loop that drafts on the CPU while the GPU verifies would hide most of this cost.
 
-### 7.5 Sampled generation and a loss aimed at acceptance
+### 7.5 Draft thread count
+
+*In brief: more draft threads help, and the best number of drafted tokens differs by domain.*
+
+The CPU draft (the structured student) was also run with 3 and 6 threads (4 drafted tokens, greedy, same prompts; 4 threads is the default used above). Speedup over the target alone:
+
+| Draft threads | English | Portuguese financial | JSON |
+|---|---|---|---|
+| 3 | 0.96× | 1.16× | 1.81× |
+| 4 | 1.03× | 1.24× | 1.89× |
+| 6 | 1.09× | 1.31× | 2.07× |
+
+Acceptance (the engine's raw share of proposed tokens that the target accepted, counting every guess in the block, including those discarded after an earlier rejection; earlier sections estimated agreement per position) is the same in every row (0.26, 0.38, 0.76), so the whole difference is draft latency: more threads shorten each drafting burst, and the GPU verification does not need the cores. The 6-thread setting raises the JSON speedup to 2.07× and lifts general text above break-even. With 6 threads the draft length can be revisited:
+
+| Drafted tokens | English | Portuguese financial | JSON |
+|---|---|---|---|
+| 2 | 1.22× | 1.34× | 1.75× |
+| 4 | 1.09× | 1.31× | 2.07× |
+| 6 | 0.97× | 1.19× | 2.26× |
+
+The best length depends on the domain: 2 tokens on prose, 6 or more on JSON, where acceptance stays at 0.70. A fixed length leaves speedup on the table, which motivates an adaptive draft length. The machine has six physical cores, so 6 threads leaves none for the server's own thread; whether that costs anything under longer prompts was not measured.
+
+### 7.6 A draft-free baseline: n-gram lookup
+
+*In brief: a lookup with no draft model gives about 1.13–1.17× under greedy decoding (1.07–1.11× on sampled prose), so the trained draft clearly wins only on JSON.*
+
+The comparison below is against the structured student at 4 threads. llama.cpp also offers a proposer that needs no draft model: it looks up the last three tokens in the prompt and the text generated so far, and proposes the tokens that followed the previous occurrence. With up to 4 or 8 proposed tokens, on the same 100 prompts per domain, the speedup over the target alone is about 1.13–1.17× in every domain and in both greedy and sampled generation (1.07–1.11× on sampled general and Portuguese financial text). Acceptance per proposed token is 0.14–0.33, and falls when the proposal is longer.
+
+The comparison is informative in both directions. On prose the n-gram lookup (1.13–1.15× greedy) beats the CPU student at γ = 4 on general text (1.03×) and is close on Portuguese financial text (1.24×), at zero training and memory cost. On JSON the student (1.89× at γ = 4) is far ahead of the lookup (1.14×), so with four-token proposals the distilled draft shows its clearest return on structured output, where the lookup cannot exploit the structure. The thread and draft-length sweep of section 7.5 shifts the prose figures: with 6 threads and 2 drafted tokens the student reaches 1.22× on English and 1.34× on Portuguese financial text.
+
+### 7.7 Sampled generation and a loss aimed at acceptance
 
 *In brief: under sampling, letting the draft propose by sampling matters more than the new loss, and the new loss adds a small further gain on prose.*
 
@@ -356,13 +388,13 @@ Speedups with the draft on the CPU and sampling at temperature 0.7 (top-k 20, to
 
 **The proper acceptance rule matters more than the loss.** Switching the draft to sampled proposals raised sampled speedups by 0.05–0.12 on prose, bringing them close to the greedy speedups. The overlap loss adds a further 0.04–0.05 on prose at $\gamma = 4$. Both gains are smaller than the offline estimate suggests, because at temperature 0.7 with top-k and top-p truncation the target's distribution is sharper and has less of the tail where the two losses differ.
 
-### 7.6 GPU memory
+### 7.8 GPU memory
 
 *In brief: moving the draft to the CPU saves only about 86 MiB of GPU memory.*
 
 The server's own GPU memory was measured with the benchmark settings (2,048-token context): 5,034 MiB for the target alone, 5,120 MiB with the draft on the GPU, and 5,034 MiB with the draft on the CPU. The GPU draft costs only 86 MiB, because its largest part, the input embedding table, stays in main memory even when the rest of the draft is on the GPU. That is about 600 tokens of the target's attention cache. For a draft this small, the memory saved by moving it to the CPU is negligible; its resource benefit is the GPU time it no longer uses.
 
-### 7.7 Overlapping drafting and verification
+### 7.9 Overlapping drafting and verification
 
 *In brief: with four CPU threads and six guesses the sequential loop measured 2.04× on JSON; letting the CPU draft ahead during verification would project to 2.36×, and adds little on prose.*
 
@@ -395,15 +427,7 @@ flowchart LR
 
 **Simple overlap pays only where acceptance is high.** Drafting ahead adds 0.2–0.3 on JSON, where the draft usually matches all tokens, but only 0.01–0.05 on prose. The larger gains on prose need drafting for several outcomes. The fixed per-step overhead is as large as the drafting time at $\gamma = 2$ and is a separate target. These bounds use isolated timings and treat acceptances as independent; real acceptances are correlated, which favours drafting ahead.
 
-### 7.8 A draft-free baseline: n-gram lookup
-
-*In brief: a lookup with no draft model gives about 1.13–1.17× under greedy decoding (1.07–1.11× on sampled prose), so the trained draft clearly wins only on JSON.*
-
-The comparison below is against the structured student. llama.cpp also offers a proposer that needs no draft model: it looks up the last three tokens in the prompt and the text generated so far, and proposes the tokens that followed the previous occurrence. With up to 4 or 8 proposed tokens, on the same 100 prompts per domain, the speedup over the target alone is about 1.13–1.17× in every domain and in both greedy and sampled generation (1.07–1.11× on sampled general and Portuguese financial text). Acceptance per proposed token is 0.14–0.33, and falls when the proposal is longer.
-
-The comparison is informative in both directions. On prose the n-gram lookup (1.13–1.15× greedy) beats the CPU student at γ = 4 on general text (1.03×) and is close on Portuguese financial text (1.24×), at zero training and memory cost. On JSON the student (1.89× at γ = 4) is far ahead of the lookup (1.14×), so with four-token proposals the distilled draft shows its clearest return on structured output, where the lookup cannot exploit the structure. Section 7.10 shows that other settings shift the prose figures.
-
-### 7.9 Output equality under greedy decoding
+### 7.10 Output equality under greedy decoding
 
 *In brief: only about half of the speculative outputs match plain greedy output exactly, and the cause is not yet isolated.*
 
@@ -411,49 +435,27 @@ Greedy outputs with speculation were compared with target-only greedy outputs on
 
 The remaining outputs diverge at a median of about 190 characters of roughly 480, and differ from that point on. Speculative decoding as implemented here is therefore not bit-exact against token-by-token decoding. The likely cause is that verification evaluates several positions in one batch, where the matrix kernels accumulate in a different order than in single-token decoding, so near-tied logits can flip the argmax; the flip then changes every later token. This explanation was not isolated in these runs. A direct test would compare the target's logits for the same prefix from the batched and the single-token path, and is left to the planned correctness suite, together with the stochastic distribution tests, the sampler-chain check and the cache rollback check.
 
-### 7.10 Draft thread count
-
-*In brief: more draft threads help, and the best number of drafted tokens differs by domain.*
-
-The CPU draft (the structured student) was also run with 3 and 6 threads (4 drafted tokens, greedy, same prompts; 4 threads is the default used above). Speedup over the target alone:
-
-| Draft threads | English | Portuguese financial | JSON |
-|---|---|---|---|
-| 3 | 0.96× | 1.16× | 1.81× |
-| 4 | 1.03× | 1.24× | 1.89× |
-| 6 | 1.09× | 1.31× | 2.07× |
-
-Acceptance (the engine's raw share of proposed tokens that the target accepted, counting every guess in the block, including those discarded after an earlier rejection; earlier sections estimated agreement per position) is the same in every row (0.26, 0.38, 0.76), so the whole difference is draft latency: more threads shorten each drafting burst, and the GPU verification does not need the cores. The 6-thread setting raises the JSON speedup to 2.07× and lifts general text above break-even. With 6 threads the draft length can be revisited:
-
-| Drafted tokens | English | Portuguese financial | JSON |
-|---|---|---|---|
-| 2 | 1.22× | 1.34× | 1.75× |
-| 4 | 1.09× | 1.31× | 2.07× |
-| 6 | 0.97× | 1.19× | 2.26× |
-
-The best length depends on the domain: 2 tokens on prose, 6 or more on JSON, where acceptance stays at 0.70. A fixed length leaves speedup on the table, which motivates an adaptive draft length. The machine has six physical cores, so 6 threads leaves none for the server's own thread; whether that costs anything under longer prompts was not measured.
-
 ## 8. What remains
 
-1. **Better use of the student's size.** Neither new text (fresh-prose student) nor 50% more depth (deep student) moved English agreement much. Remaining options are a sparser design that reads fewer weights per token (below) and further training objectives aimed at acceptance (one, tested in section 7.5, gave a small gain on sampled prose) rather than at matching the full distribution.
-2. **Measure the value of freed GPU time.** The memory saving is negligible (section 7.6); the CPU draft's remaining resource benefit is GPU time, which matters when the card is shared, for example with a second model or several requests at once.
-3. **Overlap drafting and verification.** Drafting ahead during verification would add 0.2–0.3 on JSON (section 7.7); on prose it needs drafting for several outcomes, and the fixed per-step overhead of the loop is a comparable target.
-4. **Adaptive draft length.** The best number of drafted tokens differs by domain (section 7.10): 2 on prose, 6 or more on JSON. Choosing it per request or per step from recent acceptance is untested.
-5. **Exactness and sampling tests.** Greedy outputs match target-only decoding on only half of the prompts (section 7.9). The stochastic distribution tests, the sampler-chain check and the cache rollback check remain.
+1. **Better use of the student's size.** Neither new text (fresh-prose student) nor 50% more depth (deep student) moved English agreement much. Remaining options are a sparser design that reads fewer weights per token (below) and further training objectives aimed at acceptance (one, tested in section 7.7, gave a small gain on sampled prose) rather than at matching the full distribution.
+2. **Measure the value of freed GPU time.** The memory saving is negligible (section 7.8); the CPU draft's remaining resource benefit is GPU time, which matters when the card is shared, for example with a second model or several requests at once.
+3. **Overlap drafting and verification.** Drafting ahead during verification would add 0.2–0.3 on JSON (section 7.9); on prose it needs drafting for several outcomes, and the fixed per-step overhead of the loop is a comparable target.
+4. **Adaptive draft length.** The best number of drafted tokens differs by domain (section 7.5): 2 on prose, 6 or more on JSON. Choosing it per request or per step from recent acceptance is untested.
+5. **Exactness and sampling tests.** Greedy outputs match target-only decoding on only half of the prompts (section 7.10). The stochastic distribution tests, the sampler-chain check and the cache rollback check remain.
 6. **Wider sweeps.** Longer contexts, 300 million training tokens and 8-bit versus 4-bit draft weights are unmeasured.
 7. **Conditional computation.** The original plan also compares the dense student with a mixture-of-experts student, which stores more parameters but activates only a cache-sized subset per token.
 
 ## 9. Summary
 
-In short, a distilled draft of about 50 million parameters running on the CPU speeds up the 8B model on the GPU, most on structured JSON (about 2×). Output from speculative decoding matched target-only greedy output on only about half of the test prompts (section 7.9), so exactness is not yet established.
+In short, a distilled draft of about 50 million parameters running on the CPU speeds up the 8B model on the GPU, most on structured JSON (about 2×). Output from speculative decoding matched target-only greedy output on only about half of the test prompts (section 7.10), so exactness is not yet established.
 
-Speculative decoding turns a large model's spare compute into speed by letting a small model guess ahead. The guesses must agree with the large model often enough to pay for the drafting. On a desktop with an RTX 3070 and a 96 MB-cache CPU, a draft of about 50 million parameters fits in the CPU cache; a timing test of a block of that size took about 1.1 ms per token, and the trained draft was measured at 1.7 ms per token in the timing breakdown of section 7.7. In llama.cpp's sequential loop, however, the GPU runs such a draft even faster, so the CPU's advantage lies in freeing GPU time rather than in raw speed; the GPU memory it saves is only about 86 MiB.
+Speculative decoding turns a large model's spare compute into speed by letting a small model guess ahead. The guesses must agree with the large model often enough to pay for the drafting. On a desktop with an RTX 3070 and a 96 MB-cache CPU, a draft of about 50 million parameters fits in the CPU cache; a timing test of a block of that size took about 1.1 ms per token, and the trained draft was measured at 1.7 ms per token in the timing breakdown of section 7.9. In llama.cpp's sequential loop, however, the GPU runs such a draft even faster, so the CPU's advantage lies in freeing GPU time rather than in raw speed; the GPU memory it saves is only about 86 MiB.
 
 Knowledge distillation from the 8B target clearly outperforms ordinary training for this purpose, and starting from a pruned copy of a related small model helps further. After a short pilot the best student agrees with the target 44–59% of the time depending on the domain. Training four times longer raises agreement to 0.56 on English and 0.65 on the financial text, matching the 0.6B model on the latter, and a larger share of structured data in the training mix lifts JSON agreement to 0.89 without hurting prose.
 
 Run as a real draft from the CPU, the long student speeds up the 8B model by 1.18× on English, 1.32× on Portuguese financial text and 1.50× on JSON, beating Qwen3-0.6B on prose and costing only a few percent of speed against running the same draft on the GPU. Trained with more structured data, the draft makes the 8B model more than twice as fast on JSON.
 
-Overlapping CPU drafting with GPU verification, starting from a measured 2.04× on JSON with four threads and six guesses, would project to about 2.36×, but adds little on prose unless the draft prepares for several outcomes at once. A draft-free n-gram lookup gives about 1.13–1.17× in every domain under greedy decoding (section 7.8; 1.07–1.11× on sampled prose), so the student pays off mainly on JSON (1.89× against 1.14×). Giving the CPU draft six threads instead of four raises the speedups to 1.09× on English, 1.31× on Portuguese financial text and 2.07× on JSON, and the best draft length varies by domain, reaching 2.26× on JSON at six tokens. Greedy outputs with speculation match target-only outputs on about half of the test prompts, diverging mid-text; one possible explanation is that checking several positions together changes which of two nearly tied tokens wins, but this was not isolated.
+Overlapping CPU drafting with GPU verification, starting from a measured 2.04× on JSON with four threads and six guesses, would project to about 2.36×, but adds little on prose unless the draft prepares for several outcomes at once. A draft-free n-gram lookup gives about 1.13–1.17× in every domain under greedy decoding (section 7.6; 1.07–1.11× on sampled prose), so the student pays off mainly on JSON (1.89× against 1.14×). Giving the CPU draft six threads instead of four raises the speedups to 1.09× on English, 1.31× on Portuguese financial text and 2.07× on JSON, and the best draft length varies by domain, reaching 2.26× on JSON at six tokens. Greedy outputs with speculation match target-only outputs on about half of the test prompts, diverging mid-text; one possible explanation is that checking several positions together changes which of two nearly tied tokens wins, but this was not isolated.
 
 ## References
 

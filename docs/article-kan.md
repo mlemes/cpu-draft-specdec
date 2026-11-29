@@ -2,6 +2,8 @@
 
 *Status: working article, 2026-11-26; three-seed update 2026-11-27. These are development results: the evaluation prompts were seen by the agents that ran the experiment, and an independent second pass on sealed prompts is planned before publication (`docs/proposal.md`, design change 2026-11-27). Experiment b10 (`experiments/stage-b-distillation/b10-kan-ffn/`). Companion to `docs/article.md`, which explains the project, speculative decoding and the student model.*
 
+**The question.** A small draft model on the CPU proposes tokens for a large model on the GPU, and its weights must fit in the CPU cache, so its budget is fixed in bytes. Does a KAN feed-forward block make the draft agree with the large model more often for the same bytes? *Agreement* is the fraction of positions where the draft's most likely next token equals the large model's.
+
 **The answer in short.** No, not in this setup. At the same bytes per token, no KAN variant beats the ordinary feed-forward block on general-English agreement, the experiment's decision metric (section 5).
 
 - **B-spline KAN** (one seed): −0.021 on English and −0.018 on Portuguese financial text against the gated feed-forward block (SwiGLU, the design Qwen3 uses) in `ds-fresh`; both 95% intervals exclude zero. Starting it from a layer-by-layer imitation of the trained block recovers +0.010 on English, but it still finishes below both ordinary controls, and it trains about 2.3× slower per token.
@@ -85,25 +87,26 @@ flowchart LR
 
 ## 4. The variants
 
-The arms form matched comparisons. Each arm differs from the arm in its "Compare with" column by one change; comparisons outside that column (for example `gr-kan-n1` against `ds-fresh`, which changes both the block and the input gains) measure the complete replacement against the gated-block baseline:
+Each arm is read against up to two others. Its *matched control* differs from it by exactly one change, so that comparison isolates the change. The *gated baseline* is `ds-fresh`, the fresh gated block; a difference against it measures the complete replacement, which can bundle several changes (for example `gr-kan-n1` changes both the block and the input gains).
 
-| Arm | What it is | Compare with |
-|---|---|---|
-| `ds-ref` | The trained b5 student, the common starting point. Not retrained. | — |
-| `ds-cont` | `ds-ref` trained 96M tokens further, all weights kept. Control for the extra training. | `ds-ref` |
-| `ds-fresh` | `ds-ref` with its gated feed-forward block reset to random weights, then trained. Control for discarding the trained block. | `ds-cont` |
-| `mlp-silu` | Gate removed: a two-matrix block, widened to 2304 to keep the bytes equal. | `ds-fresh` |
-| `kan-bspline` | Per-connection splines (a true KAN). | `mlp-silu`, `ds-fresh` |
-| `kan-bspline-fit` | The same KAN, each layer first fitted to imitate the trained student's feed-forward block. | `kan-bspline` |
-| `gr-kan` | Rational function on the inputs of both matrices (the layout of the Kolmogorov-Arnold Transformer). Diverged; see section 6.5. | — |
-| `mlp-silu-n1` | `mlp-silu` with the pre-block normalization gains reset to 1. | `mlp-silu` |
-| `gr-kan-n1` | Group-rational KAN with the same reset. | `mlp-silu-n1`, `ds-fresh` |
-| `mlp-rational-n1` | The two-matrix block with the fixed activation replaced by a learnable rational function, same reset. | `mlp-silu-n1`, `ds-fresh` |
+| Arm | What it is | Matched control | Gated baseline |
+|---|---|---|---|
+| `ds-ref` | The trained b5 student, the common starting point. Not retrained. | — | — |
+| `ds-cont` | `ds-ref` trained 96M tokens further, all weights kept. Control for the extra training. | `ds-ref` | — |
+| `ds-fresh` | `ds-ref` with its gated feed-forward block reset to random weights, then trained. Control for discarding the trained block. | `ds-cont` | — |
+| `mlp-silu` | Gate removed: a two-matrix block, widened to 2304 to keep the bytes equal. | `ds-fresh` | — |
+| `kan-bspline` | Per-connection splines (a true KAN). | `mlp-silu` | `ds-fresh` |
+| `kan-bspline-fit` | The same KAN, each layer first fitted to imitate the trained student's feed-forward block. | `kan-bspline` | `ds-fresh` |
+| `gr-kan` | Rational function on the inputs of both matrices (the layout of the Kolmogorov-Arnold Transformer). Diverged; see section 6.4. | — | — |
+| `mlp-silu-n1` | `mlp-silu` with the pre-block normalization gains reset to 1. | `mlp-silu` | — |
+| `gr-kan-n1` | Group-rational KAN with the same reset. | `mlp-silu-n1` | `ds-fresh` |
+| `mlp-rational-n1` | The two-matrix block with the fixed activation replaced by a learnable rational function, same reset. | `mlp-silu-n1` | `ds-fresh` |
 
 ```mermaid
 flowchart LR
-  REF["ds-ref<br/>b5 student, not retrained"] -- "96M more tokens" --> CONT["ds-cont"]
-  CONT -- "block reset to random" --> FRESH["ds-fresh<br/>gated-block control"]
+  REF["ds-ref<br/>b5 student, not retrained"] -- "trained block kept" --> CONT["ds-cont"]
+  REF -- "block reset to random" --> FRESH["ds-fresh<br/>gated baseline"]
+  CONT -.-|"compared"| FRESH
   FRESH -- "gate removed, width 2304" --> SILU["mlp-silu"]
   SILU -- "per-connection splines" --> BSP["kan-bspline"]
   BSP -- "fitted start" --> FIT["kan-bspline-fit"]
@@ -117,16 +120,16 @@ flowchart LR
   class REF,CONT,FRESH,SILU,SILUN ctl
 ```
 
-*Figure 3. How the arms relate. Each arrow is one change, from the control to the arm it is compared with. Blue: ordinary blocks (controls); orange: KAN and rational blocks. Every trained arm also gets 96M tokens of training; `ds-ref` is the shared starting point and is not retrained.*
+*Figure 3. How the arms relate. Each solid arrow is the one change between an arm and its matched control. It does not mean one model was trained from the other: every trained arm starts from the weights of `ds-ref` and gets 96M tokens of training. Dashed lines: `ds-fresh` is compared with `ds-cont`, and `gr-kan` diverged. Blue: ordinary blocks (controls); orange: KAN and rational blocks.*
 
-The suffix `-n1` means the normalization gains in front of the new block start at 1 instead of the values learned by b5 (section 6.5). The rational block without the reset (`mlp-rational`) was not run.
+The suffix `-n1` means the normalization gains in front of the new block start at 1 instead of the values learned by b5 (section 6.4). The rational block without the reset (`mlp-rational`) was not run.
 
 ## 5. Setup
 
 - **Starting point.** All arms start from the trained b5 student (96M tokens of distillation; `docs/article.md` section 6.1) and keep its attention, embeddings and output head. `ds-ref` itself is scored as saved and not trained further. Of the trained arms, `ds-cont` keeps the trained block and every other arm starts with a replacement block.
-- **Training.** 96M more tokens each, with forward Kullback–Leibler distillation from the target's top-32 probabilities, the b5 data mix, learning rate 6e-4 with cosine decay, 16 sequences of 1024 tokens per step, seed 0 (seeds 0–2 for the arms in section 6.7; the seed sets both the new block's initialization and the data order), `torch.compile`. Equal tokens for every arm.
+- **Training.** 96M more tokens each, with forward Kullback–Leibler distillation from the target's top-32 probabilities, the b5 data mix, learning rate 6e-4 with cosine decay, 16 sequences of 1024 tokens per step, seed 0 (seeds 0–2 for the arms in section 6.5; the seed sets both the new block's initialization and the data order), `torch.compile`. Equal tokens for every arm.
 - **Metric.** Offline greedy agreement: on 100 held-out prompts per domain, the fraction of positions where the student's most likely next token equals the target's. This tracks the acceptance rate of greedy speculative decoding (`docs/article.md` section 6). Each arm is scored on the same prompts, so differences are paired: their 95% confidence intervals come from resampling prompts (2000 draws, positions-weighted) with `configs/analyze.py`.
-- **Decision rule (stop rule).** A KAN arm advances only if, on general English, its paired difference against both controls is positive and the lower bound of the 95% interval is above zero. The controls are the fresh gated block (`ds-fresh`) and the two-matrix block with the same input-gain treatment (`mlp-silu` for the B-spline arms, `mlp-silu-n1` for group-rational KAN). Section 6.2 applies the rule to seed 0 with prompt-level intervals; section 6.7 checks it across three training seeds.
+- **Decision rule (stop rule).** A KAN arm advances only if, on general English, its paired difference against both controls is positive and the lower bound of the 95% interval is above zero. The controls are the fresh gated block (`ds-fresh`) and the two-matrix block with the same input-gain treatment (`mlp-silu` for the B-spline arms, `mlp-silu-n1` for group-rational KAN). Sections 6.2–6.4 apply the rule to seed 0 with prompt-level intervals; section 6.5 checks it across three training seeds.
 - **Not measured.** Draft speed on the CPU. llama.cpp has no graph for these blocks, and the plan builds one only if a KAN variant wins on agreement.
 
 ## 6. Results
@@ -143,32 +146,38 @@ Offline greedy agreement per domain, with 95% confidence intervals over prompts.
 | `kan-bspline` (B-spline KAN) | 0.564 [0.545, 0.585] | 0.668 [0.653, 0.685] | 0.879 [0.869, 0.889] |
 | `kan-bspline-fit` (KAN, fitted start) | 0.574 [0.555, 0.595] | 0.663 [0.649, 0.677] | 0.868 [0.860, 0.877] |
 | `ds-cont` (gated block, trained block kept) | **0.595** [0.576, 0.615] | 0.667 [0.652, 0.681] | 0.883 [0.873, 0.893] |
-| `gr-kan-n1` (group-rational KAN, input gains reset, section 6.5) | 0.581 [0.562, 0.601] | 0.675 [0.661, 0.690] | 0.881 [0.872, 0.889] |
+| `gr-kan-n1` (group-rational KAN, input gains reset, section 6.4) | 0.581 [0.562, 0.601] | 0.675 [0.661, 0.690] | 0.881 [0.872, 0.889] |
 | `mlp-silu-n1` (two-matrix block, input gains reset) | 0.587 [0.567, 0.609] | 0.670 [0.655, 0.685] | 0.873 [0.863, 0.881] |
 
-The intervals of different arms overlap, because the prompts themselves vary a lot. The paired comparison in the next table removes that variation: every arm is scored on the same prompts, and the interval is computed on the per-prompt differences.
+The intervals of different arms overlap, because the prompts themselves vary a lot. The paired comparisons in sections 6.2–6.4 remove that variation: every arm is scored on the same prompts, and the interval is computed on the per-prompt differences.
 
-### 6.2 Paired differences
+### 6.2 The controls: gate, fresh block and longer training
+
+Paired differences at seed 0 for the ordinary blocks. They set the scale for the KAN results that follow.
 
 | Comparison | General English | Portuguese financial | JSON |
 |---|---|---|---|
 | `mlp-silu` − `ds-fresh` (gate removed) | −0.005 [−0.010, +0.001] | −0.005 [−0.011, +0.001] | −0.011 [−0.017, −0.006] |
+| `ds-fresh` − `ds-cont` (new block against kept block) | −0.010 [−0.016, −0.003] | +0.019 [+0.012, +0.027] | +0.002 [−0.003, +0.006] |
+| `ds-cont` − `ds-ref` (96M more tokens) | +0.026 [+0.019, +0.033] | +0.018 [+0.013, +0.024] | −0.005 [−0.009, −0.001] |
+| `mlp-silu-n1` − `mlp-silu` (effect of the reset alone) | +0.006 [+0.001, +0.011] | −0.011 [−0.017, −0.006] | −0.001 [−0.007, +0.004] |
+
+For scale: in each speculative-decoding cycle the draft proposes γ = 4 tokens, and α is the probability that the target accepts each one (offline greedy agreement estimates it). A cycle then yields 1 + α + α² + α³ + α⁴ tokens on average. Raising α from 0.57 to 0.58 raises that from 2.186 to 2.225, about 1.8% more throughput if the cycle time stays fixed (an estimate from the speed model in `docs/article.md` section 3.3; CPU draft speed was not measured here). The KAN's loss of 0.02 is small in absolute terms but consistent, and it comes on top of the slower training.
+
+### 6.3 B-spline KAN
+
+Paired differences at seed 0:
+
+| Comparison | General English | Portuguese financial | JSON |
+|---|---|---|---|
 | `kan-bspline` − `mlp-silu` (splines added) | −0.017 [−0.023, −0.010] | −0.013 [−0.019, −0.007] | +0.005 [−0.000, +0.010] |
 | `kan-bspline` − `ds-fresh` | −0.021 [−0.028, −0.014] | −0.018 [−0.024, −0.012] | −0.006 [−0.011, −0.001] |
 | `kan-bspline-fit` − `kan-bspline` (fitted start) | +0.010 [+0.003, +0.016] | −0.005 [−0.013, +0.003] | −0.011 [−0.016, −0.006] |
 | `kan-bspline-fit` − `ds-fresh` | −0.011 [−0.018, −0.004] | −0.023 [−0.030, −0.016] | −0.017 [−0.022, −0.012] |
 | `kan-bspline-fit` − `mlp-silu` | −0.007 [−0.012, −0.001] | −0.018 [−0.025, −0.011] | −0.006 [−0.010, −0.002] |
 | `kan-bspline-fit` − `ds-cont` (both start from the trained block's function) | −0.021 [−0.028, −0.014] | −0.004 [−0.011, +0.004] | −0.015 [−0.020, −0.010] |
-| `ds-fresh` − `ds-cont` (new block against kept block) | −0.010 [−0.016, −0.003] | +0.019 [+0.012, +0.027] | +0.002 [−0.003, +0.006] |
-| `ds-cont` − `ds-ref` (96M more tokens) | +0.026 [+0.019, +0.033] | +0.018 [+0.013, +0.024] | −0.005 [−0.009, −0.001] |
-| `gr-kan-n1` − `mlp-silu` | −0.000 [−0.006, +0.006] | −0.006 [−0.013, +0.001] | +0.007 [+0.002, +0.012] |
-| `gr-kan-n1` − `ds-fresh` | −0.005 [−0.010, +0.001] | −0.011 [−0.017, −0.004] | −0.004 [−0.009, +0.000] |
-| `gr-kan-n1` − `mlp-silu-n1` (same reset; the clean group-rational KAN test) | −0.006 [−0.013, +0.001] | +0.005 [−0.001, +0.012] | +0.008 [+0.003, +0.013] |
-| `mlp-silu-n1` − `mlp-silu` (effect of the reset alone) | +0.006 [+0.001, +0.011] | −0.011 [−0.017, −0.006] | −0.001 [−0.007, +0.004] |
 
-For scale: in each speculative-decoding cycle the draft proposes γ = 4 tokens, and α is the probability that the target accepts each one (offline greedy agreement estimates it). A cycle then yields 1 + α + α² + α³ + α⁴ tokens on average. Raising α from 0.57 to 0.58 raises that from 2.186 to 2.225, about 1.8% more throughput if the cycle time stays fixed (an estimate from the speed model in `docs/article.md` section 3.3; CPU draft speed was not measured here). The KAN's loss of 0.02 is small in absolute terms but consistent, and it comes on top of the slower training.
-
-### 6.3 How agreement develops
+#### How agreement develops
 
 General-English agreement during training (measured on the same prompts every 4M tokens):
 
@@ -181,7 +190,7 @@ General-English agreement during training (measured on the same prompts every 4M
 
 The fitted KAN starts far ahead, since it already imitates the trained block: +0.12 over `ds-fresh` at 4M tokens. The lead shrinks to about 0.005 by 24M tokens, and in the full curve (every 4M tokens) `ds-fresh` passes it at 52M. The plain KAN trails both ordinary blocks at every checkpoint shown; at 96M its paired English gaps are 0.021 to `ds-fresh` and 0.017 to `mlp-silu`.
 
-### 6.4 How well a KAN can imitate the trained block
+#### How well a KAN can imitate the trained block
 
 Before training, each `kan-bspline-fit` layer was fitted for 1954 steps (two passes over 4M tokens of teacher data) to reproduce the trained gated block's output on the same inputs. The remaining error, as a fraction of the output's variance, measured on batches not used for fitting:
 
@@ -189,9 +198,9 @@ Before training, each `kan-bspline-fit` layer was fitted for 1954 steps (two pas
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Relative error after fit | 0.25 | 0.20 | 0.23 | 0.31 | 0.38 | 0.39 | 0.33 | 0.33 | 0.37 | 0.36 | 0.45 | 0.22 |
 
-So a byte-matched KAN, 256 units wide, captures about 55–80% of what the 1536-unit gated block computes. That is the head start seen in section 6.3, and also its limit: the remaining error compounds through the layers, and further training does not close the gap.
+So a byte-matched KAN, 256 units wide, captures about 55–80% of what the 1536-unit gated block computes. That is the head start seen above, and also its limit: the remaining error compounds through the layers, and further training does not close the gap.
 
-### 6.5 The rational variants
+### 6.4 Rational blocks: divergence and the input reset
 
 **First attempt: divergence.** The group-rational KAN arm (`gr-kan`) failed from the first step: loss 10.4, gradient norm 2.7 × 10⁷, and invalid values (NaN) by step 11. The cause is the input it receives. Each block's input passes through the b5 student's normalization layer, whose trained per-channel gains reach 191 in the last layer, so the new rational unit saw inputs up to 92. A degree-5 polynomial evaluated at 92 is about 6.6 × 10⁹, and its coefficients' gradients swamped everything else.
 
@@ -207,11 +216,56 @@ A second weakness is built into the rational form itself. The starting function,
 
 **Second attempt: inputs reset.** In `gr-kan-n1`, the normalization gains in front of the new block are reset to 1 when the block is created. This discards the input scaling learned by b5; the cost of that is measured separately below, by training the same two-matrix block once with inherited gains and once with gains reset to 1. On a CPU probe, this cut the first-step gradient norm from 7.9 × 10⁶ to 335. The run trained stably: it started slowest of all arms (0.286 on English at 4M tokens, against 0.38–0.51 for the others), caught up by about 20M tokens, and finished level with the two-matrix block trained without the reset (−0.000 on English, −0.006 on Portuguese financial text, +0.007 on JSON). It stays below the gated block on Portuguese financial text (−0.011, interval excludes zero); on the other two domains it is also below, but those intervals include zero.
 
-**The clean comparison.** The reset itself changes results: the two-matrix block with reset gains (`mlp-silu-n1`) gains 0.006 on English and loses 0.011 on Portuguese financial text against the same block without the reset. Group-rational KAN must therefore be compared with `mlp-silu-n1`, which received the same reset. Against it, group-rational KAN is −0.006 on English and +0.005 on Portuguese financial text (both intervals include zero) and +0.008 on JSON (excludes zero). Learnable rational activations help slightly on structured output only, and they do not reach the gated block on the prose domains. These are seed-0 numbers; with three seeds the JSON gain is +0.004 and no longer resolved (section 6.7).
+Paired differences at seed 0:
+
+| Comparison | General English | Portuguese financial | JSON |
+|---|---|---|---|
+| `gr-kan-n1` − `mlp-silu` | −0.000 [−0.006, +0.006] | −0.006 [−0.013, +0.001] | +0.007 [+0.002, +0.012] |
+| `gr-kan-n1` − `ds-fresh` | −0.005 [−0.010, +0.001] | −0.011 [−0.017, −0.004] | −0.004 [−0.009, +0.000] |
+| `gr-kan-n1` − `mlp-silu-n1` (same reset; the clean group-rational KAN test) | −0.006 [−0.013, +0.001] | +0.005 [−0.001, +0.012] | +0.008 [+0.003, +0.013] |
+
+**The clean comparison.** The reset itself changes results: the two-matrix block with reset gains (`mlp-silu-n1`) gains 0.006 on English and loses 0.011 on Portuguese financial text against the same block without the reset. Group-rational KAN must therefore be compared with `mlp-silu-n1`, which received the same reset. Against it, group-rational KAN is −0.006 on English and +0.005 on Portuguese financial text (both intervals include zero) and +0.008 on JSON (excludes zero). Learnable rational activations help slightly on structured output only, and they do not reach the gated block on the prose domains. These are seed-0 numbers. Averaged over three seeds the JSON gain is +0.004, and its seed-level interval {−0.004, +0.013} includes zero (section 6.5).
+
+### 6.5 Rational blocks: three seeds
+
+Seeds 1 and 2 were added on 2026-11-27 for `ds-fresh`, `mlp-silu-n1`, `gr-kan-n1` and the new `mlp-rational-n1` (seeds 0–2). Every model was rescored on the CPU in float32; for the arms shared with section 6.1, the seed-0 scores match it (identical to four decimals in the results files). Results: `experiments/stage-b-distillation/b10-kan-ffn/results/b10-20261127/analysis-cpu-seeds.json`.
 
 **The rational block.** The learnable-rational activation alone, on the two-matrix block and with the same gain reset (`mlp-rational-n1`), was run on 2026-11-27 with three seeds. It trained stably from the first step. It is the strongest of the gains-reset arms, and group-rational KAN is below it on English (−0.008) and JSON (−0.005), both with seed-level intervals that exclude zero: placing the rational unit on the inputs of both matrices, as group-rational KAN does, is worse than using it once as the activation. The variant without the reset (`mlp-rational`) was not run.
 
-### 6.6 Training cost
+Agreement per seed, general English:
+
+| Arm | Seed 0 | Seed 1 | Seed 2 | Mean |
+|---|---|---|---|---|
+| `ds-fresh` (gated block, new) | 0.585 | 0.590 | 0.586 | 0.587 |
+| `mlp-silu-n1` (two-matrix block, gains reset) | 0.587 | 0.582 | 0.586 | 0.585 |
+| `mlp-rational-n1` (rational activation, gains reset) | 0.587 | 0.592 | 0.591 | **0.590** |
+| `gr-kan-n1` (group-rational KAN, gains reset) | 0.581 | 0.586 | 0.579 | 0.582 |
+
+The same seed moves an arm by up to 0.007 on English, as much as most of the single-seed differences in sections 6.2–6.4.
+
+Paired differences, mean over the three seeds. Each cell reads `mean [prompt 95% interval] {seed 95% interval}`:
+
+- **[prompt interval]** keeps the trained models fixed and resamples the 100 prompts (as in sections 6.2–6.4), using the per-prompt difference summed over the three seed pairs. It shows how much the result depends on which prompts were chosen, not on training luck.
+- **{seed interval}** keeps the prompts fixed and treats the three per-seed differences as the sample (t distribution, 2 degrees of freedom). With the prompts fixed, it estimates the mean paired difference across training seeds; individual runs can still differ in direction. This is the one that matters for a claim about the method, and with three seeds it is wide.
+
+Example: Group-rational KAN − two-matrix block on JSON is +0.004 [+0.002, +0.007] {−0.004, +0.013}. On these trained models the gain is consistent across prompts, but across training seeds its direction is unresolved.
+
+| Comparison | General English | Portuguese financial | JSON |
+|---|---|---|---|
+| `gr-kan-n1` − `mlp-silu-n1` | −0.003 [−0.006, +0.001] {−0.017, +0.011} | +0.002 [−0.003, +0.006] {−0.007, +0.010} | +0.004 [+0.002, +0.007] {−0.004, +0.013} |
+| `mlp-rational-n1` − `mlp-silu-n1` | +0.005 [+0.001, +0.009] {−0.007, +0.017} | +0.004 [+0.000, +0.009] {−0.002, +0.010} | **+0.009** [+0.006, +0.012] {+0.003, +0.015} |
+| `gr-kan-n1` − `mlp-rational-n1` | **−0.008** [−0.011, −0.005] {−0.016, −0.0002} | −0.003 [−0.006, +0.001] {−0.010, +0.005} | **−0.005** [−0.008, −0.002] {−0.007, −0.003} |
+| `gr-kan-n1` − `ds-fresh` | **−0.005** [−0.009, −0.002] {−0.009, −0.001} | **−0.013** [−0.017, −0.009] {−0.019, −0.008} | −0.000 [−0.003, +0.003] {−0.009, +0.009} |
+| `mlp-rational-n1` − `ds-fresh` | +0.003 [−0.000, +0.006] {−0.001, +0.007} | **−0.011** [−0.015, −0.006] {−0.016, −0.005} | +0.005 [+0.002, +0.007] {−0.006, +0.015} |
+
+Bold: both intervals exclude zero. Per-seed differences and their standard deviation are in the results file.
+
+- **Group-rational KAN fails the stop rule with three seeds as with one.** Its seed-level intervals against its matched two-matrix block include zero on every domain, and it is below the gated block on both prose domains.
+- **The learnable rational activation is a small, real improvement over the fixed activation only on JSON** (+0.009). Its English gain (+0.005) has a seed-level interval that includes zero.
+- **No variant beats the gated block the student already uses.** The rational block is level with it on English and JSON and loses 0.011 on Portuguese financial text.
+- **Single-seed conclusions were too confident in one place.** The +0.008 JSON gain of group-rational KAN over its matched two-matrix block (section 6.4) is +0.004 on three seeds, and its seed-level interval includes zero.
+
+## 7. Training cost
 
 | Arm | Wall time for 96M tokens | Steady speed (tokens/s) |
 |---|---|---|
@@ -236,61 +290,24 @@ Some runs on 2026-11-26 shared the machine with analysis jobs, which slowed the 
 
 Without activation checkpointing (recomputing the block in the backward pass instead of storing its intermediate values), the rational and KAN blocks did not fit in 8 GB even at one sequence per step. With it, their peak memory matches the gated block, and `torch.compile` raises the KAN from 4,700 to 14,000–21,000 tokens/s. On the CPU, where the draft runs, the KAN's basis evaluation is extra work per token whose cost is unmeasured.
 
-### 6.7 Three seeds
-
-Seeds 1 and 2 were added on 2026-11-27 for `ds-fresh`, `mlp-silu-n1`, `gr-kan-n1` and the new `mlp-rational-n1` (seeds 0–2). Every model was rescored on the CPU in float32; for the arms shared with section 6.1, the seed-0 scores match it (identical to four decimals in the results files). Results: `experiments/stage-b-distillation/b10-kan-ffn/results/b10-20261127/analysis-cpu-seeds.json`.
-
-Agreement per seed, general English:
-
-| Arm | Seed 0 | Seed 1 | Seed 2 | Mean |
-|---|---|---|---|---|
-| `ds-fresh` (gated block, new) | 0.585 | 0.590 | 0.586 | 0.587 |
-| `mlp-silu-n1` (two-matrix block, gains reset) | 0.587 | 0.582 | 0.586 | 0.585 |
-| `mlp-rational-n1` (rational activation, gains reset) | 0.587 | 0.592 | 0.591 | **0.590** |
-| `gr-kan-n1` (group-rational KAN, gains reset) | 0.581 | 0.586 | 0.579 | 0.582 |
-
-The same seed moves an arm by up to 0.007 on English, as much as most of the single-seed differences in section 6.2.
-
-Paired differences, mean over the three seeds. Each cell reads `mean [prompt 95% interval] {seed 95% interval}`:
-
-- **[prompt interval]** keeps the trained models fixed and resamples the 100 prompts (as in section 6.2), using the per-prompt difference summed over the three seed pairs. It shows how much the result depends on which prompts were chosen, not on training luck.
-- **{seed interval}** keeps the prompts fixed and treats the three per-seed differences as the sample (t distribution, 2 degrees of freedom). With the prompts fixed, it estimates the mean paired difference across training seeds; individual runs can still differ in direction. This is the one that matters for a claim about the method, and with three seeds it is wide.
-
-Example: Group-rational KAN − two-matrix block on JSON is +0.004 [+0.002, +0.007] {−0.004, +0.013}. On these trained models the gain is consistent across prompts, but across training seeds its direction is unresolved.
-
-| Comparison | General English | Portuguese financial | JSON |
-|---|---|---|---|
-| `gr-kan-n1` − `mlp-silu-n1` | −0.003 [−0.006, +0.001] {−0.017, +0.011} | +0.002 [−0.003, +0.006] {−0.007, +0.010} | +0.004 [+0.002, +0.007] {−0.004, +0.013} |
-| `mlp-rational-n1` − `mlp-silu-n1` | +0.005 [+0.001, +0.009] {−0.007, +0.017} | +0.004 [+0.000, +0.009] {−0.002, +0.010} | **+0.009** [+0.006, +0.012] {+0.003, +0.015} |
-| `gr-kan-n1` − `mlp-rational-n1` | **−0.008** [−0.011, −0.005] {−0.016, −0.0002} | −0.003 [−0.006, +0.001] {−0.010, +0.005} | **−0.005** [−0.008, −0.002] {−0.007, −0.003} |
-| `gr-kan-n1` − `ds-fresh` | **−0.005** [−0.009, −0.002] {−0.009, −0.001} | **−0.013** [−0.017, −0.009] {−0.019, −0.008} | −0.000 [−0.003, +0.003] {−0.009, +0.009} |
-| `mlp-rational-n1` − `ds-fresh` | +0.003 [−0.000, +0.006] {−0.001, +0.007} | **−0.011** [−0.015, −0.006] {−0.016, −0.005} | +0.005 [+0.002, +0.007] {−0.006, +0.015} |
-
-Bold: both intervals exclude zero. Per-seed differences and their standard deviation are in the results file.
-
-- **Group-rational KAN fails the stop rule with three seeds as with one.** Its seed-level intervals against its matched two-matrix block include zero on every domain, and it is below the gated block on both prose domains.
-- **The learnable rational activation is a small, real improvement over the fixed activation only on JSON** (+0.009). Its English gain (+0.005) has a seed-level interval that includes zero.
-- **No variant beats the gated block the student already uses.** The rational block is level with it on English and JSON and loses 0.011 on Portuguese financial text.
-- **Single-seed conclusions were too confident in one place.** The +0.008 JSON gain of group-rational KAN over its matched two-matrix block (section 6.5) is +0.004 on three seeds, and its seed-level interval includes zero.
-
-## 7. Reading the results
+## 8. Reading the results
 
 - **Every KAN arm fails the experiment's stop rule.** The rule (section 5) asks for a positive English difference against both controls with the lower interval bound above zero. Both B-spline arms are below both controls; group-rational KAN does not differ significantly from its matched two-matrix block on English and is below the gated block.
-- **Imitating the trained block is a good start, not a good model.** The fitted start gives +0.12 at 4M tokens and +0.010 at the end on English, but it is worse on JSON (−0.011), and it does not reach the ordinary blocks.
+- **Imitating the trained block is a good start, not a good model.** Against the fresh gated block, the fitted KAN leads by about 0.12 on English at 4M tokens and trails by 0.011 at 96M. Against the unfitted KAN it ends +0.010 on English but −0.011 on JSON. It does not reach the ordinary blocks.
 - **The result agrees with the independent comparison** of Yu et al. (2024): at matched parameters, KANs lose to ordinary layers outside symbolic-formula fitting. Here the comparison is matched in runtime bytes, which is what matters for a cache-resident draft.
 - **Removing the gate costs a little on JSON.** In seed 0, replacing the 1536-wide gated block with the byte-matched 2304-wide two-matrix block lowers JSON agreement by 0.011 [−0.017, −0.006]; both prose differences are −0.005 with intervals that include zero. The gated block stays the baseline for the student.
 - **Training a fresh block for 96M more tokens helps** (`ds-fresh` against the b5 start: +0.016 on English, +0.038 on Portuguese financial text). Keeping the trained block helps more on English (`ds-cont`: +0.026 over the start, and +0.010 over `ds-fresh`), while the fresh block learns the Portuguese financial domain better (+0.019 over `ds-cont`). This is the largest effect measured tonight, and it has nothing to do with KANs: the student was not yet saturated at 96M tokens.
 
-## 8. Limitations
+## 9. Limitations
 
-- **Seeds.** The B-spline arms, `mlp-silu` and `ds-cont` have one seed; their intervals cover prompt variation only. `ds-fresh`, `mlp-silu-n1`, `mlp-rational-n1` and `gr-kan-n1` have three seeds (section 6.7). With three seeds, precision varies by comparison: on English, the rational block's +0.005 over the two-matrix block has a seed interval of {−0.007, +0.017}, while the group-rational KAN's −0.005 against `ds-fresh` has {−0.009, −0.001}.
+- **Seeds.** The B-spline arms, `mlp-silu` and `ds-cont` have one seed; their intervals cover prompt variation only. `ds-fresh`, `mlp-silu-n1`, `mlp-rational-n1` and `gr-kan-n1` have three seeds (section 6.5). With three seeds, precision varies by comparison: on English, the rational block's +0.005 over the two-matrix block has a seed interval of {−0.007, +0.017}, while the group-rational KAN's −0.005 against `ds-fresh` has {−0.009, −0.001}.
 - **Development evaluation.** The 100 prompts per domain were used throughout development by the same agents that ran and scored the experiment. They are not a sealed test set (see the status note).
 - **Agreement, not speed.** No KAN draft ran inside llama.cpp, so there is no end-to-end speed. Because the KAN loses on agreement, the speed test was not built.
 - **Inherited input scaling.** Both B-spline arms inherited b5's trained input gains. The reset was tested for group-rational KAN, the two-matrix block and the rational block, but never for a spline arm. The spline arms' inputs pass through those inherited gains, which reach 191 in the last layer; the `-n1` arms start with them set to 1. In the trained KAN, 0.5–8.5% of the spline inputs fall outside the spline grid [−2, 2] in layers 0–10, and 37% in layer 11; there, only the block's ordinary weight path is active. A grid sized to the inputs might narrow the gap.
 - **Untuned KAN settings.** One grid size (G = 5), one grid range, and one fitting schedule were tried.
 - **Scoring precision.** These scores were computed in float32 on the CPU. The training-time scores, in bfloat16 on the GPU, differ by about 0.001 (0.5693 against 0.5679 for the b5 student on English).
 
-## 9. What next
+## 10. What next
 
 - **Close the KAN deployment work.** Neither the B-spline nor the group-rational KAN block cleared the decision rule, so the existing gated-block CPU graph stays, and neither the spline basis kernel nor the rational-function kernel for llama.cpp is built.
 - **Do not port the learnable rational activation either.** Against `mlp-silu-n1`, only its JSON gain (+0.009) has a seed interval above zero; against `ds-fresh`, its seed-level intervals include zero on English and JSON and lie below zero on Portuguese financial text; and it trains about 1.8× slower. Reopen only if its English seed-level interval against both controls has a positive lower bound.

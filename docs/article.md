@@ -23,6 +23,20 @@ This project asks a hardware question on top of that idea. A desktop PC also has
 | Training | PyTorch on the same RTX 3070 |
 | Evaluation domains | General English text (Wikipedia), Portuguese financial text (minutes of the Brazilian central bank's monetary policy committee), and structured requests answered in JSON (JavaScript Object Notation, a text format with named fields, such as `{"status": "ok"}`) |
 
+```mermaid
+flowchart LR
+  subgraph CPU["CPU: Ryzen 5 5500X3D, 96 MB L3 cache"]
+    D["Draft (student)<br/>weights read per token sized to stay in L3"]
+  end
+  subgraph GPU["GPU: RTX 3070, 8 GB"]
+    T["Target: Qwen3-8B Q4_K_M<br/>about 5 GB of weights"]
+  end
+  D -- "γ guessed tokens" --> T
+  T -- "accepted tokens + one token of its own" --> D
+```
+
+*Figure 1. Where each model runs. Both run in one llama.cpp process; tokens and the target's output scores cross between CPU and GPU over PCIe.*
+
 All data is public. The financial minutes used for evaluation are later documents than the ones used for training, so the model never sees the evaluation text.
 
 ## 3. Speculative decoding
@@ -46,6 +60,20 @@ p'(x) = \frac{\max\big(0,\, p(x) - q(x)\big)}{\sum_y \max\big(0,\, p(y) - q(y)\b
 $$
 
    and the cycle ends. If all $\gamma$ tokens are accepted, the target's distribution at position $\gamma + 1$ is already available, so one extra token is sampled from it for free.
+
+```mermaid
+sequenceDiagram
+  participant D as Draft (CPU)
+  participant T as Target (GPU)
+  Note over D: guesses x1 … xγ, one token at a time
+  D->>T: context + x1 … xγ
+  Note over T: one forward pass scores all γ + 1 positions
+  Note over T: accepts x1, x2, … up to the first rejection
+  T-->>D: accepted tokens + one token from the target
+  Note over D,T: example with γ = 4: x1, x2 accepted, x3 rejected<br/>→ 3 new tokens (x1, x2, replacement), x4 discarded
+```
+
+*Figure 2. One cycle of speculative decoding. The next cycle starts from the extended text.*
 
 In exact arithmetic, sampling with this rule gives every continuation the same probability as sampling from the target alone: speculative decoding changes speed, not the text distribution. Section 7.9 asks a separate question under greedy decoding: do the two paths produce exactly the same text? In greedy decoding (always taking the most likely token) the rule reduces to a simple check: $x_i$ is accepted if and only if it equals the target's most likely token at that position.
 
@@ -163,6 +191,18 @@ A student can start from random weights or from a shrunk copy of an existing mod
 3. **Student training:** the student reads the same text and minimizes the loss above, with the domains mixed in fixed proportions.
 4. **Offline evaluation:** the 8B model generates greedy continuations of held-out prompts (100 per domain, up to 128 tokens each). For each generated position, the measure is whether the student's top token equals the target's. That fraction is the greedy acceptance rate $\alpha$, measured without running the full speculative loop. Confidence intervals come from resampling prompts.
 
+```mermaid
+flowchart LR
+  TXT["Training text<br/>about 25M tokens"] --> TEA["Teacher scoring<br/>Qwen3-8B on GPU<br/>top-32 probabilities, 4.5 GB"]
+  TEA --> TRN["Student training<br/>KL loss of section 5.2"]
+  PRN["Pruned Qwen3-0.6B<br/>section 5.4"] --> TRN
+  TRN --> EVA["Offline evaluation<br/>greedy agreement α<br/>100 prompts per domain"]
+  EVA --> CNV["Conversion to llama.cpp<br/>with vocabulary map, section 7.1"]
+  CNV --> SPD["Speed runs<br/>section 7"]
+```
+
+*Figure 3. From text to measured speedup. Offline evaluation takes minutes and is used to compare students; only promising ones go on to speed runs.*
+
 ## 6. First results
 
 Three students were trained with the same data, size, and budget of 24 million training tokens. The best of them, the first row of the table, is called the *pilot student* in the rest of the article. Each run took about 14 minutes on the RTX 3070. They differ in how they learn and where they start, which isolates the effect of each choice.
@@ -215,6 +255,13 @@ Follow-up runs kept the best recipe (distilled, pruned start) and changed one th
 ### 7.1 Running the student inside llama.cpp
 
 llama.cpp expects a draft model to produce a score for every token of the target's vocabulary. The student scores only its 32,768 kept tokens, so a small change to llama.cpp was needed. The model file now carries a map from each vocabulary token to its row in the student's output layer. After computing the reduced scores, the engine expands them to the full vocabulary and gives every token outside the kept set a score of minus infinity, so it can never be drafted. The rest of the engine, including sampling and the speculative loop, is unchanged.
+
+```mermaid
+flowchart LR
+  H["student's last<br/>hidden state"] --> O["output layer<br/>32,768 scores"] --> M["vocabulary map<br/>token → row"] --> F["151,936 scores<br/>tokens outside the kept set: −∞"] --> S["unchanged sampler<br/>and speculative loop"]
+```
+
+*Figure 4. How the student's reduced output is widened to the target's full vocabulary inside llama.cpp.*
 
 Two checks confirmed the conversion. The engine's probabilities for the converted student match those of the original training code. And in an initial comparison, speculative decoding with the student as the draft produced the same text as the target alone, as the method intends. A broader greedy test (section 7.9) found exact matches on only about half of the prompts. The converted student occupies 139 MB at 8-bit precision. About 82 MB of that is the input embedding table, of which only one row is read per token.
 
@@ -322,6 +369,22 @@ The server's own GPU memory was measured with the benchmark settings (2,048-toke
 These measurements use the structured student with the original loss. In llama.cpp's loop the GPU waits while the draft runs and the CPU waits while the GPU verifies. The cost of each part was measured separately. A target pass on the RTX 3070 takes 14–15 ms whether it checks 1 or 7 tokens, because verification is limited by reading the weights. The draft takes 1.7 ms per token on the CPU. Per step, drafting is therefore 16% of the time at $\gamma = 2$ and about a third at $\gamma = 6$. The remaining step time exceeds draft plus verification by 3–8 ms, spent on sampling, catching the draft up and server bookkeeping.
 
 All table entries below are speedups over the target alone; only the first column is measured, and the other two are projections. For example, on JSON with six drafted tokens the sequential loop reached 2.04×, drafting ahead along one guessed continuation projects to 2.36×, and hiding all drafting time gives an upper bound of 2.94×. Two bounds follow from the measured step times. The simplest overlap keeps drafting during verification on the assumption that every drafted token and the target's extra token will match the draft; the work is useful only when they do, with probability about $\alpha^{\gamma+1}$. An ideal overlap hides the drafting on every step, which would require drafting for several possible outcomes at once; the idle CPU has time for about 8 draft tokens per verification.
+
+```mermaid
+flowchart LR
+  subgraph SEQ["Sequential loop (measured)"]
+    direction LR
+    a1["CPU drafts block 1"] --> a2["GPU verifies block 1<br/>CPU idle"] --> a3["CPU drafts block 2<br/>GPU idle"] --> a4["GPU verifies block 2"]
+  end
+  subgraph OVL["Draft ahead (projected)"]
+    direction LR
+    b1["CPU drafts block 1"] --> b2["GPU verifies block 1<br/>while CPU drafts block 2,<br/>assuming all of block 1 is accepted"] --> b3{"all accepted?"}
+    b3 -- "yes" --> b4["GPU verifies block 2 at once"]
+    b3 -- "no" --> b5["discard block 2, redraft"]
+  end
+```
+
+*Figure 5. Sequential and overlapped loops. Drafting ahead saves the drafting time only when the guess about block 1 was right, which happens with probability about α^(γ+1).*
 
 | $\gamma$ | Domain | Measured | Draft ahead | Ideal |
 |---|---|---|---|---|

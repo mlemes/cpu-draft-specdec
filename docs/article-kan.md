@@ -21,6 +21,20 @@ An ordinary feed-forward layer multiplies its input by a weight matrix and then 
 
 A KAN layer puts a small learnable function on every connection instead (Liu et al. 2024). In the original form, each function is a spline: a smooth curve built from G + k basis pieces, here G = 5 intervals of cubic (k = 3) pieces, plus one ordinary weight. So each connection carries G + k + 1 = 9 numbers instead of 1.
 
+```mermaid
+flowchart LR
+  subgraph ORD["Ordinary layer"]
+    direction LR
+    xa(("x_i")) -- "w_ij · x_i<br/>1 number per connection" --> sa["Σ over inputs"] --> fa["fixed SiLU"] --> ya(("y_j"))
+  end
+  subgraph KANL["KAN layer (as implemented here)"]
+    direction LR
+    xb(("x_i")) -- "w_ij · SiLU(x_i) + spline_ij(x_i)<br/>9 numbers per connection" --> sb["Σ over inputs"] --> yb(("y_j"))
+  end
+```
+
+*Figure 1. One connection from input i to output j. The ordinary layer learns one weight per connection and applies the same fixed function to every output. The KAN layer learns a curve per connection: an ordinary weight on SiLU(x) plus a cubic spline with 8 coefficients, defined on the grid [−2, 2] (`KANLinear` in `src/train/student.py`).*
+
 Two lighter variants keep most of the ordinary layer:
 
 - **Rational activation.** The fixed SiLU is replaced by a learnable ratio of two polynomials, shared by groups of channels. This costs a few dozen numbers per layer.
@@ -41,6 +55,34 @@ A KAN with the same layer widths as the student would read about 9 times as many
 
 The rest of the model is identical: attention, embeddings and the output head over the 32,768-token draft vocabulary. The counts come from the tensor layout (`configs/budget.py`). Only the feed-forward block (about half of the per-token bytes) changes.
 
+```mermaid
+flowchart LR
+  subgraph SW["D-S: SwiGLU"]
+    direction LR
+    s0["x (512)"] --> sg["gate 512→1536"] --> ss["SiLU"] --> sm["×"]
+    s0 --> su["up 512→1536"] --> sm
+    sm --> sd["down 1536→512"]
+  end
+  subgraph ML["Two-matrix MLP"]
+    direction LR
+    m0["x (512)"] --> mu["up 512→2304"] --> ms["SiLU"] --> md["down 2304→512"]
+  end
+  subgraph RM["Rational MLP"]
+    direction LR
+    r0["x (512)"] --> ru["up 512→2304"] --> rr["rational<br/>starts as SiLU"] --> rd["down 2304→512"]
+  end
+  subgraph GR["GR-KAN"]
+    direction LR
+    g0["x (512)"] --> g1["rational<br/>starts as identity"] --> gu["up 512→2304"] --> g2["rational<br/>starts as SiLU"] --> gd["down 2304→512"]
+  end
+  subgraph BS["B-spline KAN"]
+    direction LR
+    b0["x (512)"] --> b1["KAN layer 512→256"] --> bn["LayerNorm<br/>no gains"] --> b2["KAN layer 256→512"]
+  end
+```
+
+*Figure 2. The five feed-forward blocks, all reading about 2.36 million weights per layer. Boxes with arrows such as 512→2304 are weight matrices (or KAN layers, Figure 1); the rest are elementwise functions with at most a few dozen parameters. The rational functions are shared by groups of channels. Code: `build_ffn` in `src/train/student.py`.*
+
 ## 4. The variants
 
 The arms form matched comparisons. Each arm differs from the arm in its "Compare with" column by one change; comparisons outside that column (for example `gr-kan-n1` against `ds-fresh`, which changes both the block and the input gains) measure the complete replacement against the SwiGLU baseline:
@@ -57,6 +99,25 @@ The arms form matched comparisons. Each arm differs from the arm in its "Compare
 | `mlp-silu-n1` | `mlp-silu` with the pre-block normalization gains reset to 1. | `mlp-silu` |
 | `gr-kan-n1` | GR-KAN with the same reset. | `mlp-silu-n1`, `ds-fresh` |
 | `mlp-rational-n1` | The SiLU MLP with SiLU replaced by a learnable rational function, same reset. | `mlp-silu-n1`, `ds-fresh` |
+
+```mermaid
+flowchart LR
+  REF["ds-ref<br/>b5 student, not retrained"] -- "96M more tokens" --> CONT["ds-cont"]
+  CONT -- "block reset to random" --> FRESH["ds-fresh<br/>SwiGLU control"]
+  FRESH -- "gate removed, width 2304" --> SILU["mlp-silu"]
+  SILU -- "per-connection splines" --> BSP["kan-bspline"]
+  BSP -- "fitted start" --> FIT["kan-bspline-fit"]
+  SILU -.->|"rational on both inputs<br/>(diverged)"| GRK["gr-kan"]
+  SILU -- "gains reset to 1" --> SILUN["mlp-silu-n1"]
+  SILUN -- "rational on both inputs" --> GRKN["gr-kan-n1"]
+  SILUN -- "SiLU → rational" --> RATN["mlp-rational-n1"]
+  classDef kan fill:#fde2c8,stroke:#b5651d,color:#000
+  classDef ctl fill:#d6e6f5,stroke:#2b6cb0,color:#000
+  class BSP,FIT,GRK,GRKN,RATN kan
+  class REF,CONT,FRESH,SILU,SILUN ctl
+```
+
+*Figure 3. How the arms relate. Each arrow is one change, from the control to the arm it is compared with. Blue: ordinary blocks (controls); orange: KAN and rational blocks. Every trained arm also gets 96M tokens of training; `ds-ref` is the shared starting point and is not retrained.*
 
 The suffix `-n1` means the normalization gains in front of the new block start at 1 instead of the values learned by b5 (section 6.5). The rational MLP without the reset (`mlp-rational`) was not run.
 
@@ -133,6 +194,14 @@ So a byte-matched KAN, 256 units wide, captures about 55–80% of what the 1536-
 ### 6.5 The rational variants
 
 **First attempt: divergence.** The GR-KAN arm (`gr-kan`) failed from the first step: loss 10.4, gradient norm 2.7 × 10⁷, and NaN by step 11. The cause is the input it receives. Each block's input passes through the b5 student's normalization layer, whose trained per-channel gains reach 191 in the last layer, so the new rational unit saw inputs up to 92. A degree-5 polynomial evaluated at 92 is about 6.6 × 10⁹, and its coefficients' gradients swamped everything else.
+
+```mermaid
+flowchart LR
+  RS["residual stream"] --> NORM["RMSNorm<br/>trained gains up to 191"] --> RAT["rational unit<br/>inputs up to 92"] --> POLY["degree-5 polynomial<br/>about 6.6 × 10⁹ at 92"] --> FAIL["gradient norm 2.7 × 10⁷<br/>NaN by step 11"]
+  RESET["-n1 arms: gains reset to 1<br/>CPU probe: first-step gradient<br/>norm 7.9 × 10⁶ → 335"] -.->|"applies here"| NORM
+```
+
+*Figure 4. Why `gr-kan` diverged and what the `-n1` reset changes. The reset acts only on the normalization in front of the new block.*
 
 A second weakness is built into the rational form itself. The SiLU-shaped starting function is accurate on the interval it was fitted on (±4, error 0.014), but far outside it, it behaves like a straight line on *both* sides: f(−30) = −3.4 and f(100) = 661, where SiLU gives about 0 and 100. A ratio of a degree-5 and a degree-4 polynomial cannot follow SiLU's flat left tail. The original GR-KAN avoids both problems because its inputs come straight out of a normalization layer with gains near 1.
 

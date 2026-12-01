@@ -1,0 +1,38 @@
+{
+ "eval_dir": "/mnt/hdd1/cpu-draft-specdec/eval/d98cdcbd03e1",
+ "contrasts": [
+  {
+   "contrast": "q2-ds-wsp-vs-rand",
+   "domain": "general",
+   "type": "welch",
+   "delta": 0.0008322210881683834,
+   "run_lower": -0.0007979287545721791,
+   "prompt_ci95": [
+    -0.00017309450321897058,
+    0.0019064857182813939
+   ]
+  },
+  {
+   "contrast": "q2-ds-wsp-vs-rand",
+   "domain": "pt_fin",
+   "type": "welch",
+   "delta": 0.0005355174043156774,
+   "run_lower": -0.00073361058725012,
+   "prompt_ci95": [
+    -0.0009767278188494218,
+    0.002063734766481535
+   ]
+  },
+  {
+   "contrast": "q2-ds-wsp-vs-rand",
+   "domain": "json",
+   "type": "welch",
+   "delta": -0.0002035364457448896,
+   "run_lower": -0.001776978768970248,
+   "prompt_ci95": [
+    -0.0010403807823277653,
+    0.0006297614502234413
+   ]
+  }
+ ]
+}

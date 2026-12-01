@@ -251,6 +251,7 @@ def refit_radii(
     batches: Iterable[torch.Tensor],
     max_samples: int = 200_000,
     extend: str = "none",
+    keep_same: bool = False,
 ) -> tuple[Student, list[dict]]:
     """Return a copy of ``model`` with new per-map radii and refitted spline weights.
 
@@ -309,7 +310,8 @@ def refit_radii(
         for feature in range(n_features):
             block = slice(feature * n_basis, (feature + 1) * n_basis)
             x_feature = samples[:, feature].to(torch.float64)
-            if x_feature.numel() == 0:
+            if x_feature.numel() == 0 or (keep_same and new_rng == old_rng):
+                # keep_same: a map given its current radius is left exactly as trained.
                 transform = torch.eye(n_basis, dtype=torch.float64)
             else:
                 basis_old = bspline_basis(_target_x(x_feature, old_rng, extend), grid, order, old_rng)
@@ -328,7 +330,7 @@ def refit_radii(
                 )
             )
 
-        rel_err = _relative_spline_error(
+        rel_err = 0.0 if (keep_same and new_rng == old_rng) else _relative_spline_error(
             samples,
             old_weight,
             new_weight,

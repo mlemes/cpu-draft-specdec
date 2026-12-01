@@ -6,17 +6,16 @@ rng + 3h and are exactly zero beyond it, where only the map's ordinary linear pa
 remains. Today every map uses rng = 2.0. The model was trained with this grid, and some maps receive
 inputs far outside it.
 
-Your task: choose a new grid radius rng for each of the 24 maps. After you answer, the spline coefficients
-of each map are refitted automatically by least squares on a sample of real inputs, with the new grid, to a
-REPAIRED target: inside the current grid [-2, 2] the target is the current spline; outside it, the target
-continues the spline with its value at the nearest grid edge (instead of the current fall-off to zero).
-The new radius therefore decides how far out this continuation is represented: with rng = 2 the repaired
-target is reproduced only as far as the partial support reaches (2 + 3h), and beyond the new support the
-spline output is zero again. A radius that is too small leaves inputs without the repair; one that is too
-large makes the 5 intervals coarse, so the trained shape inside [-2, 2] is fitted less exactly. The goal
-is that the refitted model agrees as often as possible with its teacher model (greedy next-token
-agreement on held-out text). Whether the repair helps at all is unknown; keeping the trained function
-(rng = 2 everywhere) is a legitimate answer.
+Your task: choose a grid radius for each of the 24 maps.
+- Radius exactly 2.0: that map is left exactly as trained (no change at all).
+- Any other radius r: that map's splines are replaced by a least-squares refit, on a sample of real
+  inputs, on the new grid [-r, r] (step 2r/5), of a REPAIRED function: inside [-2, 2] the current spline;
+  outside it, the spline continued with its value at the nearest grid edge (instead of the current
+  fall-off to zero). Beyond the new support (r + 3 * 2r/5) the output is zero again. A larger r repairs
+  more of the tail but makes the 5 intervals coarser, so the trained shape inside [-2, 2] is fitted less
+  exactly; r < 2 shrinks the grid.
+The goal is that the resulting model agrees as often as possible with its teacher model (greedy next-token
+agreement on held-out text). Whether the repair helps at all is unknown; keeping maps at 2.0 is legitimate.
 
 Statistics per map (inputs from 200k tokens of training text). Columns: layer, map, current rng, h,
 support fractions (full = inside [-rng, rng), partial, zero), quantiles of |x| (p50 p90 p95 p99 p99.9

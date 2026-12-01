@@ -1,0 +1,1 @@
+{"note":"Answers to the second Q1 brief (2026-12-01), discarded: the brief said both that radius 2.0 keeps the trained function and that radius 2.0 refits to the repaired target. Neon run 1 (task faabcb6d-b969-4cfe-8352-6b56835c2077) answered 2.0 everywhere; neon runs 0 and 2 (8c177c0b..., 6db99056...) were in flight and are ignored."}

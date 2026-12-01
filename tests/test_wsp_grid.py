@@ -218,3 +218,16 @@ def test_refit_clamp_fits_edge_continuation_on_samples():
     assert max(r["rel_err"] for r in rep_clamp) < 0.2
     with pytest.raises(ValueError):
         grid.refit_radii(model, [3.0] * (2 * LAYERS), batches, extend="mirror")
+
+
+def test_refit_keep_same_leaves_map_unchanged():
+    from wsp import grid
+
+    model = _student()
+    batches = [torch.randint(0, VP, (4, 16)) for _ in range(2)]
+    radii = [1.0] * (2 * LAYERS)
+    radii[1] = 2.0
+    new, rep = grid.refit_radii(model, radii, batches, extend="clamp", keep_same=True)
+    assert torch.equal(new.layers[0].mlp.kan1.spline_weight, model.layers[0].mlp.kan1.spline_weight)
+    assert not torch.equal(new.layers[0].mlp.kan2.spline_weight, model.layers[0].mlp.kan2.spline_weight)
+    assert rep[0]["rel_err"] == 0.0

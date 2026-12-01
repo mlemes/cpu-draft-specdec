@@ -1,0 +1,71 @@
+{
+ "eval_dir": "/mnt/hdd1/cpu-draft-specdec/eval/d98cdcbd03e1",
+ "contrasts": [
+  {
+   "contrast": "kd-kb",
+   "domain": "general",
+   "type": "welch",
+   "delta": -0.009185836539216452,
+   "run_lower": -0.012683293716171287,
+   "prompt_ci95": [
+    -0.015282031249999998,
+    -0.003249929841755219
+   ]
+  },
+  {
+   "contrast": "kd-kb",
+   "domain": "pt_fin",
+   "type": "welch",
+   "delta": -0.024303039848795227,
+   "run_lower": -0.029374489248698024,
+   "prompt_ci95": [
+    -0.0298125804752717,
+    -0.01907734375000001
+   ]
+  },
+  {
+   "contrast": "kd-kb",
+   "domain": "json",
+   "type": "welch",
+   "delta": -0.051800025442055864,
+   "run_lower": -0.0539115400721748,
+   "prompt_ci95": [
+    -0.05753799456670839,
+    -0.04611639214999824
+   ]
+  },
+  {
+   "contrast": "kd-ds",
+   "domain": "general",
+   "type": "welch",
+   "delta": -0.003548716338227176,
+   "run_lower": -0.005274132898748479,
+   "prompt_ci95": [
+    -0.007812499999999996,
+    0.0007454964911585178
+   ]
+  },
+  {
+   "contrast": "kd-ds",
+   "domain": "pt_fin",
+   "type": "welch",
+   "delta": -0.02959521184438485,
+   "run_lower": -0.031384599512591795,
+   "prompt_ci95": [
+    -0.03597598742185879,
+    -0.024066388407623235
+   ]
+  },
+  {
+   "contrast": "kd-ds",
+   "domain": "json",
+   "type": "welch",
+   "delta": -0.0589746851545605,
+   "run_lower": -0.061052008145526464,
+   "prompt_ci95": [
+    -0.06519969993480261,
+    -0.053269629663314756
+   ]
+  }
+ ]
+}

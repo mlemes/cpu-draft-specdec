@@ -1,0 +1,22 @@
+{
+  "candidates": [
+    [
+      {"op": "scale", "tensor": "layers.11.mlp.kan2.base_weight", "rows": null, "cols": null, "factor": 0.85}
+    ],
+    [
+      {"op": "reset", "tensor": "layers.11.mlp.kan2.base_weight", "rows": null, "cols": null},
+      {"op": "scale", "tensor": "layers.11.mlp.kan2.base_weight", "rows": null, "cols": null, "factor": 1.15}
+    ],
+    [
+      {"op": "scale", "tensor": "layers.11.mlp.kan1.base_weight", "rows": [0, 128], "cols": null, "factor": 0.85}
+    ],
+    [
+      {"op": "reset", "tensor": "layers.11.mlp.kan1.base_weight", "rows": [0, 128], "cols": null},
+      {"op": "scale", "tensor": "layers.11.mlp.kan1.base_weight", "rows": [0, 128], "cols": null, "factor": 1.15}
+    ],
+    [
+      {"op": "scale", "tensor": "layers.11.mlp.kan2.spline_weight", "rows": null, "cols": [0, 128], "factor": 1.12}
+    ]
+  ],
+  "notes": "Test lower and higher gain in each base projection of the final feed-forward layer, then test higher gain on a spline slice. Use the original values as the reference for each gain factor."
+}

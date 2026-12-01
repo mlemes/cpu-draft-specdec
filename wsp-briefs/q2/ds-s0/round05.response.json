@@ -1,0 +1,22 @@
+{
+  "candidates": [
+    [
+      {"op": "scale", "tensor": "layers.9.mlp.up_proj.weight", "rows": [512, 544], "cols": null, "factor": 1.16}
+    ],
+    [
+      {"op": "reset", "tensor": "layers.9.mlp.up_proj.weight", "rows": [512, 544], "cols": null},
+      {"op": "scale", "tensor": "layers.9.mlp.up_proj.weight", "rows": [512, 544], "cols": null, "factor": 0.84}
+    ],
+    [
+      {"op": "scale", "tensor": "layers.7.mlp.gate_proj.weight", "rows": [768, 792], "cols": null, "factor": 0.86}
+    ],
+    [
+      {"op": "reset", "tensor": "layers.7.mlp.gate_proj.weight", "rows": [768, 792], "cols": null},
+      {"op": "scale", "tensor": "layers.7.mlp.gate_proj.weight", "rows": [768, 792], "cols": null, "factor": 1.14}
+    ],
+    [
+      {"op": "scale", "tensor": "layers.10.mlp.down_proj.weight", "rows": null, "cols": [1024, 1048], "factor": 0.85}
+    ]
+  ],
+  "notes": "Compare amplification and attenuation from the original weights on a layer 9 up-projection block and a layer 7 gate-projection block. Then test attenuating a layer 10 down-projection block. Keep the blocks small enough to retain all three edits if each improves mean teacher agreement."
+}

@@ -1,0 +1,22 @@
+{
+  "candidates": [
+    [
+      {"op": "reset", "tensor": "layers.11.mlp.kan2.base_weight", "rows": null, "cols": null},
+      {"op": "scale", "tensor": "layers.11.mlp.kan2.base_weight", "rows": null, "cols": null, "factor": 1.13}
+    ],
+    [
+      {"op": "reset", "tensor": "layers.11.mlp.kan2.base_weight", "rows": null, "cols": null},
+      {"op": "scale", "tensor": "layers.11.mlp.kan2.base_weight", "rows": null, "cols": null, "factor": 1.18}
+    ],
+    [
+      {"op": "scale", "tensor": "layers.10.mlp.kan2.base_weight", "rows": null, "cols": null, "factor": 1.045}
+    ],
+    [
+      {"op": "scale", "tensor": "layers.11.mlp.kan1.base_weight", "rows": [96, 112], "cols": null, "factor": 0.88}
+    ],
+    [
+      {"op": "scale", "tensor": "layers.10.mlp.kan2.spline_weight", "rows": [0, 4], "cols": null, "factor": 0.90}
+    ]
+  ],
+  "notes": "[E] If the current layer 11 KAN2 base edit is a uniform gain, its RMS values imply 1.16. [U] Test gains of 1.13 and 1.18 against that setting, then test a broader layer 10 KAN2 base increase and small, separate reductions in layer 11 KAN1 base and layer 10 KAN2 spline weights."
+}

@@ -1,0 +1,20 @@
+{
+  "candidates": [
+    [
+      {"op": "scale", "tensor": "layers.5.mlp.down_proj.weight", "rows": null, "cols": [0, 12], "factor": 0.88}
+    ],
+    [
+      {"op": "scale", "tensor": "layers.6.mlp.down_proj.weight", "rows": null, "cols": [0, 12], "factor": 0.88}
+    ],
+    [
+      {"op": "scale", "tensor": "layers.7.mlp.down_proj.weight", "rows": null, "cols": [0, 12], "factor": 1.12}
+    ],
+    [
+      {"op": "scale", "tensor": "layers.4.mlp.down_proj.weight", "rows": null, "cols": [0, 12], "factor": 1.12}
+    ],
+    [
+      {"op": "scale", "tensor": "layers.3.mlp.down_proj.weight", "rows": null, "cols": [0, 12], "factor": 1.12}
+    ]
+  ],
+  "notes": "Test whether attenuating the first 12 feed-forward channels in layers 5 and 6 or amplifying them in layers 7, 4, and 3 improves mean teacher agreement. Each candidate scales one down-projection block by 12%."
+}

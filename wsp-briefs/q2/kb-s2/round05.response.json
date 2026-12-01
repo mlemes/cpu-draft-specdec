@@ -1,0 +1,29 @@
+{
+  "candidates": [
+    [
+      {"op": "reset", "tensor": "layers.11.mlp.kan2.base_weight", "rows": null, "cols": null},
+      {"op": "scale", "tensor": "layers.11.mlp.kan2.base_weight", "rows": null, "cols": [0, 128], "factor": 1.16},
+      {"op": "scale", "tensor": "layers.11.mlp.kan2.base_weight", "rows": null, "cols": [128, 256], "factor": 1.25}
+    ],
+    [
+      {"op": "reset", "tensor": "layers.11.mlp.kan2.base_weight", "rows": null, "cols": null},
+      {"op": "scale", "tensor": "layers.11.mlp.kan2.base_weight", "rows": null, "cols": [0, 128], "factor": 1.25},
+      {"op": "scale", "tensor": "layers.11.mlp.kan2.base_weight", "rows": null, "cols": [128, 256], "factor": 1.16}
+    ],
+    [
+      {"op": "scale", "tensor": "layers.10.mlp.kan1.base_weight", "rows": [120, 136], "cols": null, "factor": 1.15},
+      {"op": "scale", "tensor": "layers.10.mlp.kan2.base_weight", "rows": null, "cols": [120, 136], "factor": 1.15}
+    ],
+    [
+      {"op": "reset", "tensor": "layers.10.mlp.kan1.base_weight", "rows": [120, 136], "cols": null},
+      {"op": "reset", "tensor": "layers.10.mlp.kan2.base_weight", "rows": null, "cols": [120, 136]},
+      {"op": "scale", "tensor": "layers.10.mlp.kan1.base_weight", "rows": [120, 136], "cols": null, "factor": 0.85},
+      {"op": "scale", "tensor": "layers.10.mlp.kan2.base_weight", "rows": null, "cols": [120, 136], "factor": 0.85}
+    ],
+    [
+      {"op": "reset", "tensor": "layers.7.mlp.kan2.base_weight", "rows": null, "cols": [96, 160]},
+      {"op": "scale", "tensor": "layers.7.mlp.kan2.base_weight", "rows": null, "cols": [96, 160], "factor": 0.86}
+    ]
+  ],
+  "notes": "[E] Assuming incumbent layer 11 and 7 output base gains near 1.21 and 0.80, test reversing a gain split across layer 11 input halves, varying a shared gain on both base branches for 16 matching layer 10 hidden units, and easing layer 7 attenuation over its middle 64 columns."
+}

@@ -1,0 +1,22 @@
+{
+  "candidates": [
+    [
+      {"op": "scale", "tensor": "layers.5.mlp.kan2.base_weight", "rows": null, "cols": [128, 256], "factor": 0.9}
+    ],
+    [
+      {"op": "reset", "tensor": "layers.5.mlp.kan2.base_weight", "rows": null, "cols": [128, 256]},
+      {"op": "scale", "tensor": "layers.5.mlp.kan2.base_weight", "rows": null, "cols": [128, 256], "factor": 1.1}
+    ],
+    [
+      {"op": "scale", "tensor": "layers.6.mlp.kan1.spline_weight", "rows": null, "cols": [0, 128], "factor": 0.935}
+    ],
+    [
+      {"op": "reset", "tensor": "layers.6.mlp.kan1.spline_weight", "rows": null, "cols": [0, 128]},
+      {"op": "scale", "tensor": "layers.6.mlp.kan1.spline_weight", "rows": null, "cols": [0, 128], "factor": 1.065}
+    ],
+    [
+      {"op": "scale", "tensor": "layers.3.mlp.kan2.base_weight", "rows": null, "cols": [0, 32], "factor": 0.91}
+    ]
+  ],
+  "notes": "Compare matched attenuation and amplification from original values on layer 5 KAN2 base and layer 6 KAN1 spline slices. Probe attenuation on a smaller layer 3 KAN2 base slice. [U] The effect of each edit on mean teacher agreement is unknown."
+}

@@ -1,0 +1,44 @@
+You are editing the weights of a small transformer language model directly, without any training.
+Each of its 12 layers has a feed-forward block made of two Kolmogorov-Arnold (KAN) maps: kan1 (512 -> 256)
+and kan2 (256 -> 512). Every input feature x of a map passes through cubic B-splines on a uniform grid
+covering [-rng, rng] with G = 5 intervals (step h = 2*rng/5); the splines have partial support out to
+rng + 3h and are exactly zero beyond it, where only the map's ordinary linear path (silu(x) @ base_weight)
+remains. Today every map uses rng = 2.0. The model was trained with this grid, and some maps receive
+inputs far outside it.
+
+Your task: choose a new grid radius rng for each of the 24 maps. After you answer, the spline coefficients
+of each map are refitted automatically by least squares to reproduce the current spline output on a
+sample of real inputs, with the new grid. The goal is that the refitted model agrees as often as possible
+with its teacher model (greedy next-token agreement on held-out text). A radius that is too small leaves
+inputs outside the splines; one that is too large makes the 5 intervals coarse.
+
+Statistics per map (inputs from 200k tokens of training text). Columns: layer, map, current rng, h,
+support fractions (full = inside [-rng, rng), partial, zero), quantiles of |x| (p50 p90 p95 p99 p99.9
+max), and the RMS of the spline coefficients for each of the 8 basis functions (left to right):
+
+L0.kan1 rng=2 h=0.8 full=0.9949 partial=0.005033 zero=1.765e-05 |x| p50=0.4051 p90=1.082 p95=1.319 p99=1.811 p99.9=2.484 max=5.531 sw_rms=[0.0425,0.03573,0.01895,0.009078,0.009486,0.01706,0.03098,0.03834]
+L0.kan2 rng=2 h=0.8 full=0.9514 partial=0.04855 zero=4.003e-05 |x| p50=0.6517 p90=1.625 p95=1.983 p99=2.761 p99.9=3.61 max=5.209 sw_rms=[0.03969,0.03118,0.0196,0.01228,0.01447,0.02041,0.02585,0.0318]
+L1.kan1 rng=2 h=0.8 full=0.9516 partial=0.04745 zero=0.0009326 |x| p50=0.6577 p90=1.652 p95=1.993 p99=2.689 p99.9=3.982 max=18.53 sw_rms=[0.03409,0.02552,0.01769,0.01446,0.0148,0.01822,0.02524,0.03243]
+L1.kan2 rng=2 h=0.8 full=0.9492 partial=0.05082 zero=9.128e-06 |x| p50=0.6448 p90=1.64 p95=2.013 p99=2.746 p99.9=3.472 max=4.722 sw_rms=[0.03303,0.02153,0.01377,0.01201,0.01288,0.01551,0.02097,0.0284]
+L2.kan1 rng=2 h=0.8 full=0.9562 partial=0.04378 zero=5.982e-05 |x| p50=0.6106 p90=1.612 p95=1.958 p99=2.626 p99.9=3.452 max=6.103 sw_rms=[0.03475,0.02924,0.02005,0.01656,0.01715,0.02068,0.02909,0.03375]
+L2.kan2 rng=2 h=0.8 full=0.9456 partial=0.05434 zero=2.081e-05 |x| p50=0.6167 p90=1.65 p95=2.043 p99=2.815 p99.9=3.665 max=4.786 sw_rms=[0.03443,0.02435,0.01655,0.01391,0.01494,0.01787,0.02372,0.03196]
+L3.kan1 rng=2 h=0.8 full=0.9423 partial=0.05729 zero=0.0004202 |x| p50=0.6006 p90=1.705 p95=2.102 p99=2.927 p99.9=4.136 max=7.197 sw_rms=[0.0337,0.0294,0.02046,0.01726,0.01782,0.02119,0.02922,0.03306]
+L3.kan2 rng=2 h=0.8 full=0.9463 partial=0.05369 zero=4.739e-05 |x| p50=0.6181 p90=1.649 p95=2.04 p99=2.808 p99.9=3.69 max=4.935 sw_rms=[0.03592,0.02543,0.01715,0.01407,0.01514,0.01819,0.02498,0.03424]
+L4.kan1 rng=2 h=0.8 full=0.942 partial=0.05727 zero=0.0007098 |x| p50=0.63 p90=1.718 p95=2.108 p99=2.938 p99.9=4.309 max=8.11 sw_rms=[0.03515,0.02881,0.02047,0.01752,0.01817,0.02117,0.02851,0.03408]
+L4.kan2 rng=2 h=0.8 full=0.9472 partial=0.05271 zero=3.97e-05 |x| p50=0.6309 p90=1.647 p95=2.024 p99=2.771 p99.9=3.596 max=4.919 sw_rms=[0.03654,0.02612,0.01794,0.01484,0.016,0.01872,0.02543,0.03554]
+L5.kan1 rng=2 h=0.8 full=0.9444 partial=0.05517 zero=0.0003985 |x| p50=0.5739 p90=1.708 p95=2.105 p99=2.931 p99.9=4.114 max=6.417 sw_rms=[0.03376,0.02876,0.02092,0.01734,0.01805,0.0215,0.02797,0.03213]
+L5.kan2 rng=2 h=0.8 full=0.9501 partial=0.04989 zero=1.104e-05 |x| p50=0.6481 p90=1.651 p95=1.997 p99=2.682 p99.9=3.421 max=4.871 sw_rms=[0.03756,0.02679,0.01845,0.01569,0.01673,0.01856,0.02615,0.03704]
+L6.kan1 rng=2 h=0.8 full=0.9364 partial=0.06252 zero=0.0011 |x| p50=0.6387 p90=1.782 p95=2.207 p99=3.139 p99.9=4.619 max=7.818 sw_rms=[0.03463,0.02964,0.02122,0.01776,0.01853,0.02152,0.02861,0.03299]
+L6.kan2 rng=2 h=0.8 full=0.9508 partial=0.04922 zero=1.002e-05 |x| p50=0.654 p90=1.649 p95=1.991 p99=2.661 p99.9=3.387 max=4.684 sw_rms=[0.04088,0.02912,0.01976,0.01759,0.01866,0.0203,0.02865,0.04082]
+L7.kan1 rng=2 h=0.8 full=0.929 partial=0.06785 zero=0.003122 |x| p50=0.6689 p90=1.842 p95=2.311 p99=3.449 p99.9=6.002 max=12.03 sw_rms=[0.036,0.02911,0.02087,0.01754,0.01846,0.02104,0.02734,0.0341]
+L7.kan2 rng=2 h=0.8 full=0.9513 partial=0.04873 zero=1.259e-05 |x| p50=0.656 p90=1.651 p95=1.989 p99=2.645 p99.9=3.347 max=5.168 sw_rms=[0.04329,0.03016,0.02017,0.01803,0.01862,0.02003,0.02944,0.04259]
+L8.kan1 rng=2 h=0.8 full=0.9206 partial=0.07188 zero=0.007555 |x| p50=0.6792 p90=1.897 p95=2.426 p99=4.082 p99.9=19.26 max=22.57 sw_rms=[0.03559,0.02848,0.02055,0.01689,0.018,0.02083,0.02625,0.03289]
+L8.kan2 rng=2 h=0.8 full=0.9532 partial=0.0468 zero=6.131e-06 |x| p50=0.6694 p90=1.648 p95=1.97 p99=2.594 p99.9=3.276 max=4.739 sw_rms=[0.04286,0.0306,0.01968,0.01772,0.01825,0.01938,0.0295,0.04356]
+L9.kan1 rng=2 h=0.8 full=0.9167 partial=0.07707 zero=0.006202 |x| p50=0.6946 p90=1.935 p95=2.458 p99=3.932 p99.9=7.639 max=17.68 sw_rms=[0.03627,0.02905,0.02029,0.01594,0.01749,0.0206,0.02541,0.0318]
+L9.kan2 rng=2 h=0.8 full=0.9538 partial=0.04615 zero=3.056e-06 |x| p50=0.6718 p90=1.648 p95=1.968 p99=2.585 p99.9=3.245 max=4.852 sw_rms=[0.04689,0.03383,0.02124,0.0195,0.02004,0.02108,0.0325,0.04831]
+L10.kan1 rng=2 h=0.8 full=0.8773 partial=0.1066 zero=0.01615 |x| p50=0.7969 p90=2.271 p95=2.976 p99=5.417 p99.9=11.48 max=31.92 sw_rms=[0.03453,0.02692,0.01916,0.01564,0.01746,0.02014,0.02324,0.02874]
+L10.kan2 rng=2 h=0.8 full=0.954 partial=0.04603 zero=2.666e-06 |x| p50=0.6751 p90=1.65 p95=1.962 p99=2.56 p99.9=3.207 max=4.542 sw_rms=[0.0503,0.0357,0.02287,0.021,0.0216,0.02289,0.03476,0.05122]
+L11.kan1 rng=2 h=0.8 full=0.5896 partial=0.2974 zero=0.1129 |x| p50=1.683 p90=4.839 p95=6.818 p99=19.33 p99.9=117.9 max=762.4 sw_rms=[0.02715,0.02186,0.01866,0.01807,0.01921,0.02067,0.02203,0.02381]
+L11.kan2 rng=2 h=0.8 full=0.9543 partial=0.04574 zero=2.063e-06 |x| p50=0.6737 p90=1.65 p95=1.966 p99=2.555 p99.9=3.205 max=4.436 sw_rms=[0.04825,0.0344,0.02339,0.02191,0.02178,0.02307,0.03346,0.04851]
+Answer with one JSON object and nothing else: {"radii": [24 positive numbers in the order
+layer0.kan1, layer0.kan2, layer1.kan1, ..., layer11.kan2], "rationale": "<at most 80 words>"}

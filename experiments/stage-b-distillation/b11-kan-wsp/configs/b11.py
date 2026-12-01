@@ -19,6 +19,7 @@ Feedback set: /mnt/hdd1/cpu-draft-specdec/b11/feedback-teacher (eval_<domain>.js
 from __future__ import annotations
 
 import argparse
+import os
 import json
 import random
 import sys
@@ -256,7 +257,7 @@ def cmd_kd(a) -> None:
 
 
 def main() -> int:
-    torch.set_num_threads(4)
+    torch.set_num_threads(int(os.environ.get("B11_THREADS", "4")))
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
     for name, args in [("q1-brief", ["ckpt", "out"]), ("q1-apply", ["ckpt", "response", "out"]),

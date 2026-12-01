@@ -3,7 +3,7 @@
 # Usage: q2_round.sh R [RUN ...]   (default runs: kb-s0..4 ds-s0..4); two runs score in parallel.
 set -uo pipefail
 R=$(cd "$(dirname "$0")/../../../.." && pwd); cd "$R"
-export PYTHONPATH=src OMP_NUM_THREADS=3
+export PYTHONPATH=src OMP_NUM_THREADS=3 B11_THREADS=3
 P=/mnt/hdd1/cpu-draft-specdec/venv-train/bin/python
 C=experiments/stage-b-distillation/b11-kan-wsp/configs/b11.py
 S=/mnt/hdd1/cpu-draft-specdec/b11/q2

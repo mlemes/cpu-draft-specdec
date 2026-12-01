@@ -18,7 +18,7 @@ import math
 from pathlib import Path
 
 import numpy as np
-from scipy import stats
+import mpmath
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[3]
@@ -35,6 +35,15 @@ def _load(name: str, path: Path):
 
 
 b10 = _load("b10_analyze", REPO / "experiments/stage-b-distillation/b10-kan-ffn/configs/analyze.py")
+try:
+    import scipy.stats  # noqa: F401
+except ModuleNotFoundError:  # venv-train has no scipy; only REGISTRY is used from the evaluator
+    import sys
+    import types
+    _st = types.ModuleType("scipy.stats")
+    _st.t = None
+    sys.modules["scipy"] = types.ModuleType("scipy")
+    sys.modules["scipy.stats"] = _st
 evaluator = _load("referee_evaluator", REPO / "src/referee/evaluator.py")
 
 
@@ -61,11 +70,24 @@ def scores_for(name: str, ckpt: Path) -> dict[str, tuple[np.ndarray, np.ndarray]
     return out
 
 
+def t_ppf(q: float, nu: float) -> float:
+    """Student-t quantile for q > 0.5 (mpmath; venv-train has no scipy)."""
+    def sf(t):
+        return 0.5 * mpmath.betainc(nu / 2, 0.5, 0, nu / (nu + t * t), regularized=True)
+    lo, hi = 0.0, 1.0
+    while sf(hi) > 1 - q:
+        hi *= 2
+    for _ in range(200):
+        mid = (lo + hi) / 2
+        lo, hi = (mid, hi) if sf(mid) > 1 - q else (lo, mid)
+    return (lo + hi) / 2
+
+
 def t_lower(d: list[float], alpha: float) -> float:
     k = len(d)
     if k < 2:
         return float("nan")
-    return float(np.mean(d) - stats.t.ppf(1 - alpha / 2, k - 1) * np.std(d, ddof=1) / math.sqrt(k))
+    return float(np.mean(d) - t_ppf(1 - alpha / 2, k - 1) * np.std(d, ddof=1) / math.sqrt(k))
 
 
 def welch_lower(a: list[float], b: list[float], alpha: float) -> float:
@@ -75,7 +97,7 @@ def welch_lower(a: list[float], b: list[float], alpha: float) -> float:
     if se == 0:
         return float(np.mean(a) - np.mean(b))
     nu = (v1 + v2) ** 2 / (v1 ** 2 / (n1 - 1) + v2 ** 2 / (n2 - 1))
-    return float(np.mean(a) - np.mean(b) - stats.t.ppf(1 - alpha / 2, nu) * se)
+    return float(np.mean(a) - np.mean(b) - t_ppf(1 - alpha / 2, nu) * se)
 
 
 def main() -> int:
@@ -129,7 +151,7 @@ def main() -> int:
 
 
 def spec_type(spec) -> str:
-    return str(spec["type"])
+    return str(spec["kind"])
 
 
 def spec_alpha(spec) -> float:

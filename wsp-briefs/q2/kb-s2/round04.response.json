@@ -1,0 +1,26 @@
+{
+  "candidates": [
+    [
+      {"op": "reset", "tensor": "layers.7.mlp.kan2.base_weight", "rows": null, "cols": null},
+      {"op": "scale", "tensor": "layers.7.mlp.kan2.base_weight", "rows": null, "cols": null, "factor": 0.85}
+    ],
+    [
+      {"op": "reset", "tensor": "layers.7.mlp.kan2.base_weight", "rows": null, "cols": null},
+      {"op": "scale", "tensor": "layers.7.mlp.kan2.base_weight", "rows": null, "cols": null, "factor": 0.76}
+    ],
+    [
+      {"op": "reset", "tensor": "layers.11.mlp.kan2.base_weight", "rows": null, "cols": null},
+      {"op": "scale", "tensor": "layers.11.mlp.kan2.base_weight", "rows": null, "cols": null, "factor": 1.17}
+    ],
+    [
+      {"op": "reset", "tensor": "layers.11.mlp.kan2.base_weight", "rows": null, "cols": null},
+      {"op": "scale", "tensor": "layers.11.mlp.kan2.base_weight", "rows": null, "cols": null, "factor": 1.25}
+    ],
+    [
+      {"op": "reset", "tensor": "layers.7.mlp.kan2.base_weight", "rows": null, "cols": null},
+      {"op": "scale", "tensor": "layers.7.mlp.kan2.base_weight", "rows": null, "cols": [0, 128], "factor": 0.78},
+      {"op": "scale", "tensor": "layers.7.mlp.kan2.base_weight", "rows": null, "cols": [128, 256], "factor": 0.86}
+    ]
+  ],
+  "notes": "[E] Assuming uniform incumbent gains near 0.80 and 1.21, test original-relative gains on either side of each for layers 7 and 11. Then test whether uneven attenuation across the two input-column halves of layer 7 improves mean teacher agreement."
+}

@@ -1,0 +1,22 @@
+{
+  "candidates": [
+    [
+      {"op": "scale", "tensor": "layers.11.mlp.down_proj.weight", "rows": null, "cols": [256, 352], "factor": 0.92}
+    ],
+    [
+      {"op": "reset", "tensor": "layers.11.mlp.down_proj.weight", "rows": null, "cols": [256, 352]},
+      {"op": "scale", "tensor": "layers.11.mlp.down_proj.weight", "rows": null, "cols": [256, 352], "factor": 1.08}
+    ],
+    [
+      {"op": "scale", "tensor": "layers.9.mlp.down_proj.weight", "rows": null, "cols": [256, 352], "factor": 0.92}
+    ],
+    [
+      {"op": "reset", "tensor": "layers.9.mlp.down_proj.weight", "rows": null, "cols": [256, 352]},
+      {"op": "scale", "tensor": "layers.9.mlp.down_proj.weight", "rows": null, "cols": [256, 352], "factor": 1.08}
+    ],
+    [
+      {"op": "scale", "tensor": "layers.10.mlp.down_proj.weight", "rows": null, "cols": [0, 64], "factor": 1.05}
+    ]
+  ],
+  "notes": "[V] The first four candidates test both directions of 8% scaling on a 96-column down-projection block in layers 11 and 9. The last increases layer 10 columns [0, 64) by 5% from the current best. [U] Whether any candidate improves mean greedy agreement."
+}

@@ -1,0 +1,21 @@
+{
+  "candidates": [
+    [
+      {"op": "scale", "tensor": "layers.8.mlp.up_proj.weight", "rows": [1120, 1140], "cols": null, "factor": 1.18}
+    ],
+    [
+      {"op": "reset", "tensor": "layers.8.mlp.up_proj.weight", "rows": [1120, 1140], "cols": null},
+      {"op": "scale", "tensor": "layers.8.mlp.up_proj.weight", "rows": [1120, 1140], "cols": null, "factor": 0.82}
+    ],
+    [
+      {"op": "scale", "tensor": "layers.7.mlp.up_proj.weight", "rows": [448, 468], "cols": null, "factor": 1.18}
+    ],
+    [
+      {"op": "scale", "tensor": "layers.6.mlp.gate_proj.weight", "rows": [928, 948], "cols": null, "factor": 1.14}
+    ],
+    [
+      {"op": "scale", "tensor": "layers.11.mlp.up_proj.weight", "rows": [768, 788], "cols": null, "factor": 0.86}
+    ]
+  ],
+  "notes": "Compare amplification and attenuation of the same layer 8 up-projection rows relative to their original weights. Then test layer 7 up-projection amplification, layer 6 gate amplification, and layer 11 up-projection attenuation on separate 20-neuron blocks."
+}

@@ -1,0 +1,24 @@
+{
+  "candidates": [
+    [
+      {"op": "reset", "tensor": "layers.11.mlp.kan2.base_weight", "rows": null, "cols": [0, 128]},
+      {"op": "scale", "tensor": "layers.11.mlp.kan2.base_weight", "rows": null, "cols": [0, 128], "factor": 1.08}
+    ],
+    [
+      {"op": "reset", "tensor": "layers.11.mlp.kan2.base_weight", "rows": null, "cols": [128, 256]},
+      {"op": "scale", "tensor": "layers.11.mlp.kan2.base_weight", "rows": null, "cols": [128, 256], "factor": 1.08}
+    ],
+    [
+      {"op": "reset", "tensor": "layers.11.mlp.kan2.base_weight", "rows": null, "cols": [0, 128]},
+      {"op": "scale", "tensor": "layers.11.mlp.kan2.base_weight", "rows": null, "cols": [0, 128], "factor": 1.16}
+    ],
+    [
+      {"op": "reset", "tensor": "layers.11.mlp.kan2.base_weight", "rows": null, "cols": [128, 256]},
+      {"op": "scale", "tensor": "layers.11.mlp.kan2.base_weight", "rows": null, "cols": [128, 256], "factor": 1.16}
+    ],
+    [
+      {"op": "scale", "tensor": "layers.11.mlp.kan1.spline_weight", "rows": null, "cols": [0, 16], "factor": 1.10}
+    ]
+  ],
+  "notes": "[E] Assuming uniform scaling, the final kan2 base gain is about 1.12. Test gains of 1.08 and 1.16 relative to the original on each input half independently. Then test a 10% gain on a final kan1 spline slice using 4,096 previously untouched coordinates."
+}

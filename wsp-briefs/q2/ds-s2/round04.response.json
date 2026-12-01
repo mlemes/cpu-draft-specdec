@@ -1,0 +1,23 @@
+{
+  "candidates": [
+    [
+      {"op": "reset", "tensor": "layers.8.mlp.up_proj.weight", "rows": [0, 32], "cols": null},
+      {"op": "scale", "tensor": "layers.8.mlp.up_proj.weight", "rows": [0, 32], "cols": null, "factor": 0.84}
+    ],
+    [
+      {"op": "reset", "tensor": "layers.8.mlp.up_proj.weight", "rows": [32, 64], "cols": null},
+      {"op": "scale", "tensor": "layers.8.mlp.up_proj.weight", "rows": [32, 64], "cols": null, "factor": 0.84}
+    ],
+    [
+      {"op": "reset", "tensor": "layers.8.mlp.down_proj.weight", "rows": null, "cols": [192, 256]},
+      {"op": "scale", "tensor": "layers.8.mlp.down_proj.weight", "rows": null, "cols": [192, 256], "factor": 0.94}
+    ],
+    [
+      {"op": "scale", "tensor": "layers.9.mlp.down_proj.weight", "rows": null, "cols": [256, 320], "factor": 0.94}
+    ],
+    [
+      {"op": "scale", "tensor": "layers.10.mlp.down_proj.weight", "rows": null, "cols": [384, 448], "factor": 1.06}
+    ]
+  ],
+  "notes": "Test 16% attenuation from the original weights on each half of layer 8's first 64 up-projection rows in separate candidates. Then test mild attenuation of down-projection channels in layers 8 and 9 and mild amplification of down-projection channels in layer 10."
+}

@@ -51,6 +51,44 @@ class StudentConfig:
     kan_grid: int = 5
     kan_order: int = 3
     kan_range: float = 2.0
+    # Per-map B-spline radii in layer order: [kan1_0, kan2_0, kan1_1, kan2_1, ...].
+    # None (the default) means every map uses the single kan_range above, so configs
+    # written before this field still build exactly the same model.
+    kan_ranges: tuple[float, ...] | list[float] | None = None
+
+
+def _resolve_kan_ranges(cfg: StudentConfig) -> tuple[float, ...] | None:
+    """Validate ``cfg.kan_ranges`` and return it as a tuple of floats (or None)."""
+    ranges = cfg.kan_ranges
+    if ranges is None:
+        return None
+    if cfg.ffn_type != "bspline_kan":
+        raise ValueError(
+            "kan_ranges is only supported for ffn_type 'bspline_kan', got "
+            f"{cfg.ffn_type!r}"
+        )
+    try:
+        values = [float(value) for value in ranges]
+    except (TypeError, ValueError) as exc:
+        raise ValueError(f"kan_ranges must be a sequence of numbers, got {ranges!r}") from exc
+    if len(values) != 2 * cfg.n_layers:
+        raise ValueError(
+            f"kan_ranges needs exactly 2 * n_layers = {2 * cfg.n_layers} values, "
+            f"got {len(values)}"
+        )
+    if not all(math.isfinite(value) and value > 0.0 for value in values):
+        raise ValueError(f"kan_ranges values must be finite and > 0, got {values}")
+    return tuple(values)
+
+
+def _kan_radii(cfg: StudentConfig, layer: int) -> tuple[float, float]:
+    """Return the (kan1, kan2) B-spline radii of ``layer``."""
+    if not 0 <= layer < cfg.n_layers:
+        raise ValueError(f"layer must be in [0, {cfg.n_layers}), got {layer}")
+    ranges = _resolve_kan_ranges(cfg)
+    if ranges is None:
+        return float(cfg.kan_range), float(cfg.kan_range)
+    return ranges[2 * layer], ranges[2 * layer + 1]
 
 
 class RMSNorm(nn.Module):
@@ -314,20 +352,28 @@ class GRKANFFN(nn.Module):
 
 
 class BsplineKANFFN(nn.Module):
-    """KAN block: kan1(hidden -> ffn), LayerNorm without affine, kan2(ffn -> hidden)."""
+    """KAN block: kan1(hidden -> ffn), LayerNorm without affine, kan2(ffn -> hidden).
 
-    def __init__(self, cfg: StudentConfig) -> None:
+    ``layer`` selects the two B-spline radii from ``cfg.kan_ranges`` when that field is
+    set; with the default ``None`` both maps use ``cfg.kan_range``.
+    """
+
+    def __init__(self, cfg: StudentConfig, layer: int = 0) -> None:
         super().__init__()
-        self.kan1 = KANLinear(cfg.hidden, cfg.ffn, cfg.kan_grid, cfg.kan_order, cfg.kan_range)
+        rng1, rng2 = _kan_radii(cfg, layer)
+        self.kan1 = KANLinear(cfg.hidden, cfg.ffn, cfg.kan_grid, cfg.kan_order, rng1)
         self.norm = nn.LayerNorm(cfg.ffn, elementwise_affine=False)
-        self.kan2 = KANLinear(cfg.ffn, cfg.hidden, cfg.kan_grid, cfg.kan_order, cfg.kan_range)
+        self.kan2 = KANLinear(cfg.ffn, cfg.hidden, cfg.kan_grid, cfg.kan_order, rng2)
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         return self.kan2(self.norm(self.kan1(x)))
 
 
-def build_ffn(cfg: StudentConfig) -> nn.Module:
-    """Build the FFN block for ``cfg.ffn_type``; placed at ``StudentBlock.mlp``."""
+def build_ffn(cfg: StudentConfig, layer: int = 0) -> nn.Module:
+    """Build the FFN block for ``cfg.ffn_type``; placed at ``StudentBlock.mlp``.
+
+    ``layer`` is only used by ``bspline_kan``, to pick its radii from ``cfg.kan_ranges``.
+    """
     groups, m, n = cfg.rational_groups, cfg.rational_m, cfg.rational_n
     if cfg.ffn_type == "swiglu":
         return StudentMLP(cfg)
@@ -343,7 +389,7 @@ def build_ffn(cfg: StudentConfig) -> nn.Module:
             act2=RationalGroup(cfg.ffn, groups, m, n, "silu"),
         )
     if cfg.ffn_type == "bspline_kan":
-        return BsplineKANFFN(cfg)
+        return BsplineKANFFN(cfg, layer)
     raise ValueError(
         f"Unknown ffn_type {cfg.ffn_type!r}; expected one of {', '.join(FFN_TYPES)}"
     )
@@ -360,12 +406,12 @@ class StudentBlock(nn.Module):
     not change forward values, only how they are stored.
     """
 
-    def __init__(self, cfg: StudentConfig) -> None:
+    def __init__(self, cfg: StudentConfig, layer: int = 0) -> None:
         super().__init__()
         self.input_layernorm = RMSNorm(cfg.hidden, eps=cfg.rms_eps)
         self.self_attn = StudentAttention(cfg)
         self.post_attention_layernorm = RMSNorm(cfg.hidden, eps=cfg.rms_eps)
-        self.mlp = build_ffn(cfg)
+        self.mlp = build_ffn(cfg, layer)
         # SwiGLU is the memory baseline and must keep its exact code path.
         self.checkpoint_mlp = not isinstance(self.mlp, StudentMLP)
 
@@ -392,9 +438,12 @@ class Student(nn.Module):
             raise ValueError(
                 f"Unknown ffn_type {cfg.ffn_type!r}; expected one of {', '.join(FFN_TYPES)}"
             )
+        _resolve_kan_ranges(cfg)  # validates kan_ranges before any layer is built
         self.cfg = cfg
         self.embed_tokens = nn.Embedding(cfg.n_vocab_in, cfg.hidden)
-        self.layers = nn.ModuleList([StudentBlock(cfg) for _ in range(cfg.n_layers)])
+        self.layers = nn.ModuleList(
+            [StudentBlock(cfg, layer) for layer in range(cfg.n_layers)]
+        )
         self.norm = RMSNorm(cfg.hidden, eps=cfg.rms_eps)
         self.lm_head = nn.Linear(cfg.hidden, cfg.n_vprime, bias=False)
 

@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # b10: FFN variants at the D-S touched-byte budget (one change per arm; see ../AGENTS.md).
 # Usage: configs/run_b10.sh <arm> [...]   arms: ds-cont ds-fresh mlp-silu mlp-silu-n1
-#        mlp-rational mlp-rational-n1 gr-kan gr-kan-n1 kan-bspline kan-bspline-fit  (the -n1 arms also pass
+#        mlp-rational mlp-rational-n1 gr-kan gr-kan-n1 kan-bspline kan-bspline-fit ds-fresh-n1 kan-bspline-n1
+#        kan-bspline-fit-n1 kan-bspline-n1-p99 kan-bspline-fit-n1-p99  (the -n1 arms also pass
 #        ffn_init --reset-ffn-norm: FFN input norm gains reset to 1 for the fresh FFN)
 # Same variables, data mix and training flags as ../../b6-deeper-student/configs/run_b6.sh, plus --compile
 # (bspline_kan: 21.1k against 4.7k tokens/s; loss after 40 steps 4.551 against 4.554) and checkpoints every 32M tokens.
@@ -43,6 +44,13 @@ for ARM in "$@"; do
     gr-kan)           CONFIG='{"ffn_type": "gr_kan", "ffn": 2304}'; FITFLAGS='' ;;
     gr-kan-n1)        CONFIG='{"ffn_type": "gr_kan", "ffn": 2304}'; FITFLAGS=''; RESETFLAGS='--reset-ffn-norm' ;;
     kan-bspline)      CONFIG='{"ffn_type": "bspline_kan", "ffn": 256}'; FITFLAGS='' ;;
+    # Retest (docs/article-kan.md section 10, added 2026-11-30): same arms with FFN input gains reset to 1.
+    ds-fresh-n1)      CONFIG='{}'; FITFLAGS=''; RESETFLAGS='--reset-ffn-norm' ;;
+    kan-bspline-n1)   CONFIG='{"ffn_type": "bspline_kan", "ffn": 256}'; FITFLAGS=''; RESETFLAGS='--reset-ffn-norm' ;;
+    kan-bspline-fit-n1) CONFIG='{"ffn_type": "bspline_kan", "ffn": 256}'; FITFLAGS=$FIT; RESETFLAGS='--reset-ffn-norm' ;;
+    # p99 arms: per-map grid radius = p99 of |spline input| on 4M tokens of the data mix (ffn_init --kan-range-p99).
+    kan-bspline-n1-p99) CONFIG='{"ffn_type": "bspline_kan", "ffn": 256}'; FITFLAGS="--kan-range-p99 --fit-data $DATA --fit-batch-seqs 4 --device cuda"; RESETFLAGS='--reset-ffn-norm' ;;
+    kan-bspline-fit-n1-p99) CONFIG='{"ffn_type": "bspline_kan", "ffn": 256}'; FITFLAGS="$FIT --kan-range-p99"; RESETFLAGS='--reset-ffn-norm' ;;
     kan-bspline-fit)  CONFIG='{"ffn_type": "bspline_kan", "ffn": 256}'; FITFLAGS=$FIT ;;
     *) echo "unknown arm: $ARM (ds-ref is not retrained)" >&2; exit 2 ;;
   esac

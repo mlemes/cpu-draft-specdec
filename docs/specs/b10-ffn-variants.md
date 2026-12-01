@@ -15,6 +15,14 @@ New `StudentConfig` fields, defaults keep the current D-S model unchanged:
 | `kan_grid` | 5 | B-spline intervals G |
 | `kan_order` | 3 | B-spline order k |
 | `kan_range` | 2.0 | grid covers [-kan_range, kan_range] |
+| `kan_ranges` | `None` | per-map radii `[kan1_0, kan2_0, kan1_1, ...]`, `2·n_layers` values; `None` = every map uses `kan_range` |
+
+`kan_ranges` (2026-11-27, b11) only applies to `bspline_kan`: `Student(cfg)` raises
+`ValueError` when it is set for another `ffn_type`, has a length other than `2·n_layers`,
+or holds a value that is not finite and > 0. Layer i's `mlp.kan1` uses
+`kan_ranges[2i]` and `mlp.kan2` uses `kan_ranges[2i+1]` as their `rng`; parameter names
+and shapes are unchanged, and `asdict(cfg)` round-trips (possibly as a list). A config
+dict without the key still builds the old model.
 
 `ffn` is the hidden width for every type. An unknown `ffn_type` raises `ValueError` when `Student` is built. A config dict saved before this change (no new keys) still builds the same model, and SwiGLU parameter names stay `layers.{i}.mlp.{gate,up,down}_proj.weight`.
 
@@ -48,8 +56,10 @@ Builds the init checkpoint for one arm from a trained source checkpoint (the for
 - Builds `Student(new_cfg)` with `torch.manual_seed(seed)`, copies every source tensor whose name has no `.mlp.` segment (a shape mismatch exits 2), and always keeps the freshly initialized FFN (so `--config '{}'` gives D-S with a re-initialized FFN).
 - Output: same keys as the source checkpoint, with `config` and `state_dict` replaced (float32, CPU), `vprime` copied, `step` 0, plus `ffn_init` = {`src`, `src_sha256`, `overrides`, `seed`, `fit`, `reset_ffn_norm`}. `train.py --init OUT.pt` must load it unchanged.
 - `--fit`: `SPEC` uses the `--data` syntax of `train.py` (`dir:weight,...`). Runs the source model on teacher-data token batches (no gradients); for each layer l, the input is the output of the source's `post_attention_layernorm` and the target is the source FFN output. Each new FFN l is trained with Adam on mean squared error for S steps. Writes `fit` = list of per-layer {`layer`, `rel_mse_before`, `rel_mse_after`} where rel_mse = MSE / mean(target²).
-- `--reset-ffn-norm`: after the copy, sets every `layers.{i}.post_attention_layernorm.weight` of the new model to 1.0 (float32), i.e. the fresh FFN is fed unit-gain normed inputs instead of the source's learned gains (max |w| 191 in layer 11), and `ffn_init.reset_ffn_norm` records the flag. Combining it with `--fit` exits 2, because the fit targets were produced with the source gains.
-- Importable core: `fit_ffn_layerwise(src: Student, dst: Student, batches: Iterable[Tensor[B, T] int64], steps: int, lr: float) -> list[dict]` with the same report, no file I/O. Requires equal `hidden` and `n_layers`.
+- `--reset-ffn-norm`: after the copy, sets every `layers.{i}.post_attention_layernorm.weight` of the new model to 1.0 (float32), i.e. the fresh FFN is fed unit-gain normed inputs instead of the source's learned gains (max |w| 191 in layer 11), and `ffn_init.reset_ffn_norm` records the flag. Combined with `--fit` it also builds `input_scale[i] = dst_gain / src_gain` from those tensors (dst gain 1 after the reset), raises `UsageError` (exit 2) if any `|src_gain| < 1e-6`, feeds every destination FFN `hidden * input_scale[i]`, and records `ffn_init.fit_input_scale = "dst_gain/src_gain"`. The fit targets (source FFN outputs) are unchanged.
+- Importable core: `fit_ffn_layerwise(src: Student, dst: Student, batches: Iterable[Tensor[B, T] int64], steps: int, lr: float, input_scale: list[Tensor[hidden]] | None = None) -> list[dict]` with the same report, no file I/O. Requires equal `hidden` and `n_layers`. `input_scale[l]`, when given, is applied to layer l in both the measurement and the training pass, on the input's device and dtype.
+- `kan_input_quantiles(model: Student, batches: Iterable[Tensor[B, T] int64], q: float = 0.99) -> list[float]`: for a `bspline_kan` model, runs it under `no_grad` (hooks removed and the training flag restored in a `finally`) and returns `2·n_layers` floats: the q-quantile of `|input|` over all positions and features of `layers.{i}.mlp.kan1` at index `2i` and `kan2` at index `2i+1`. Absolutes are accumulated on the CPU in float32; up to 16M values are quantiled with `torch.quantile`, above that with `numpy.quantile`. `ValueError` for a non-`bspline_kan` model or a q outside (0, 1] or NaN.
+- `--kan-range-p99` (with `--fit-data`, `--range-tokens N`, default 4M; requires `bspline_kan` in the new config): after `build_init_checkpoint` (any reset applied) and before fitting, draws token batches exactly like the fit (`TeacherBatcher`, same seed), computes `kan_input_quantiles(dst, ..., q=0.99)`, writes them to `config.kan_ranges`, rebuilds `dst` from that config, reloads the same `state_dict`, and records `ffn_init.kan_ranges_p99`. A requested fit then uses the new `dst`.
 
 ## 3. `src/models/export_student_gguf.py`
 

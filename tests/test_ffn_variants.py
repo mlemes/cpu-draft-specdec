@@ -116,31 +116,6 @@ def test_reset_ffn_norm_sets_gains_to_one(tmp_path):
     Student(StudentConfig(**out["config"])).load_state_dict(out["state_dict"])
 
 
-def test_fit_with_reset_ffn_norm_exits_2(tmp_path, capsys):
-    src_path, _ = _source(tmp_path)
-    out_path = tmp_path / "out.pt"
-
-    assert (
-        ffn_init.main(
-            [
-                "--src",
-                str(src_path),
-                "--config",
-                "{}",
-                "--out",
-                str(out_path),
-                "--fit",
-                "--fit-data",
-                "some/dir:1.0",
-                "--reset-ffn-norm",
-            ]
-        )
-        == 2
-    )
-    assert "reset-ffn-norm" in capsys.readouterr().err
-    assert not out_path.exists()
-
-
 def test_missing_non_ffn_key_exits_2(tmp_path, capsys):
     src_path, ckpt = _source(tmp_path)
     del ckpt["state_dict"]["norm.weight"]

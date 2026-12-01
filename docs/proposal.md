@@ -257,6 +257,17 @@ Before any result is published, the whole experiment gets a second pass under ml
 
 The first pass (current pipeline) continues unchanged until then; its numbers are development results, not certified ones.
 
+### Design change 2026-11-30: KAN retest and weight-space programming (experiment b11)
+
+Approved by the operator on 2026-11-30. Two additions, both under the KAN hypothesis H5:
+
+1. **KAN retest** (`docs/article-kan.md` section 10). The b10 arms are rerun with the FFN input gains reset to 1, plus B-spline arms whose per-map grid radius is the 99th percentile of the absolute spline inputs. New arms: `ds-fresh-n1`, `kan-bspline-n1`, `kan-bspline-fit-n1`, `kan-bspline-n1-p99` and `kan-bspline-fit-n1-p99`, seeds 0–2 (`experiments/stage-b-distillation/b10-kan-ffn/configs/run_b10.sh`). Three seeds keep the b10 design; project rule 4 asks for five, so this is a recorded deviation. A fitted KAN with reset gains is fitted on unit-gain inputs (`ffn_init --fit --reset-ffn-norm`, input scale 1/source gain). Per-map radii are a new optional config field, `kan_ranges`, and old checkpoints are unchanged.
+2. **Weight-space programming (b11)**, in which a general LLM reads and writes weights without an optimizer: grid-range repair of the trained B-spline KAN, and edits under a feedback budget against random edits and KD. The full plan is in `experiments/stage-b-distillation/b11-kan-wsp/AGENTS.md`. Editors: `gpt-6.2-sol` on every step, with `gemini-4-neon-high` and `claude-opus-5-5` on the grid step only, for an editor comparison.
+
+The b10 article also gets a correction: B-spline bases are non-zero out to ±(range + 3h), not ±range, so "inputs outside [−2, 2] use only the ordinary weight path" overstated the inactive fraction.
+
+Both experiments are scored under ml-referee, set up before they are scored (design change 2026-11-27; mapping in the b11 plan, "ml-referee design").
+
 ### Adaptation cost model
 
 For an update u:

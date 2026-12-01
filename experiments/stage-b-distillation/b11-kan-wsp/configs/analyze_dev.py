@@ -65,7 +65,9 @@ def scores_for(name: str, ckpt: Path) -> dict[str, tuple[np.ndarray, np.ndarray]
     model.float().eval()
     out = {d: b10.per_prompt(model, [int(t) for t in obj["vprime"]], EVAL_DIR / f"eval_{d}.jsonl", dev, None)
            for d in DOMAINS}
-    np.savez(cache, **{f"{d}_agree": a for d, (a, c) in out.items()}, **{f"{d}_count": c for d, (a, c) in out.items()})
+    tmp = cache.with_suffix(".tmp.npz")  # write then rename: a crash must not leave a truncated cache entry
+    np.savez(tmp, **{f"{d}_agree": a for d, (a, c) in out.items()}, **{f"{d}_count": c for d, (a, c) in out.items()})
+    tmp.replace(cache)
     print(f"scored {name}", flush=True)
     return out
 

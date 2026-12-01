@@ -41,6 +41,7 @@ Q1_TOKENS = 200_000
 BUDGET = 50
 CAPS = edits.Caps(max_frac=0.01, max_rms_mult=3.0)
 ROUNDS, PER_ROUND, N_OPS = 10, 5, 4
+MAX_RANDOM_ROUNDS = 40  # random control: rounds until BUDGET candidates are scored
 
 
 def sample_batches(ckpt: dict, tokens: int = Q1_TOKENS) -> list[torch.Tensor]:
@@ -226,16 +227,21 @@ def cmd_q2_round(a) -> None:
 
 
 def cmd_q2_random(a) -> None:
+    """Random edits until the budget is spent (rejected candidates cost nothing, as for the editor, so they are
+    replaced). Resumable: the generator is replayed past every candidate already in the session's history."""
     rng = random.Random(_meta(a.state)["seed"])
     parent = b11.ffn_tensors(b11.load_ckpt(_meta(a.state)["parent"]))
     scorer = _scorer(a.state)
-    for r in range(ROUNDS):
+    for _ in range(len(session.status(a.state)["history"])):
+        edits.random_ops(parent, rng, N_OPS, CAPS)
+    for r in range(MAX_RANDOM_ROUNDS):
+        st = session.status(a.state)
+        if st["budget_left"] == 0:
+            break
         cands = [edits.random_ops(parent, rng, N_OPS, CAPS) for _ in range(PER_ROUND)]
         session.propose(a.state, cands, scorer)
         st = session.status(a.state)
-        print(f"round {r}: budget_left {st['budget_left']} best {st['best_objective']}")
-        if st["budget_left"] == 0:
-            break
+        print(f"round {r}: budget_left {st['budget_left']} best {st['best_objective']}", flush=True)
 
 
 def cmd_q2_final(a) -> None:

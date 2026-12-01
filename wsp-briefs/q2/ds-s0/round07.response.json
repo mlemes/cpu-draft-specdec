@@ -1,0 +1,22 @@
+{
+  "candidates": [
+    [
+      {"op": "scale", "tensor": "layers.8.mlp.gate_proj.weight", "rows": [624, 648], "cols": null, "factor": 1.12}
+    ],
+    [
+      {"op": "reset", "tensor": "layers.8.mlp.gate_proj.weight", "rows": [624, 648], "cols": null},
+      {"op": "scale", "tensor": "layers.8.mlp.gate_proj.weight", "rows": [624, 648], "cols": null, "factor": 0.88}
+    ],
+    [
+      {"op": "scale", "tensor": "layers.9.mlp.gate_proj.weight", "rows": [1008, 1032], "cols": null, "factor": 1.12}
+    ],
+    [
+      {"op": "reset", "tensor": "layers.9.mlp.gate_proj.weight", "rows": [1008, 1032], "cols": null},
+      {"op": "scale", "tensor": "layers.9.mlp.gate_proj.weight", "rows": [1008, 1032], "cols": null, "factor": 0.88}
+    ],
+    [
+      {"op": "scale", "tensor": "layers.5.mlp.up_proj.weight", "rows": [320, 336], "cols": null, "factor": 1.15}
+    ]
+  ],
+  "notes": "Compare amplification and attenuation on gate projection rows in layers 8 and 9. Reset each block before attenuation so both factors apply to the original weights. Then test amplifying a small layer 5 up-projection block."
+}

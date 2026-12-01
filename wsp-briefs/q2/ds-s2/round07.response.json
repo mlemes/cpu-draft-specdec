@@ -1,0 +1,24 @@
+{
+  "candidates": [
+    [
+      {"op": "reset", "tensor": "layers.8.mlp.up_proj.weight", "rows": [32, 64], "cols": null},
+      {"op": "scale", "tensor": "layers.8.mlp.up_proj.weight", "rows": [32, 64], "cols": null, "factor": 0.96}
+    ],
+    [
+      {"op": "reset", "tensor": "layers.6.mlp.down_proj.weight", "rows": null, "cols": [0, 32]},
+      {"op": "scale", "tensor": "layers.6.mlp.down_proj.weight", "rows": null, "cols": [0, 32], "factor": 0.94}
+    ],
+    [
+      {"op": "reset", "tensor": "layers.8.mlp.gate_proj.weight", "rows": [96, 128], "cols": null},
+      {"op": "scale", "tensor": "layers.8.mlp.gate_proj.weight", "rows": [96, 128], "cols": null, "factor": 0.97}
+    ],
+    [
+      {"op": "reset", "tensor": "layers.8.mlp.down_proj.weight", "rows": null, "cols": [128, 160]},
+      {"op": "scale", "tensor": "layers.8.mlp.down_proj.weight", "rows": null, "cols": [128, 160], "factor": 0.97}
+    ],
+    [
+      {"op": "scale", "tensor": "layers.9.mlp.up_proj.weight", "rows": [128, 160], "cols": null, "factor": 1.03}
+    ]
+  ],
+  "notes": "Test mild attenuation from original weights on 32-channel slices of the layer 8 up, layer 6 down, layer 8 gate, and layer 8 down projections in separate candidates. Probe mild amplification of a layer 9 up-projection slice. Judge each edit by mean teacher agreement across the three domains."
+}

@@ -1,0 +1,10 @@
+{
+  "candidates": [
+    [{"op": "reset", "tensor": "layers.5.mlp.down_proj.weight", "rows": null, "cols": [8, 12]}],
+    [{"op": "scale", "tensor": "layers.11.mlp.gate_proj.weight", "rows": [0, 12], "cols": null, "factor": 1.06}],
+    [{"op": "scale", "tensor": "layers.6.mlp.down_proj.weight", "rows": null, "cols": [12, 24], "factor": 1.10}],
+    [{"op": "scale", "tensor": "layers.4.mlp.gate_proj.weight", "rows": [0, 12], "cols": null, "factor": 0.94}],
+    [{"op": "reset", "tensor": "layers.0.mlp.down_proj.weight", "rows": null, "cols": [0, 8]}]
+  ],
+  "notes": "Test whether restoring four layer 5 channels improves mean teacher agreement. Then test stronger gating in layer 11, stronger down-projection contributions from channels 12 through 23 in layer 6, and weaker gating in layer 4. Finish by testing whether restoring eight layer 0 channels helps."
+}

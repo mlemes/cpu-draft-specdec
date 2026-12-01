@@ -1,0 +1,50 @@
+{
+  "candidates": [
+    [
+      {
+        "op": "scale",
+        "tensor": "layers.11.mlp.kan2.base_weight",
+        "rows": [256, 512],
+        "cols": [0, 128],
+        "factor": 1.035
+      }
+    ],
+    [
+      {
+        "op": "scale",
+        "tensor": "layers.11.mlp.kan2.base_weight",
+        "rows": [256, 512],
+        "cols": [128, 256],
+        "factor": 0.965
+      }
+    ],
+    [
+      {
+        "op": "scale",
+        "tensor": "layers.11.mlp.kan1.base_weight",
+        "rows": [0, 128],
+        "cols": null,
+        "factor": 0.975
+      }
+    ],
+    [
+      {
+        "op": "scale",
+        "tensor": "layers.10.mlp.kan2.base_weight",
+        "rows": null,
+        "cols": [0, 16],
+        "factor": 1.055
+      }
+    ],
+    [
+      {
+        "op": "scale",
+        "tensor": "layers.10.mlp.kan1.base_weight",
+        "rows": [0, 8],
+        "cols": null,
+        "factor": 0.9
+      }
+    ]
+  ],
+  "notes": "Test opposite local gain changes on the second output half of the final projection, trim the preceding projection's gain, and partially reverse the inferred layer 10 attenuation. Test whether attenuating the upstream base path for eight of those channels helps. [E] The last edit adds 4,096 coordinates, assuming the earlier edits stay within the current support."
+}

@@ -1,0 +1,32 @@
+{
+  "candidates": [
+    [
+      {"op": "scale", "tensor": "layers.11.mlp.kan2.spline_weight", "rows": null, "cols": [0, 64], "factor": 0.9},
+      {"op": "scale", "tensor": "layers.11.mlp.kan2.spline_weight", "rows": null, "cols": [512, 576], "factor": 0.9},
+      {"op": "scale", "tensor": "layers.11.mlp.kan2.spline_weight", "rows": null, "cols": [1024, 1088], "factor": 0.9},
+      {"op": "scale", "tensor": "layers.11.mlp.kan2.spline_weight", "rows": null, "cols": [1536, 1600], "factor": 0.9}
+    ],
+    [
+      {"op": "reset", "tensor": "layers.11.mlp.kan2.spline_weight", "rows": null, "cols": null},
+      {"op": "scale", "tensor": "layers.11.mlp.kan2.spline_weight", "rows": null, "cols": [0, 64], "factor": 1.1},
+      {"op": "scale", "tensor": "layers.11.mlp.kan2.spline_weight", "rows": null, "cols": [512, 576], "factor": 1.1},
+      {"op": "scale", "tensor": "layers.11.mlp.kan2.spline_weight", "rows": null, "cols": [1024, 1088], "factor": 1.1},
+      {"op": "scale", "tensor": "layers.11.mlp.kan2.spline_weight", "rows": null, "cols": [1536, 1600], "factor": 1.1}
+    ],
+    [
+      {"op": "reset", "tensor": "layers.11.mlp.kan2.spline_weight", "rows": null, "cols": null},
+      {"op": "scale", "tensor": "layers.9.mlp.kan2.base_weight", "rows": null, "cols": null, "factor": 0.9}
+    ],
+    [
+      {"op": "reset", "tensor": "layers.11.mlp.kan2.spline_weight", "rows": null, "cols": null},
+      {"op": "reset", "tensor": "layers.9.mlp.kan2.base_weight", "rows": null, "cols": null},
+      {"op": "scale", "tensor": "layers.9.mlp.kan2.base_weight", "rows": null, "cols": null, "factor": 1.1}
+    ],
+    [
+      {"op": "reset", "tensor": "layers.11.mlp.kan2.spline_weight", "rows": null, "cols": null},
+      {"op": "reset", "tensor": "layers.9.mlp.kan2.base_weight", "rows": null, "cols": null},
+      {"op": "scale", "tensor": "layers.8.mlp.kan2.base_weight", "rows": null, "cols": null, "factor": 1.1}
+    ]
+  ],
+  "notes": "Test both directions of a 10% gain adjustment on four evenly spaced column ranges of the final output spline. Then test both directions on the layer 9 output base branch and amplification on layer 8. Reset previously tested branches so each candidate isolates one change on top of the starting incumbent."
+}

@@ -1,0 +1,20 @@
+{
+  "candidates": [
+    [
+      {"op": "scale", "tensor": "layers.9.mlp.down_proj.weight", "rows": null, "cols": [0, 32], "factor": 1.04}
+    ],
+    [
+      {"op": "scale", "tensor": "layers.1.mlp.down_proj.weight", "rows": null, "cols": [0, 32], "factor": 0.96}
+    ],
+    [
+      {"op": "scale", "tensor": "layers.10.mlp.down_proj.weight", "rows": null, "cols": [32, 48], "factor": 1.12}
+    ],
+    [
+      {"op": "scale", "tensor": "layers.5.mlp.down_proj.weight", "rows": null, "cols": [0, 16], "factor": 1.12}
+    ],
+    [
+      {"op": "scale", "tensor": "layers.2.mlp.down_proj.weight", "rows": null, "cols": [0, 8], "factor": 0.90}
+    ]
+  ],
+  "notes": "Test slightly more amplification in layer 9 and attenuation in layer 1 on the first 32 channels. Then test amplification on narrow channel blocks in layers 10 and 5, and attenuation in layer 2. Score each change separately against the current best mean teacher agreement."
+}

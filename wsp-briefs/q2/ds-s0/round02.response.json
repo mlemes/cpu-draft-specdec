@@ -1,0 +1,21 @@
+{
+  "candidates": [
+    [
+      {"op": "scale", "tensor": "layers.6.mlp.down_proj.weight", "rows": null, "cols": [512, 576], "factor": 0.90}
+    ],
+    [
+      {"op": "reset", "tensor": "layers.6.mlp.down_proj.weight", "rows": null, "cols": [512, 576]},
+      {"op": "scale", "tensor": "layers.6.mlp.down_proj.weight", "rows": null, "cols": [512, 576], "factor": 1.10}
+    ],
+    [
+      {"op": "scale", "tensor": "layers.5.mlp.down_proj.weight", "rows": null, "cols": [896, 960], "factor": 0.88}
+    ],
+    [
+      {"op": "scale", "tensor": "layers.8.mlp.gate_proj.weight", "rows": [512, 576], "cols": null, "factor": 1.10}
+    ],
+    [
+      {"op": "scale", "tensor": "layers.11.mlp.gate_proj.weight", "rows": [896, 960], "cols": null, "factor": 0.92}
+    ]
+  ],
+  "notes": "Compare attenuation and amplification of the same layer 6 output block relative to its original weights. Then test layer 5 output attenuation, layer 8 gate amplification, and layer 11 gate attenuation for gains in mean teacher agreement."
+}

@@ -12,9 +12,12 @@ import sys
 import tempfile
 import unittest
 
-import pyarrow as pa
-import pyarrow.parquet as pq
-from scipy.stats import t as student_t
+import pytest
+
+# The evaluator runs in the ml-referee environment (pandas, pyarrow, scipy); skip elsewhere.
+pa = pytest.importorskip("pyarrow")
+pq = pytest.importorskip("pyarrow.parquet")
+student_t = pytest.importorskip("scipy.stats").t
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 SRC = ROOT / "src"

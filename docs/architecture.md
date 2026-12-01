@@ -22,6 +22,14 @@ Status (2026-11-22): Stage A measurement tooling, Stage B teacher/training tooli
 - `src/patches/llama.cpp-vprime.patch` is applied on top of the pinned commit (`git apply` in `third_party/llama.cpp`, then rebuild). Development clone: `../llama-cpp-vprime`, branch `vprime`.
 - Changing the commit or flags is a recorded design change.
 
+## Experiment b11: weight-space programming and sealed scoring (added 2026-12-01)
+
+- `src/wsp/grid.py`: spline support fractions, per-map p99 radii, and least-squares refit of spline coefficients onto a new grid (`StudentConfig.kan_ranges`).
+- `src/wsp/edits.py` and `session.py`: a capped edit language (scale, add, set and reset on FFN tensor slices; at most 1% of coordinates changed, each by at most 3× the tensor RMS) and a keep-best loop with a scoring budget, persisted in a state directory.
+- `src/wsp/b11.py`: editor briefs, parsing of editor answers, the feedback scorer (CPU float32 `eval_alpha.evaluate`) and the KD reference.
+- Editors are LLMs run through the delegation server in text-only mode (explorer role, no tools needed): they receive a brief and return JSON. The orchestrator applies, scores and returns results in the next brief. Their sandboxes cannot see `$HDD` or the ml-referee store [V, 2026-12-01, all three editor harnesses].
+- `src/referee/`: `evaluator.py` (sealed by ml-referee; registry of 26 contrasts), `predict.py` (the predict command; checks its own sha256, CPU float32 teacher forcing as in `eval_alpha`), `codec.py` and `build_pool_table.py`.
+
 ## Placement
 
 - GPU: target weights (about 5 GB), target KV cache (147 KB per token), verification and, optionally, the stochastic acceptance kernel.

@@ -82,6 +82,14 @@ ml-referee v0.1 seals a table, hides its label column from a predict command, ru
   - `holdout.budget` = 30 (28 registered, 1 claim reserve, 1 spare). `eval.predict_timeout_s` = 7200.
 - **Feedback set.** It is drawn from the training distribution (WikiText-103 train, Copom 232–261, the training rows of Hermes json-mode-singleturn), not from the pool, so the pool is sealed whole (`holdout.fraction` 0.99). The KD reference arms use the same feedback set.
 
+## Implementation notes (2026-12-01)
+
+- **Editors run in text-only mode.** The delegation sandboxes have no torch and cannot see `$HDD`, so an editor cannot call the harness itself. Each editor session gets a brief (`configs/b11.py q1-brief` / `q2-brief`) and returns JSON. The orchestrator applies it (`q1-apply` / `q2-round`), scores it on the feedback set, and puts the results and any requested tensor slices into the next brief. Role: explorer, with tools unused. Q2 runs 10 rounds of up to 5 candidates (the 50 `score()` calls), applied in order to the current best. The random control uses the same rounds, with 4 random ops per candidate.
+- **Isolation [V, 2026-12-01].** In the `gpt-6.2-sol` and `gemini-4-neon-high` sandboxes, `$HDD/referee`, `$HDD/eval`, `$HDD/b11`, `$HDD/hidden-tests` and `~/.local/share/ml-referee` do not exist. The `claude-opus-5-5` harness refuses any path outside its worktree.
+- **Sealed pool, general English only.** It holds 300 fresh WikiText-103 test windows (at most 1.6% of 8-grams shared with any a4 prompt). pt_fin cannot be sealed fresh: the held-out Copom minutes repeat paragraphs from meeting to meeting (median 36% of 8-grams shared with the a4 prompts), so pt_fin stays a development-set result. JSON has a fresh source (`interstellarninja/json-mode-verifiable` rev e09f03a0, Apache-2.0, deduplicated against every Hermes file), but the registry decides on general English only, so json also stays a development-set result.
+- **Pool label.** The label is the teacher's top-1 id per position, as `eval_alpha` scores, and the generated tokens are the teacher-forcing input. Positions lost to `max_seq` truncation are excluded.
+- **Scoring conditions.** Feedback scoring, the KD reference and the predictor all run on the CPU in float32. KD reference: 50 Adam steps, 6 feedback rows per step, lr 1e-4, FFN tensors only.
+
 ## Cost [E]
 
 - Editor tokens: a KAN map is too large to read whole (`spline_weight` of the first map is 256 × 512·8 ≈ 1.05M numbers), so the editor works from `stats` and slices. Token cost per run is [U] until step 0.

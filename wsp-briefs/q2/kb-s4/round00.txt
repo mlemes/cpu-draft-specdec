@@ -5,7 +5,9 @@ token equals its teacher's, measured on a fixed feedback set of prompts in three
 agreements.
 
 You propose candidate edits; each candidate is applied to the current best weights and scored; if its
-objective is strictly higher it becomes the new best. Each scored candidate spends 1 of the budget.
+objective is strictly higher it becomes the new best. Each scored candidate spends 1 of the budget. The
+original weights are scored once for free before your first candidate, so never propose an empty candidate
+(empty ones are dropped).
 Editable tensors are only the feed-forward ones listed below. An edit is a list of ops:
   {"op": "scale", "tensor": NAME, "rows": [a, b] or null, "cols": [c, d] or null, "factor": F}
   {"op": "add",   "tensor": NAME, "rows": ..., "cols": ..., "value": V}

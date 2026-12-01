@@ -151,7 +151,9 @@ token equals its teacher's, measured on a fixed feedback set of prompts in three
 agreements.
 
 You propose candidate edits; each candidate is applied to the current best weights and scored; if its
-objective is strictly higher it becomes the new best. Each scored candidate spends 1 of the budget.
+objective is strictly higher it becomes the new best. Each scored candidate spends 1 of the budget. The
+original weights are scored once for free before your first candidate, so never propose an empty candidate
+(empty ones are dropped).
 Editable tensors are only the feed-forward ones listed below. An edit is a list of ops:
   {"op": "scale", "tensor": NAME, "rows": [a, b] or null, "cols": [c, d] or null, "factor": F}
   {"op": "add",   "tensor": NAME, "rows": ..., "cols": ..., "value": V}
@@ -202,6 +204,10 @@ def cmd_q2_brief(a) -> None:
 def cmd_q2_round(a) -> None:
     text = Path(a.response).read_text()
     candidates, queries = b11.parse_q2(text)
+    # An empty candidate would re-score the current best; the original is scored for free,
+    # so empty candidates are dropped without spending budget (recorded in b11.json).
+    n_empty = sum(1 for c in candidates if not c)
+    candidates = [c for c in candidates if c]
     try:
         notes = str(b11.parse_json_response(text).get("notes", ""))
     except ValueError:
@@ -211,6 +217,7 @@ def cmd_q2_round(a) -> None:
     meta["queries"] = queries
     meta.setdefault("notes", []).append(notes)
     meta.setdefault("responses", []).append(str(Path(a.response).resolve()))
+    meta.setdefault("dropped_empty", []).append(n_empty)
     _save_meta(a.state, meta)
     st = session.status(a.state)
     print(json.dumps({"results": [{k: r.get(k) for k in ("status", "objective", "improved")} for r in recs],

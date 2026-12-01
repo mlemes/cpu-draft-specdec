@@ -327,6 +327,36 @@ Without activation checkpointing (recomputing the block in the backward pass ins
   - report the fraction of inputs inside the grid and all three domains;
   - advance a KAN only under the section 5 rule, using seed-level intervals against the reset controls.
 
+## 11. Experiment b11: grid retest and weight-space editing (development results, 2026-12-01)
+
+Plan, contrasts and decision rules: `experiments/stage-b-distillation/b11-kan-wsp/AGENTS.md`. Results below are on the b10 development prompts (100 per domain, CPU float32), computed by `configs/analyze_dev.py` with the contrast definitions of the sealed evaluator (`src/referee/evaluator.py`). They are development results; the decision is the sealed ml-referee evaluation on 300 fresh general-English prompts, which has not run yet. Result files: `experiments/stage-b-distillation/b11-kan-wsp/results/dev-*.json`.
+
+### 11.1 Q1: can a language model choose the spline grid radii?
+
+An editor model received per-map input statistics of the trained `kan-bspline` student and chose a grid radius for each of the 24 maps; the spline coefficients were then refitted by least squares to the old spline output. Five answers per editor. The rule baseline sets each radius from the input quantiles.
+
+- **gpt-6.2-sol** widened only layer 10 and layer 11 `kan1`. **neon** and **opus** kept 2.0 for every map in all five answers, so their arms equal the unchanged model.
+- **Editor against rule:** −0.0045 on English (prompt interval [−0.0084, −0.0007]); +0.0012 and +0.0009 on Portuguese financial text and JSON, intervals including zero. [V, development set]
+- **Editor against the unchanged model:** +0.0006, −0.0003, −0.0001; every interval includes zero. [V, development set]
+- Limitation: in two opus runs the editor reported that a harness hook injected the b11 plan text into its context.
+
+### 11.2 Q2: can a language model edit the weights directly?
+
+The editor (sol) proposed JSON edit operations on the FFN weights in a keep-best loop: 10 rounds of 5 candidates, 50 scored candidates, at most 1% of a tensor changed and at most 3× its RMS, scored on a separate 150-prompt feedback set (50 per domain). Parents: the `kan-bspline` student (kb) and the `ds-cont` student (ds). Controls: random edits under the same caps and budget, and 50 steps of ordinary distillation on the same feedback set (KD).
+
+- **Feedback-set gains are small.** kb: 0.7245 to 0.7253–0.7257; ds: about 0.7355 to 0.7360–0.7370 (sol, five runs each). The best random ds run reached 0.7376.
+- **Editor against random edits:** kb −0.0008, −0.0006, −0.0003; ds +0.0008, +0.0005, −0.0002 (English, Portuguese financial, JSON); every prompt interval includes zero. [V, development set]
+- **Editor against KD:** kb −0.009 [−0.015, −0.003], −0.024, −0.052; ds −0.004 [−0.008, +0.001], −0.030, −0.059. Fifty distillation steps beat fifty scored edits in every domain except ds English, where the interval includes zero. [V, development set]
+- **Random control under-spent its budget.** Candidates that broke a cap were rejected without cost and, before a fix on 2026-12-01, not replaced. After the fix and a resume, several random sessions still could not spend it, because their kept edits already sat at the 1% cap and every new random candidate broke it: scored candidates kb 50, 50, 50, 50, 42 and ds 50, 26, 39, 21, 13. Every editor session scored 50. This handicaps the random arm, so it strengthens the null result above rather than weakening it. [V]
+
+### 11.3 Retest of the spline grid with training
+
+Pending: the GPU queue runs the fitted and p99-grid spline arms on seeds 0–2 (`gpu-queue/pending/5*`). A host freeze at 13:36 on 2026-12-01 interrupted run 53 (`kan-bspline-fit-n1-s1`); its partial directory is kept as `*-crashed` and the run restarted from the beginning.
+
+### 11.4 Reading so far
+
+On the development prompts, neither question passes: the editor's radii lose to a quantile rule on English, and its weight edits do not beat random edits and lose clearly to plain distillation with the same feedback data. Q3 (does a passing gain survive 4M further KD tokens against the parent continued identically) runs only for a question that passes, so it has not run. The sealed evaluation decides.
+
 ## References
 
 - Liu et al. 2024, KAN: Kolmogorov-Arnold Networks. https://arxiv.org/abs/2404.19756

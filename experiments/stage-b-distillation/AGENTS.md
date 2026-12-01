@@ -13,6 +13,7 @@ Teacher data and training never share the GPU: run `b1` first, then train with t
 | `b5-cache-behavior` | Routing churn, expert reuse, DRAM traffic and CAT sweeps for each student |
 | `b6-standalone-quality` | Each student evaluated on its own |
 | `b10-kan-ffn` | KAN and rational FFN blocks at the D-S byte budget (H5, exploratory, added 2026-11-24) |
+| `b11-kan-wsp` | KAN grid retest and language-model weight-space editing against random and KD controls (exploratory, added 2026-11-30) |
 
 ## Controls
 

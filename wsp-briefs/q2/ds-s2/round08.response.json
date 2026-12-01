@@ -1,0 +1,50 @@
+{
+  "candidates": [
+    [
+      {
+        "op": "scale",
+        "tensor": "layers.8.mlp.gate_proj.weight",
+        "rows": [0, 32],
+        "cols": null,
+        "factor": 1.025
+      }
+    ],
+    [
+      {
+        "op": "scale",
+        "tensor": "layers.8.mlp.gate_proj.weight",
+        "rows": [64, 96],
+        "cols": null,
+        "factor": 0.975
+      }
+    ],
+    [
+      {
+        "op": "scale",
+        "tensor": "layers.6.mlp.down_proj.weight",
+        "rows": null,
+        "cols": [0, 32],
+        "factor": 0.98
+      }
+    ],
+    [
+      {
+        "op": "scale",
+        "tensor": "layers.8.mlp.down_proj.weight",
+        "rows": null,
+        "cols": [0, 32],
+        "factor": 1.02
+      }
+    ],
+    [
+      {
+        "op": "scale",
+        "tensor": "layers.8.mlp.up_proj.weight",
+        "rows": [96, 128],
+        "cols": null,
+        "factor": 0.95
+      }
+    ]
+  ],
+  "notes": "Test mild amplification and attenuation on separate layer 8 gate slices, attenuation of a layer 6 down-projection slice, and slight amplification of a layer 8 down-projection slice. Probe a separate layer 8 up-projection slice with 5% attenuation."
+}

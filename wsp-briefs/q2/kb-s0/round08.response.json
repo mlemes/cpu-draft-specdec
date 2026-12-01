@@ -1,0 +1,20 @@
+{
+  "candidates": [
+    [
+      {"op": "scale", "tensor": "layers.11.mlp.kan2.base_weight", "rows": [128, 384], "cols": null, "factor": 1.035}
+    ],
+    [
+      {"op": "scale", "tensor": "layers.11.mlp.kan1.base_weight", "rows": [64, 128], "cols": null, "factor": 1.10}
+    ],
+    [
+      {"op": "scale", "tensor": "layers.11.mlp.kan2.spline_weight", "rows": null, "cols": [1024, 1088], "factor": 0.92}
+    ],
+    [
+      {"op": "scale", "tensor": "layers.8.mlp.kan2.base_weight", "rows": null, "cols": [128, 192], "factor": 1.10}
+    ],
+    [
+      {"op": "scale", "tensor": "layers.0.mlp.kan2.base_weight", "rows": null, "cols": [0, 64], "factor": 1.10}
+    ]
+  ],
+  "notes": "[U] Test additional gain on the middle half of layer 11 KAN2 base rows, then separately test a layer 11 KAN1 base increase, a layer 11 KAN2 spline decrease, and localized KAN2 base increases in layers 8 and 0."
+}

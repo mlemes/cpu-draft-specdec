@@ -1,0 +1,20 @@
+{
+  "candidates": [
+    [
+      {"op": "scale", "tensor": "layers.8.mlp.down_proj.weight", "rows": null, "cols": [128, 140], "factor": 0.88}
+    ],
+    [
+      {"op": "scale", "tensor": "layers.11.mlp.down_proj.weight", "rows": null, "cols": [128, 140], "factor": 1.14}
+    ],
+    [
+      {"op": "scale", "tensor": "layers.0.mlp.down_proj.weight", "rows": null, "cols": [128, 136], "factor": 0.85}
+    ],
+    [
+      {"op": "scale", "tensor": "layers.5.mlp.gate_proj.weight", "rows": [0, 8], "cols": null, "factor": 0.83}
+    ],
+    [
+      {"op": "scale", "tensor": "layers.9.mlp.down_proj.weight", "rows": null, "cols": [128, 136], "factor": 1.16}
+    ]
+  ],
+  "notes": "Test whether down-projection attenuation in layers 8 and 0 and amplification in layers 11 and 9 improve mean agreement on additional narrow channel blocks. Test whether attenuating the first eight layer 5 gate rows improves agreement beyond the current down-projection edit. Each candidate changes one block."
+}

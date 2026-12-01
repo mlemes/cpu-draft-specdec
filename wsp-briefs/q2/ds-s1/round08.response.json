@@ -1,0 +1,27 @@
+{
+  "candidates": [
+    [
+      {"op": "reset", "tensor": "layers.9.mlp.down_proj.weight", "rows": null, "cols": [0, 64]},
+      {"op": "scale", "tensor": "layers.9.mlp.down_proj.weight", "rows": null, "cols": [0, 64], "factor": 0.915},
+      {"op": "reset", "tensor": "layers.10.mlp.down_proj.weight", "rows": null, "cols": [0, 64]},
+      {"op": "scale", "tensor": "layers.10.mlp.down_proj.weight", "rows": null, "cols": [0, 64], "factor": 0.885}
+    ],
+    [
+      {"op": "reset", "tensor": "layers.11.mlp.down_proj.weight", "rows": [0, 256], "cols": [0, 128]},
+      {"op": "scale", "tensor": "layers.11.mlp.down_proj.weight", "rows": [0, 256], "cols": [0, 128], "factor": 0.88}
+    ],
+    [
+      {"op": "reset", "tensor": "layers.11.mlp.down_proj.weight", "rows": [256, 512], "cols": [0, 128]},
+      {"op": "scale", "tensor": "layers.11.mlp.down_proj.weight", "rows": [256, 512], "cols": [0, 128], "factor": 0.92}
+    ],
+    [
+      {"op": "reset", "tensor": "layers.8.mlp.down_proj.weight", "rows": null, "cols": [120, 128]},
+      {"op": "scale", "tensor": "layers.6.mlp.down_proj.weight", "rows": null, "cols": [0, 8], "factor": 0.92}
+    ],
+    [
+      {"op": "reset", "tensor": "layers.11.mlp.down_proj.weight", "rows": null, "cols": [160, 168]},
+      {"op": "scale", "tensor": "layers.11.mlp.up_proj.weight", "rows": [160, 168], "cols": null, "factor": 0.86}
+    ]
+  ],
+  "notes": "Test shifting attenuation from layer 9 to 10, then tune the two output-row halves of layer 11 separately. Test reallocating eight edited channels from layer 8 to layer 6 and applying stronger attenuation to eight layer 11 channels through their up projection. Column ranges are inferred from the history."
+}

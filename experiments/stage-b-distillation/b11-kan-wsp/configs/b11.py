@@ -64,10 +64,16 @@ remains. Today every map uses rng = 2.0. The model was trained with this grid, a
 inputs far outside it.
 
 Your task: choose a new grid radius rng for each of the 24 maps. After you answer, the spline coefficients
-of each map are refitted automatically by least squares to reproduce the current spline output on a
-sample of real inputs, with the new grid. The goal is that the refitted model agrees as often as possible
-with its teacher model (greedy next-token agreement on held-out text). A radius that is too small leaves
-inputs outside the splines; one that is too large makes the 5 intervals coarse.
+of each map are refitted automatically by least squares on a sample of real inputs, with the new grid, to a
+REPAIRED target: inside the current grid [-2, 2] the target is the current spline; outside it, the target
+continues the spline with its value at the nearest grid edge (instead of the current fall-off to zero).
+The new radius therefore decides how far out this continuation is represented: with rng = 2 the repaired
+target is reproduced only as far as the partial support reaches (2 + 3h), and beyond the new support the
+spline output is zero again. A radius that is too small leaves inputs without the repair; one that is too
+large makes the 5 intervals coarse, so the trained shape inside [-2, 2] is fitted less exactly. The goal
+is that the refitted model agrees as often as possible with its teacher model (greedy next-token
+agreement on held-out text). Whether the repair helps at all is unknown; keeping the trained function
+(rng = 2 everywhere) is a legitimate answer.
 
 Statistics per map (inputs from 200k tokens of training text). Columns: layer, map, current rng, h,
 support fractions (full = inside [-rng, rng), partial, zero), quantiles of |x| (p50 p90 p95 p99 p99.9
@@ -89,7 +95,7 @@ def cmd_q1_brief(a) -> None:
 
 
 def _apply_and_save(ckpt: dict, radii: list[float], out: str, meta: dict) -> None:
-    new, report = b11.q1_apply(ckpt, radii, sample_batches(ckpt))
+    new, report = b11.q1_apply(ckpt, radii, sample_batches(ckpt), extend="clamp")
     new["b11"] = {**meta, "radii": list(radii), "refit_report": report}
     b11.save_ckpt(new, out)
     worst = max(r["rel_err"] for r in report)

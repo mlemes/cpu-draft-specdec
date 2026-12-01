@@ -45,7 +45,9 @@ Each arm changes one thing from its parent. Touched weight bytes per token at Q8
 
 `<e>` in `kb-grid-wsp-<e>` is `sol`, `neon` or `opus` (Method 3); the editor is the only difference between those three arms. Every other WSP arm uses `sol` only.
 
-**Common refit.** For each input j of each KAN map, fit new coefficients by least squares to the frozen old spline output φ_j(x) on a fixed 4M-token sample of that input, with the new knots; `base_weight` is unchanged. Rule and WSP arms differ only in the radii fed to it.
+**Common refit, revised 2026-12-01.** The first version fitted each spline to its own trained output, which is exactly zero beyond the old support. Every radius then reproduces the same function, so no radius could change agreement; two of the first five `sol` answers pointed this out by keeping radius 2.0. Those five answers are discarded, and every Q1 arm uses the revised target (`grid.refit_radii(..., extend="clamp")`): the old spline evaluated at x clipped to the old grid [−2, 2), which continues each spline with its edge value instead of letting it fall to zero. The radius decides how far this repaired function is represented, and it stays the only variable between `kb-refit`, `kb-grid-rule` and `kb-grid-wsp-<e>`.
+
+**Original common refit (superseded).** For each input j of each KAN map, fit new coefficients by least squares to the frozen old spline output φ_j(x) on a fixed 4M-token sample of that input, with the new knots; `base_weight` is unchanged. Rule and WSP arms differ only in the radii fed to it.
 
 **Q2 budget, identical for WSP and random.** 50 `score()` calls; editable tensors = FFN weights of all layers; at most 1% of FFN coordinates changed in total, each by at most 3× that tensor's RMS [E: caps chosen to bound the search, not tuned]; keep the best checkpoint by mean feedback agreement over the three domains. Random proposals: Gaussian perturbation of a random coordinate subset at the cap.
 

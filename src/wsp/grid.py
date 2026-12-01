@@ -202,8 +202,9 @@ def _relative_spline_error(
     order: int,
     old_rng: float,
     new_rng: float,
+    extend: str = "none",
 ) -> float:
-    """Return ``||new - old||^2 / max(||old||^2, 1e-30)`` for one map."""
+    """Return ``||new - target||^2 / max(||target||^2, 1e-30)`` for one map (see refit_radii)."""
     n_samples = int(samples.shape[0])
     if n_samples == 0:
         return 0.0
@@ -217,7 +218,7 @@ def _relative_spline_error(
         blocks_new = []
         for feature in range(n_features):
             x_feature = chunk[:, feature]
-            blocks_old.append(bspline_basis(x_feature, grid, order, old_rng))
+            blocks_old.append(bspline_basis(_target_x(x_feature, old_rng, extend), grid, order, old_rng))
             blocks_new.append(bspline_basis(x_feature, grid, order, new_rng))
         flat_old = torch.cat(blocks_old, dim=-1)
         flat_new = torch.cat(blocks_new, dim=-1)
@@ -230,11 +231,26 @@ def _relative_spline_error(
     return squared_error / max(squared_old, 1e-30)
 
 
+def _target_x(x: torch.Tensor, old_rng: float, extend: str) -> torch.Tensor:
+    """Where the old spline is evaluated for the refit target.
+
+    ``"none"``: at x itself, so the target is the trained function, which is exactly zero
+    beyond the old support. ``"clamp"``: at x clipped to the old grid [-rng, rng), so the
+    target continues the spline with its edge value outside the grid (the out-of-grid repair).
+    """
+    if extend == "none":
+        return x
+    if extend == "clamp":
+        return x.clamp(min=-old_rng, max=old_rng * (1.0 - 1e-9))
+    raise ValueError(f"extend must be 'none' or 'clamp', got {extend!r}")
+
+
 def refit_radii(
     model: Student,
     new_ranges: Iterable[float],
     batches: Iterable[torch.Tensor],
     max_samples: int = 200_000,
+    extend: str = "none",
 ) -> tuple[Student, list[dict]]:
     """Return a copy of ``model`` with new per-map radii and refitted spline weights.
 
@@ -252,6 +268,7 @@ def refit_radii(
     one on that map's samples.
     """
     _require_bspline(model)
+    _target_x(torch.zeros(1), 1.0, extend)  # validate ``extend`` early
     ranges = _validate_new_ranges(new_ranges, len(model.layers))
     max_samples = int(max_samples)
     if max_samples < 0:
@@ -295,7 +312,7 @@ def refit_radii(
             if x_feature.numel() == 0:
                 transform = torch.eye(n_basis, dtype=torch.float64)
             else:
-                basis_old = bspline_basis(x_feature, grid, order, old_rng)
+                basis_old = bspline_basis(_target_x(x_feature, old_rng, extend), grid, order, old_rng)
                 basis_new = bspline_basis(x_feature, grid, order, new_rng)
                 transform = torch.linalg.lstsq(
                     basis_new, basis_old, driver="gelsd"
@@ -319,6 +336,7 @@ def refit_radii(
             order,
             old_rng,
             new_rng,
+            extend,
         )
         reports.append({"layer": layer, "map": name, "rel_err": rel_err})
 

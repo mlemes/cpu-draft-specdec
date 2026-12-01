@@ -200,3 +200,21 @@ class WspGridTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+
+
+def test_refit_clamp_fits_edge_continuation_on_samples():
+    import pytest
+    from wsp import grid
+
+    model = _student()  # kan_range 1.0, grid 4, order 2
+    batches = [torch.randint(0, VP, (4, 16)) for _ in range(4)]
+    _, rep_none = grid.refit_radii(model, [1.0] * (2 * LAYERS), batches, extend="none")
+    _, rep_clamp = grid.refit_radii(model, [4.0] * (2 * LAYERS), batches, extend="clamp")
+    # Same radius, no extension: exact reproduction. Wide radius against the clamped target:
+    # a smooth continuation is representable, so the on-sample error stays small.
+    assert max(r["rel_err"] for r in rep_none) < 1e-10
+    assert max(r["rel_err"] for r in rep_clamp) < 0.2
+    with pytest.raises(ValueError):
+        grid.refit_radii(model, [3.0] * (2 * LAYERS), batches, extend="mirror")

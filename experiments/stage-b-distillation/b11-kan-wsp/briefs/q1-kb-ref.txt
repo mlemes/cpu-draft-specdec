@@ -7,10 +7,16 @@ remains. Today every map uses rng = 2.0. The model was trained with this grid, a
 inputs far outside it.
 
 Your task: choose a new grid radius rng for each of the 24 maps. After you answer, the spline coefficients
-of each map are refitted automatically by least squares to reproduce the current spline output on a
-sample of real inputs, with the new grid. The goal is that the refitted model agrees as often as possible
-with its teacher model (greedy next-token agreement on held-out text). A radius that is too small leaves
-inputs outside the splines; one that is too large makes the 5 intervals coarse.
+of each map are refitted automatically by least squares on a sample of real inputs, with the new grid, to a
+REPAIRED target: inside the current grid [-2, 2] the target is the current spline; outside it, the target
+continues the spline with its value at the nearest grid edge (instead of the current fall-off to zero).
+The new radius therefore decides how far out this continuation is represented: with rng = 2 the repaired
+target is reproduced only as far as the partial support reaches (2 + 3h), and beyond the new support the
+spline output is zero again. A radius that is too small leaves inputs without the repair; one that is too
+large makes the 5 intervals coarse, so the trained shape inside [-2, 2] is fitted less exactly. The goal
+is that the refitted model agrees as often as possible with its teacher model (greedy next-token
+agreement on held-out text). Whether the repair helps at all is unknown; keeping the trained function
+(rng = 2 everywhere) is a legitimate answer.
 
 Statistics per map (inputs from 200k tokens of training text). Columns: layer, map, current rng, h,
 support fractions (full = inside [-rng, rng), partial, zero), quantiles of |x| (p50 p90 p95 p99 p99.9
@@ -40,5 +46,6 @@ L10.kan1 rng=2 h=0.8 full=0.8773 partial=0.1066 zero=0.01615 |x| p50=0.7969 p90=
 L10.kan2 rng=2 h=0.8 full=0.954 partial=0.04603 zero=2.666e-06 |x| p50=0.6751 p90=1.65 p95=1.962 p99=2.56 p99.9=3.207 max=4.542 sw_rms=[0.0503,0.0357,0.02287,0.021,0.0216,0.02289,0.03476,0.05122]
 L11.kan1 rng=2 h=0.8 full=0.5896 partial=0.2974 zero=0.1129 |x| p50=1.683 p90=4.839 p95=6.818 p99=19.33 p99.9=117.9 max=762.4 sw_rms=[0.02715,0.02186,0.01866,0.01807,0.01921,0.02067,0.02203,0.02381]
 L11.kan2 rng=2 h=0.8 full=0.9543 partial=0.04574 zero=2.063e-06 |x| p50=0.6737 p90=1.65 p95=1.966 p99=2.555 p99.9=3.205 max=4.436 sw_rms=[0.04825,0.0344,0.02339,0.02191,0.02178,0.02307,0.03346,0.04851]
+
 Answer with one JSON object and nothing else: {"radii": [24 positive numbers in the order
 layer0.kan1, layer0.kan2, layer1.kan1, ..., layer11.kan2], "rationale": "<at most 80 words>"}

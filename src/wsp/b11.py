@@ -523,14 +523,18 @@ def q1_apply(
     radii: Sequence[float],
     batches: Iterable[torch.Tensor],
     max_samples: int = 200_000,
+    extend: str = "none",
 ) -> tuple[dict, list[dict]]:
-    """Refit the KAN splines to ``radii`` and persist the new state and config."""
+    """Refit the KAN splines to ``radii`` and persist the new state and config.
+
+    ``extend`` is passed to ``grid.refit_radii``: b11 Q1 uses ``"clamp"`` (the refit target
+    continues each spline with its edge value outside the old grid)."""
     try:
         new_ranges = [float(value) for value in radii]
     except (TypeError, ValueError) as exc:
         raise ValueError(f"radii must be a sequence of numbers, got {radii!r}") from exc
     model = build_model(ckpt)
-    new_model, report = grid.refit_radii(model, new_ranges, batches, max_samples)
+    new_model, report = grid.refit_radii(model, new_ranges, batches, max_samples, extend)
     new_ckpt = dict(ckpt)
     cfg = dict(ckpt.get("config") or {})
     cfg["kan_ranges"] = new_ranges

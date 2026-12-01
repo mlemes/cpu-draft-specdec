@@ -1,0 +1,25 @@
+{
+  "candidates": [
+    [
+      {"op": "reset", "tensor": "layers.11.mlp.down_proj.weight", "rows": null, "cols": [0, 128]},
+      {"op": "scale", "tensor": "layers.11.mlp.down_proj.weight", "rows": null, "cols": [0, 128], "factor": 0.89}
+    ],
+    [
+      {"op": "reset", "tensor": "layers.11.mlp.down_proj.weight", "rows": null, "cols": [0, 128]},
+      {"op": "scale", "tensor": "layers.11.mlp.down_proj.weight", "rows": null, "cols": [0, 128], "factor": 0.91}
+    ],
+    [
+      {"op": "reset", "tensor": "layers.8.mlp.down_proj.weight", "rows": null, "cols": [96, 128]},
+      {"op": "scale", "tensor": "layers.8.mlp.down_proj.weight", "rows": null, "cols": [96, 128], "factor": 0.88}
+    ],
+    [
+      {"op": "reset", "tensor": "layers.9.mlp.down_proj.weight", "rows": null, "cols": [96, 128]},
+      {"op": "scale", "tensor": "layers.9.mlp.down_proj.weight", "rows": null, "cols": [96, 128], "factor": 0.92}
+    ],
+    [
+      {"op": "reset", "tensor": "layers.11.mlp.down_proj.weight", "rows": null, "cols": [160, 168]},
+      {"op": "scale", "tensor": "layers.11.mlp.gate_proj.weight", "rows": [160, 168], "cols": null, "factor": 0.9}
+    ]
+  ],
+  "notes": "Test two nearby attenuation factors on layer 11's first 128 down-projection channels, plus narrower adjustments in layers 8 and 9. Then test moving attenuation from the down projection to the gate projection for the inferred eight-channel tail in layer 11."
+}

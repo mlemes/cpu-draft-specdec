@@ -1,0 +1,10 @@
+{
+  "candidates": [
+    [{"op": "scale", "tensor": "layers.5.mlp.down_proj.weight", "rows": null, "cols": [0, 12], "factor": 0.96}],
+    [{"op": "scale", "tensor": "layers.5.mlp.down_proj.weight", "rows": null, "cols": [12, 24], "factor": 0.90}],
+    [{"op": "scale", "tensor": "layers.2.mlp.down_proj.weight", "rows": null, "cols": [8, 20], "factor": 0.90}],
+    [{"op": "scale", "tensor": "layers.1.mlp.down_proj.weight", "rows": null, "cols": [32, 44], "factor": 0.92}],
+    [{"op": "scale", "tensor": "layers.10.mlp.down_proj.weight", "rows": null, "cols": [32, 44], "factor": 1.09}]
+  ],
+  "notes": "Test stronger attenuation on the first 12 layer 5 channels, then test attenuation on separate channel blocks in layers 5, 2, and 1. Finish by testing amplification on a layer 10 block. Each candidate changes one down-projection block."
+}

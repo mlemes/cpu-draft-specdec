@@ -1,0 +1,22 @@
+{
+  "candidates": [
+    [
+      {"op": "scale", "tensor": "layers.3.mlp.kan2.spline_weight", "rows": [0, 64], "cols": [0, 512], "factor": 0.95}
+    ],
+    [
+      {"op": "reset", "tensor": "layers.3.mlp.kan2.spline_weight", "rows": [0, 64], "cols": [0, 512]},
+      {"op": "scale", "tensor": "layers.3.mlp.kan2.spline_weight", "rows": [0, 64], "cols": [0, 512], "factor": 1.05}
+    ],
+    [
+      {"op": "scale", "tensor": "layers.4.mlp.kan2.base_weight", "rows": [0, 64], "cols": null, "factor": 0.91}
+    ],
+    [
+      {"op": "reset", "tensor": "layers.4.mlp.kan2.base_weight", "rows": [0, 64], "cols": null},
+      {"op": "scale", "tensor": "layers.4.mlp.kan2.base_weight", "rows": [0, 64], "cols": null, "factor": 1.09}
+    ],
+    [
+      {"op": "scale", "tensor": "layers.3.mlp.kan1.base_weight", "rows": [0, 32], "cols": null, "factor": 0.94}
+    ]
+  ],
+  "notes": "Compare matched attenuation and amplification from original values on layer 3 KAN2 spline and layer 4 KAN2 base slices. Then test whether attenuating a layer 3 KAN1 base slice improves the current best. [U] Agreement effects await scoring."
+}

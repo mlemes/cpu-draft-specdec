@@ -1,0 +1,23 @@
+{
+  "candidates": [
+    [
+      {"op": "reset", "tensor": "layers.8.mlp.down_proj.weight", "rows": null, "cols": [0, 64]},
+      {"op": "scale", "tensor": "layers.8.mlp.down_proj.weight", "rows": null, "cols": [0, 64], "factor": 0.94}
+    ],
+    [
+      {"op": "scale", "tensor": "layers.10.mlp.down_proj.weight", "rows": null, "cols": [128, 160], "factor": 1.08}
+    ],
+    [
+      {"op": "scale", "tensor": "layers.11.mlp.gate_proj.weight", "rows": [0, 32], "cols": null, "factor": 1.08}
+    ],
+    [
+      {"op": "reset", "tensor": "layers.11.mlp.down_proj.weight", "rows": null, "cols": [256, 320]},
+      {"op": "scale", "tensor": "layers.11.mlp.down_proj.weight", "rows": null, "cols": [256, 320], "factor": 0.92}
+    ],
+    [
+      {"op": "reset", "tensor": "layers.11.mlp.down_proj.weight", "rows": null, "cols": [256, 320]},
+      {"op": "scale", "tensor": "layers.11.mlp.down_proj.weight", "rows": null, "cols": [256, 320], "factor": 1.08}
+    ]
+  ],
+  "notes": "[V] These candidates test a 6% reduction from original weights in layer 8, narrower increases in layer 10 down and layer 11 gate projections, and both directions of 8% scaling from original weights on layer 11 down columns [256, 320). [U] Whether any candidate raises mean greedy agreement."
+}

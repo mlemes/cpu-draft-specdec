@@ -1,0 +1,21 @@
+{
+  "candidates": [
+    [
+      {"op": "scale", "tensor": "layers.8.mlp.gate_proj.weight", "rows": [0, 64], "cols": null, "factor": 1.06}
+    ],
+    [
+      {"op": "scale", "tensor": "layers.8.mlp.up_proj.weight", "rows": [128, 192], "cols": null, "factor": 0.92}
+    ],
+    [
+      {"op": "reset", "tensor": "layers.6.mlp.down_proj.weight", "rows": null, "cols": [128, 192]},
+      {"op": "scale", "tensor": "layers.6.mlp.down_proj.weight", "rows": null, "cols": [128, 192], "factor": 0.94}
+    ],
+    [
+      {"op": "scale", "tensor": "layers.10.mlp.up_proj.weight", "rows": [256, 320], "cols": null, "factor": 0.92}
+    ],
+    [
+      {"op": "scale", "tensor": "layers.11.mlp.down_proj.weight", "rows": null, "cols": [256, 288], "factor": 1.05}
+    ]
+  ],
+  "notes": "Test mild gate amplification on layer 8's first 64 channels and up-projection attenuation on a separate block. Probe layer 6 down-projection attenuation from the original values. Test two later-layer blocks with layer 10 up-projection attenuation and layer 11 down-projection amplification."
+}

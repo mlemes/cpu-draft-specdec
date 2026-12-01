@@ -1,0 +1,22 @@
+{
+  "candidates": [
+    [
+      {"op": "scale", "tensor": "layers.11.mlp.up_proj.weight", "rows": [384, 408], "cols": null, "factor": 1.12}
+    ],
+    [
+      {"op": "reset", "tensor": "layers.11.mlp.up_proj.weight", "rows": [384, 408], "cols": null},
+      {"op": "scale", "tensor": "layers.11.mlp.up_proj.weight", "rows": [384, 408], "cols": null, "factor": 0.88}
+    ],
+    [
+      {"op": "scale", "tensor": "layers.10.mlp.up_proj.weight", "rows": [768, 792], "cols": null, "factor": 0.86}
+    ],
+    [
+      {"op": "reset", "tensor": "layers.10.mlp.up_proj.weight", "rows": [768, 792], "cols": null},
+      {"op": "scale", "tensor": "layers.10.mlp.up_proj.weight", "rows": [768, 792], "cols": null, "factor": 1.14}
+    ],
+    [
+      {"op": "scale", "tensor": "layers.9.mlp.gate_proj.weight", "rows": [1152, 1168], "cols": null, "factor": 1.14}
+    ]
+  ],
+  "notes": "Test whether increasing or decreasing the same up-projection rows in layers 11 and 10 improves mean teacher agreement. Reset each block before testing the opposite direction so both factors apply to the original weights. Then test amplification of a small layer 9 gate-projection block."
+}

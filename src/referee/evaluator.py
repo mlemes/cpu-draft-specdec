@@ -306,7 +306,10 @@ def evaluate(holdout_path: str, predictions_path: str) -> tuple[float, int]:
     if contrast_id is None or expected is None:
         _fail()
 
+    # Padded positions (-1: lost to max_seq truncation) are excluded per key, as eval_alpha
+    # scores only the kept positions.
     matches = {key: 0 for key in expected}
+    totals = {key: 0 for key in expected}
     total = 0
     for index, ((_, preds), gen_string) in enumerate(zip(parsed, gen_text)):
         gen = _parse_ids(gen_string)
@@ -320,11 +323,18 @@ def evaluate(holdout_path: str, predictions_path: str) -> tuple[float, int]:
         total += length
         for key in expected:
             pred = preds[key]
-            matches[key] += sum(1 for a, b in zip(pred, gen) if a == b)
+            kept = sum(1 for a in pred if a != -1)
+            # Padding may only precede the kept positions.
+            if any(a == -1 for a in pred[length - kept:]):
+                _fail()
+            totals[key] += kept
+            matches[key] += sum(1 for a, b in zip(pred, gen) if a == b and a != -1)
 
     if total <= 0:
         _fail()
-    rates = {key: matches[key] / total for key in expected}
+    if any(totals[key] <= 0 for key in expected):
+        _fail()
+    rates = {key: matches[key] / totals[key] for key in expected}
     spec = REGISTRY[contrast_id]
     value = _compute(spec, rates)
     if not math.isfinite(value):

@@ -1,0 +1,31 @@
+# ml-referee configuration (b10 retest and b11; experiments/stage-b-distillation/b11-kan-wsp/AGENTS.md, "ml-referee design").
+# The operator seals from their own terminal:
+#   ml-referee seal --evaluator src/referee/evaluator.py
+# Sealed pool: 300 fresh general-English prompts (WikiText-103 test windows outside every a4 prompt span) with
+# 128-token Qwen3-8B Q4_K_M greedy continuations; built by src/data/build_sealed_pool.py, gen_eval_set.py and
+# src/referee/build_pool_table.py.
+
+[project]
+id = "cpu-draft-specdec-b11"
+
+[data]
+train = "/mnt/hdd1/cpu-draft-specdec/referee/pool.parquet"
+label = "gen_tokens"
+group = "prompt_id"
+
+[holdout]
+# Seal almost the whole pool (the feedback set is drawn elsewhere); fraction must be below 1.
+fraction = 0.99
+seed = 0
+# 26 registered contrasts in src/referee/evaluator.py, 1 claim reserve, 3 spare.
+budget = 30
+
+[trials]
+patterns = ["src/referee/predict.py"]
+
+[eval]
+command = "ml-referee eval"
+metric = "decision statistic of a registered contrast (general-English greedy agreement)"
+higher_is_better = true
+claim_reserve = 1
+predict_timeout_s = 7200

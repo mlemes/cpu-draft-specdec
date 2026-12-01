@@ -35,12 +35,10 @@ def _join_ids(values: object, field: str) -> str:
         raise ValueError(f"{field} must be a list of integers")
     parts: list[str] = []
     for value in values:
-        if isinstance(value, bool):
+        # Integral values only: a fractional id must not be truncated silently.
+        if isinstance(value, bool) or not isinstance(value, int):
             raise ValueError(f"{field} must be a list of integers")
-        try:
-            parts.append(str(int(value)))
-        except (TypeError, ValueError) as exc:
-            raise ValueError(f"{field} must be a list of integers") from exc
+        parts.append(str(value))
     return " ".join(parts)
 
 
@@ -56,13 +54,23 @@ def read_rows(paths: list[Path]) -> list[dict[str, str]]:
                 if not isinstance(record, dict):
                     raise ValueError(f"{path.name}: each line must be a JSON object")
                 gen = _join_ids(record["gen_tokens"], "gen_tokens")
+                # The label is the teacher's top-1 id per position, the target eval_alpha scores
+                # against (top_ids[:, 0]); it equals the generated token except for rare ties.
+                # The generated tokens stay the teacher-forcing input.
+                top_ids = record.get("top_ids")
+                if top_ids is not None:
+                    if not isinstance(top_ids, list) or len(top_ids) != len(record["gen_tokens"]):
+                        raise ValueError(f"{path.name}: top_ids must have one row per generated token")
+                    label = _join_ids([row[0] for row in top_ids], "top_ids")
+                else:
+                    label = gen
                 rows.append(
                     {
                         "prompt_id": str(record["id"]),
                         "domain": str(record["domain"]),
                         "prompt_tokens": _join_ids(record["prompt_tokens"], "prompt_tokens"),
                         "gen_input": gen,
-                        "gen_tokens": gen,
+                        "gen_tokens": label,
                     }
                 )
     return rows

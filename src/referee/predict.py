@@ -80,6 +80,8 @@ def _read_features(path: Path) -> list[tuple[list[int], list[int]]]:
         frame = pd.read_csv(path, dtype=str, keep_default_na=False)
     except Exception as exc:
         raise _UsageError(f"cannot read features CSV: {path}") from exc
+    if "gen_tokens" in frame.columns:
+        raise _UsageError("features CSV must not contain the label column gen_tokens")
     missing = [column for column in FEATURE_COLUMNS if column not in frame.columns]
     if missing:
         raise _UsageError(f"features CSV missing columns: {', '.join(missing)}")
@@ -277,7 +279,8 @@ def _build_parser() -> argparse.ArgumentParser:
                         help="JSON mapping <arm>@<run> to checkpoint paths")
     parser.add_argument("--self-sha", required=True,
                         help="expected sha256 of this script's bytes")
-    parser.add_argument("--device", default="cpu", help="torch device (default: cpu)")
+    # Scoring runs on the CPU in float32 (project scoring conditions); other devices are refused.
+    parser.add_argument("--device", default="cpu", choices=["cpu"], help="torch device (cpu only)")
     return parser
 
 

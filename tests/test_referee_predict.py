@@ -45,7 +45,7 @@ def test_build_pool_table_columns_order_and_string_ids(tmp_path: Path) -> None:
     teacher.mkdir()
     (teacher / "eval_b.jsonl").write_text(
         _eval_line(id="b1", domain="json", prompt_tokens=[5, 6], gen_tokens=[7, 8, 9],
-                   top_ids=[])
+                   top_ids=[[7], [8], [9]])
         + "\n"
         + _eval_line(id="b0", domain="json", prompt_tokens=[], gen_tokens=[1]),
         encoding="utf-8",

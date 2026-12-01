@@ -1,0 +1,21 @@
+{
+  "candidates": [
+    [
+      {"op": "reset", "tensor": "layers.8.mlp.down_proj.weight", "rows": null, "cols": [0, 64]},
+      {"op": "scale", "tensor": "layers.8.mlp.down_proj.weight", "rows": null, "cols": [0, 64], "factor": 0.90}
+    ],
+    [
+      {"op": "scale", "tensor": "layers.7.mlp.down_proj.weight", "rows": null, "cols": [0, 32], "factor": 0.97}
+    ],
+    [
+      {"op": "scale", "tensor": "layers.11.mlp.down_proj.weight", "rows": null, "cols": [0, 32], "factor": 0.975}
+    ],
+    [
+      {"op": "scale", "tensor": "layers.11.mlp.down_proj.weight", "rows": null, "cols": [128, 160], "factor": 1.025}
+    ],
+    [
+      {"op": "scale", "tensor": "layers.9.mlp.down_proj.weight", "rows": null, "cols": [0, 32], "factor": 0.96}
+    ]
+  ],
+  "notes": "[V] The first candidate scales layer 8 columns [0, 64) to 90% of their original values. The remaining candidates test smaller adjustments on individual 32-column down-projection blocks in layers 7, 11, and 9. [U] Whether any candidate improves mean greedy agreement."
+}

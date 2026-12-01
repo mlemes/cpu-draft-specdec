@@ -1,0 +1,22 @@
+{
+  "candidates": [
+    [
+      {"op": "scale", "tensor": "layers.8.mlp.up_proj.weight", "rows": [512, 536], "cols": null, "factor": 0.92}
+    ],
+    [
+      {"op": "reset", "tensor": "layers.8.mlp.up_proj.weight", "rows": [512, 536], "cols": null},
+      {"op": "scale", "tensor": "layers.8.mlp.up_proj.weight", "rows": [512, 536], "cols": null, "factor": 1.08}
+    ],
+    [
+      {"op": "scale", "tensor": "layers.3.mlp.down_proj.weight", "rows": null, "cols": [768, 792], "factor": 0.92}
+    ],
+    [
+      {"op": "reset", "tensor": "layers.3.mlp.down_proj.weight", "rows": null, "cols": [768, 792]},
+      {"op": "scale", "tensor": "layers.3.mlp.down_proj.weight", "rows": null, "cols": [768, 792], "factor": 1.08}
+    ],
+    [
+      {"op": "scale", "tensor": "layers.10.mlp.down_proj.weight", "rows": null, "cols": [1024, 1040], "factor": 0.90}
+    ]
+  ],
+  "notes": "Compare attenuation and amplification of a layer 8 up-projection block and a layer 3 down-projection block. Reset each block before testing amplification so both factors apply to the original weights. Use the final candidate to test attenuation of a separate layer 10 down-projection block."
+}

@@ -1,0 +1,71 @@
+{
+  "candidates": [
+    [
+      {
+        "op": "scale",
+        "tensor": "layers.11.mlp.kan2.base_weight",
+        "rows": null,
+        "cols": [
+          192,
+          256
+        ],
+        "factor": 0.982
+      }
+    ],
+    [
+      {
+        "op": "scale",
+        "tensor": "layers.11.mlp.kan2.spline_weight",
+        "rows": [
+          0,
+          64
+        ],
+        "cols": [
+          512,
+          1024
+        ],
+        "factor": 1.04
+      }
+    ],
+    [
+      {
+        "op": "scale",
+        "tensor": "layers.10.mlp.kan2.base_weight",
+        "rows": [
+          384,
+          512
+        ],
+        "cols": null,
+        "factor": 1.04
+      }
+    ],
+    [
+      {
+        "op": "scale",
+        "tensor": "layers.11.mlp.kan1.spline_weight",
+        "rows": [
+          128,
+          192
+        ],
+        "cols": [
+          0,
+          512
+        ],
+        "factor": 0.96
+      }
+    ],
+    [
+      {
+        "op": "scale",
+        "tensor": "layers.8.mlp.kan2.base_weight",
+        "rows": [
+          128,
+          256
+        ],
+        "cols": null,
+        "factor": 0.95
+      }
+    ]
+  ],
+  "notes": "[U] Test a slight reduction in the final KAN2 base gain on the last input quarter. Then test a final KAN2 spline increase, a layer 10 KAN2 base increase, a final KAN1 spline decrease, and a layer 8 KAN2 base decrease in separate candidates."
+}

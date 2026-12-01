@@ -1,0 +1,20 @@
+{
+  "candidates": [
+    [
+      {"op": "scale", "tensor": "layers.8.mlp.gate_proj.weight", "rows": [128, 160], "cols": null, "factor": 0.96}
+    ],
+    [
+      {"op": "scale", "tensor": "layers.6.mlp.down_proj.weight", "rows": null, "cols": [64, 96], "factor": 0.97}
+    ],
+    [
+      {"op": "scale", "tensor": "layers.8.mlp.down_proj.weight", "rows": null, "cols": [128, 160], "factor": 0.96}
+    ],
+    [
+      {"op": "scale", "tensor": "layers.8.mlp.up_proj.weight", "rows": [160, 192], "cols": null, "factor": 1.035}
+    ],
+    [
+      {"op": "scale", "tensor": "layers.7.mlp.down_proj.weight", "rows": null, "cols": [64, 96], "factor": 0.97}
+    ]
+  ],
+  "notes": "Test mild attenuation of separate 32-channel slices in the layer 8 gate and down projections and the layer 6 down projection. Then test mild amplification in the layer 8 up projection and mild attenuation in the layer 7 down projection."
+}

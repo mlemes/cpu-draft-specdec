@@ -1,0 +1,24 @@
+{
+  "candidates": [
+    [
+      {"op": "reset", "tensor": "layers.11.mlp.down_proj.weight", "rows": null, "cols": [160, 168]},
+      {"op": "scale", "tensor": "layers.11.mlp.down_proj.weight", "rows": null, "cols": [160, 168], "factor": 0.88}
+    ],
+    [
+      {"op": "scale", "tensor": "layers.10.mlp.down_proj.weight", "rows": [0, 384], "cols": [128, 129], "factor": 0.90}
+    ],
+    [
+      {"op": "reset", "tensor": "layers.8.mlp.down_proj.weight", "rows": null, "cols": [124, 128]},
+      {"op": "scale", "tensor": "layers.11.mlp.down_proj.weight", "rows": null, "cols": [168, 172], "factor": 0.90}
+    ],
+    [
+      {"op": "reset", "tensor": "layers.9.mlp.down_proj.weight", "rows": [256, 512], "cols": [0, 64]},
+      {"op": "scale", "tensor": "layers.9.mlp.down_proj.weight", "rows": [256, 512], "cols": [0, 64], "factor": 0.92}
+    ],
+    [
+      {"op": "reset", "tensor": "layers.8.mlp.down_proj.weight", "rows": null, "cols": [112, 120]},
+      {"op": "scale", "tensor": "layers.10.mlp.down_proj.weight", "rows": null, "cols": [129, 137], "factor": 0.90}
+    ]
+  ],
+  "notes": "Test 12% attenuation on eight layer 11 channels, then use spare coordinates to attenuate part of one layer 10 channel. Test whether moving four channels of attenuation from layer 8 to layer 11 helps. Tune attenuation in the lower row half of layer 9, then test moving eight channels of attenuation from layer 8 to layer 10."
+}

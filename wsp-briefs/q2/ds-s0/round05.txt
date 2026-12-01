@@ -1,0 +1,96 @@
+You are editing the feed-forward weights of a small transformer language model directly, without
+any training. It is a speculative-decoding draft model: the goal is to raise how often its greedy next
+token equals its teacher's, measured on a fixed feedback set of prompts in three domains (English prose
+"general", Portuguese financial text "pt_fin", JSON output "json"). The objective is the mean of the three
+agreements.
+
+You propose candidate edits; each candidate is applied to the current best weights and scored; if its
+objective is strictly higher it becomes the new best. Each scored candidate spends 1 of the budget. The
+original weights are scored once for free before your first candidate, so never propose an empty candidate
+(empty ones are dropped).
+Editable tensors are only the feed-forward ones listed below. An edit is a list of ops:
+  {"op": "scale", "tensor": NAME, "rows": [a, b] or null, "cols": [c, d] or null, "factor": F}
+  {"op": "add",   "tensor": NAME, "rows": ..., "cols": ..., "value": V}
+  {"op": "set",   "tensor": NAME, "index": [[i, j], ...], "values": [...]}   (at most 1000 entries)
+  {"op": "reset", "tensor": NAME, "rows": ..., "cols": ...}                 (back to the original)
+Ranges are half-open row/column index ranges; null means all. Caps, measured against the ORIGINAL weights:
+at most 1% of all feed-forward coordinates may differ, and no coordinate may move by more than 3x the RMS
+of its tensor. A candidate that breaks a cap is rejected without spending budget.
+You may also ask to see tensor slices (at most 2000 numbers per round) with
+  "queries": [{"tensor": NAME, "rows": [a, b], "cols": [c, d]}]; the answers come in the next round.
+
+Budget left: 25 of 50. Best objective so far: 0.736486477949823 (scores {'general': 0.6309375, 'json': 0.906266318537859, 'pt_fin': 0.6722556153116103}).
+
+History (most recent last):
+  #0: objective 0.7351 scores {'general': 0.6288, 'json': 0.905, 'pt_fin': 0.6716} improved=False changed_frac=5.79e-04
+  #1: objective 0.7356 scores {'general': 0.6292, 'json': 0.9055, 'pt_fin': 0.6721} improved=True changed_frac=5.79e-04
+  #2: objective 0.7354 scores {'general': 0.6288, 'json': 0.905, 'pt_fin': 0.6726} improved=False changed_frac=1.16e-03
+  #3: objective 0.7354 scores {'general': 0.6286, 'json': 0.9055, 'pt_fin': 0.6721} improved=False changed_frac=1.16e-03
+  #4: objective 0.7357 scores {'general': 0.6292, 'json': 0.9055, 'pt_fin': 0.6723} improved=True changed_frac=1.16e-03
+  #5: objective 0.7354 scores {'general': 0.6292, 'json': 0.9057, 'pt_fin': 0.6713} improved=False changed_frac=3.47e-03
+  #6: objective 0.7353 scores {'general': 0.6286, 'json': 0.9055, 'pt_fin': 0.6719} improved=False changed_frac=3.47e-03
+  #7: objective 0.7359 scores {'general': 0.6297, 'json': 0.9055, 'pt_fin': 0.6724} improved=True changed_frac=3.47e-03
+  #8: objective 0.7352 scores {'general': 0.6289, 'json': 0.9052, 'pt_fin': 0.6715} improved=False changed_frac=3.47e-03
+  #9: objective 0.7359 scores {'general': 0.6302, 'json': 0.9055, 'pt_fin': 0.6721} improved=True changed_frac=5.21e-03
+  #10: objective 0.7361 scores {'general': 0.63, 'json': 0.9057, 'pt_fin': 0.6726} improved=True changed_frac=6.37e-03
+  #11: objective 0.7359 scores {'general': 0.6302, 'json': 0.905, 'pt_fin': 0.6726} improved=False changed_frac=6.37e-03
+  #12: objective 0.7360 scores {'general': 0.6298, 'json': 0.9057, 'pt_fin': 0.6724} improved=False changed_frac=7.52e-03
+  #13: objective 0.7358 scores {'general': 0.6297, 'json': 0.9052, 'pt_fin': 0.6726} improved=False changed_frac=7.52e-03
+  #14: objective 0.7363 scores {'general': 0.6306, 'json': 0.906, 'pt_fin': 0.6724} improved=True changed_frac=7.52e-03
+  #15: objective 0.7360 scores {'general': 0.6305, 'json': 0.9055, 'pt_fin': 0.6719} improved=False changed_frac=8.39e-03
+  #16: objective 0.7365 scores {'general': 0.6309, 'json': 0.9063, 'pt_fin': 0.6723} improved=True changed_frac=8.39e-03
+  #17: objective 0.7364 scores {'general': 0.6297, 'json': 0.9065, 'pt_fin': 0.673} improved=False changed_frac=9.26e-03
+  #18: objective 0.7362 scores {'general': 0.6306, 'json': 0.9063, 'pt_fin': 0.6718} improved=False changed_frac=9.26e-03
+  #19: objective 0.7364 scores {'general': 0.6305, 'json': 0.9063, 'pt_fin': 0.6724} improved=False changed_frac=8.97e-03
+  #20: objective 0.7363 scores {'general': 0.6303, 'json': 0.9063, 'pt_fin': 0.6724} improved=False changed_frac=8.75e-03
+  #21: objective 0.7363 scores {'general': 0.6311, 'json': 0.9057, 'pt_fin': 0.6719} improved=False changed_frac=8.75e-03
+  #22: objective 0.7360 scores {'general': 0.6298, 'json': 0.906, 'pt_fin': 0.6721} improved=False changed_frac=8.75e-03
+  #23: objective 0.7363 scores {'general': 0.6309, 'json': 0.9063, 'pt_fin': 0.6718} improved=False changed_frac=8.75e-03
+  #24: objective 0.7362 scores {'general': 0.6303, 'json': 0.9063, 'pt_fin': 0.6721} improved=False changed_frac=8.75e-03
+  your notes, round 0: Test whether scaling the output contributions of small groups of late-layer feed-forward neurons improves mean teacher agreement. Use disjoint groups so each candidate changes a fresh block even if ea
+  your notes, round 1: Test whether attenuating or amplifying the same 128-neuron block in each of layers 10 and 8 improves mean teacher agreement. Restore each block before testing amplification so both factors are relativ
+  your notes, round 2: Compare attenuation and amplification of the same layer 6 output block relative to its original weights. Then test layer 5 output attenuation, layer 8 gate amplification, and layer 11 gate attenuation
+  your notes, round 3: Test whether attenuation or amplification of feed-forward neuron contributions in layers 6 and 8 improves mean teacher agreement. Use original weights for both factors on each block. Then test attenua
+  your notes, round 4: Compare amplification and attenuation of the same layer 8 up-projection rows relative to their original weights. Then test layer 7 up-projection amplification, layer 6 gate amplification, and layer 11
+
+Tensors (name shape rms mean min max | rms of change vs original, fraction changed):
+layers.0.mlp.gate_proj.weight shape=(1536,512) rms=0.03955 mean=0.0001778 min=-0.3181 max=0.2584 drms=0 changed=0
+layers.0.mlp.up_proj.weight shape=(1536,512) rms=0.03722 mean=-9.851e-06 min=-0.3039 max=0.3006 drms=0 changed=0
+layers.0.mlp.down_proj.weight shape=(512,1536) rms=0.03713 mean=4.922e-05 min=-0.3032 max=0.3355 drms=0 changed=0
+layers.1.mlp.gate_proj.weight shape=(1536,512) rms=0.04566 mean=0.000494 min=-0.2987 max=0.4003 drms=0 changed=0
+layers.1.mlp.up_proj.weight shape=(1536,512) rms=0.03787 mean=4.114e-05 min=-0.2385 max=0.4019 drms=0 changed=0
+layers.1.mlp.down_proj.weight shape=(512,1536) rms=0.03791 mean=-1.825e-05 min=-0.3541 max=0.3786 drms=0 changed=0
+layers.2.mlp.gate_proj.weight shape=(1536,512) rms=0.04071 mean=0.0003684 min=-0.1975 max=0.2124 drms=0 changed=0
+layers.2.mlp.up_proj.weight shape=(1536,512) rms=0.03718 mean=-1.891e-05 min=-0.2643 max=0.2551 drms=0 changed=0
+layers.2.mlp.down_proj.weight shape=(512,1536) rms=0.03755 mean=-6.032e-06 min=-0.318 max=0.2281 drms=0 changed=0
+layers.3.mlp.gate_proj.weight shape=(1536,512) rms=0.04059 mean=0.0001925 min=-0.2442 max=0.2341 drms=0 changed=0
+layers.3.mlp.up_proj.weight shape=(1536,512) rms=0.03754 mean=2.98e-05 min=-0.2258 max=0.2162 drms=0 changed=0
+layers.3.mlp.down_proj.weight shape=(512,1536) rms=0.03722 mean=5.825e-06 min=-0.2476 max=0.2482 drms=0 changed=0
+layers.4.mlp.gate_proj.weight shape=(1536,512) rms=0.0399 mean=-6.584e-05 min=-0.3974 max=0.2883 drms=0 changed=0
+layers.4.mlp.up_proj.weight shape=(1536,512) rms=0.03847 mean=-2.62e-05 min=-0.2114 max=0.2805 drms=0 changed=0
+layers.4.mlp.down_proj.weight shape=(512,1536) rms=0.03743 mean=9.121e-06 min=-0.2518 max=0.2466 drms=0 changed=0
+layers.5.mlp.gate_proj.weight shape=(1536,512) rms=0.03939 mean=-0.0001085 min=-0.205 max=0.2253 drms=0 changed=0
+layers.5.mlp.up_proj.weight shape=(1536,512) rms=0.0392 mean=2.204e-05 min=-0.229 max=0.2057 drms=0 changed=0
+layers.5.mlp.down_proj.weight shape=(512,1536) rms=0.0377 mean=3.738e-05 min=-0.3314 max=0.2255 drms=0 changed=0
+layers.6.mlp.gate_proj.weight shape=(1536,512) rms=0.03784 mean=-0.0002047 min=-0.3722 max=0.3913 drms=0 changed=0
+layers.6.mlp.up_proj.weight shape=(1536,512) rms=0.03885 mean=6.632e-05 min=-0.2612 max=0.2883 drms=0.0005497 changed=0.03125
+layers.6.mlp.down_proj.weight shape=(512,1536) rms=0.03734 mean=5.397e-05 min=-0.4205 max=0.4521 drms=0.0007692 changed=0.04167
+layers.7.mlp.gate_proj.weight shape=(1536,512) rms=0.03808 mean=-0.0002436 min=-0.2819 max=0.249 drms=0 changed=0
+layers.7.mlp.up_proj.weight shape=(1536,512) rms=0.03978 mean=0.0001416 min=-0.1976 max=0.2246 drms=0 changed=0
+layers.7.mlp.down_proj.weight shape=(512,1536) rms=0.03777 mean=3.748e-05 min=-0.768 max=0.6271 drms=0.00114 changed=0.0625
+layers.8.mlp.gate_proj.weight shape=(1536,512) rms=0.03857 mean=8.938e-05 min=-0.387 max=0.3491 drms=0 changed=0
+layers.8.mlp.up_proj.weight shape=(1536,512) rms=0.04142 mean=1.752e-05 min=-0.2696 max=0.3292 drms=0 changed=0
+layers.8.mlp.down_proj.weight shape=(512,1536) rms=0.03901 mean=-2.891e-05 min=-0.879 max=0.7235 drms=0.001356 changed=0.08333
+layers.9.mlp.gate_proj.weight shape=(1536,512) rms=0.03865 mean=-0.0002208 min=-0.3847 max=0.3943 drms=0 changed=0
+layers.9.mlp.up_proj.weight shape=(1536,512) rms=0.04305 mean=7.818e-06 min=-0.2507 max=0.4268 drms=0 changed=0
+layers.9.mlp.down_proj.weight shape=(512,1536) rms=0.04086 mean=-1.808e-05 min=-0.427 max=0.4361 drms=0.0007396 changed=0.02083
+layers.10.mlp.gate_proj.weight shape=(1536,512) rms=0.03774 mean=-0.0001516 min=-0.3371 max=0.3394 drms=0 changed=0
+layers.10.mlp.up_proj.weight shape=(1536,512) rms=0.04281 mean=4.254e-05 min=-0.3925 max=0.4465 drms=0 changed=0
+layers.10.mlp.down_proj.weight shape=(512,1536) rms=0.04091 mean=-8.156e-05 min=-0.435 max=0.4212 drms=0 changed=0
+layers.11.mlp.gate_proj.weight shape=(1536,512) rms=0.03752 mean=-6.241e-05 min=-0.6706 max=0.6724 drms=0.0006462 changed=0.04167
+layers.11.mlp.up_proj.weight shape=(1536,512) rms=0.04003 mean=6.93e-05 min=-0.5677 max=0.714 drms=0 changed=0
+layers.11.mlp.down_proj.weight shape=(512,1536) rms=0.03753 mean=1.952e-05 min=-0.6924 max=0.6332 drms=0.0006715 changed=0.02083
+
+Answer with one JSON object and nothing else:
+{"candidates": [[op, ...], ...] (1 to 5 candidates, applied in order), "queries": [...] (optional),
+ "notes": "<at most 60 words: what you are testing>"}

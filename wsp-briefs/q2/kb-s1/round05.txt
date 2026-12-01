@@ -1,0 +1,108 @@
+You are editing the feed-forward weights of a small transformer language model directly, without
+any training. It is a speculative-decoding draft model: the goal is to raise how often its greedy next
+token equals its teacher's, measured on a fixed feedback set of prompts in three domains (English prose
+"general", Portuguese financial text "pt_fin", JSON output "json"). The objective is the mean of the three
+agreements.
+
+You propose candidate edits; each candidate is applied to the current best weights and scored; if its
+objective is strictly higher it becomes the new best. Each scored candidate spends 1 of the budget. The
+original weights are scored once for free before your first candidate, so never propose an empty candidate
+(empty ones are dropped).
+Editable tensors are only the feed-forward ones listed below. An edit is a list of ops:
+  {"op": "scale", "tensor": NAME, "rows": [a, b] or null, "cols": [c, d] or null, "factor": F}
+  {"op": "add",   "tensor": NAME, "rows": ..., "cols": ..., "value": V}
+  {"op": "set",   "tensor": NAME, "index": [[i, j], ...], "values": [...]}   (at most 1000 entries)
+  {"op": "reset", "tensor": NAME, "rows": ..., "cols": ...}                 (back to the original)
+Ranges are half-open row/column index ranges; null means all. Caps, measured against the ORIGINAL weights:
+at most 1% of all feed-forward coordinates may differ, and no coordinate may move by more than 3x the RMS
+of its tensor. A candidate that breaks a cap is rejected without spending budget.
+You may also ask to see tensor slices (at most 2000 numbers per round) with
+  "queries": [{"tensor": NAME, "rows": [a, b], "cols": [c, d]}]; the answers come in the next round.
+
+Budget left: 25 of 50. Best objective so far: 0.7253619785278121 (scores {'general': 0.60171875, 'json': 0.8997389033942559, 'pt_fin': 0.6746282821891806}).
+
+History (most recent last):
+  #0: objective 0.7245 scores {'general': 0.6009, 'json': 0.8995, 'pt_fin': 0.673} improved=False changed_frac=0.00e+00
+  #1: objective 0.7245 scores {'general': 0.6009, 'json': 0.8995, 'pt_fin': 0.673} improved=False changed_frac=1.16e-03
+  #2: objective 0.7249 scores {'general': 0.6008, 'json': 0.8997, 'pt_fin': 0.6743} improved=True changed_frac=1.16e-03
+  #3: objective 0.7249 scores {'general': 0.6009, 'json': 0.8997, 'pt_fin': 0.6742} improved=False changed_frac=3.47e-03
+  #4: objective 0.7249 scores {'general': 0.6014, 'json': 0.8995, 'pt_fin': 0.6738} improved=False changed_frac=2.31e-03
+  #5: objective 0.7251 scores {'general': 0.6009, 'json': 0.8997, 'pt_fin': 0.6746} improved=True changed_frac=2.31e-03
+  #6: objective 0.7245 scores {'general': 0.6009, 'json': 0.8997, 'pt_fin': 0.6729} improved=False changed_frac=4.63e-03
+  #7: objective 0.7247 scores {'general': 0.6008, 'json': 0.8995, 'pt_fin': 0.6738} improved=False changed_frac=4.63e-03
+  #8: objective 0.7250 scores {'general': 0.6011, 'json': 0.8997, 'pt_fin': 0.6742} improved=False changed_frac=3.47e-03
+  #9: objective 0.7250 scores {'general': 0.6009, 'json': 0.8997, 'pt_fin': 0.6745} improved=False changed_frac=3.47e-03
+  #10: objective 0.7252 scores {'general': 0.6016, 'json': 0.8997, 'pt_fin': 0.6743} improved=True changed_frac=3.47e-03
+  #11: objective 0.7252 scores {'general': 0.6016, 'json': 0.8997, 'pt_fin': 0.6743} improved=False changed_frac=5.71e-03
+  #12: objective 0.7250 scores {'general': 0.6014, 'json': 0.8997, 'pt_fin': 0.674} improved=False changed_frac=4.63e-03
+  #13: objective 0.7250 scores {'general': 0.6011, 'json': 0.8995, 'pt_fin': 0.6743} improved=False changed_frac=4.63e-03
+  #14: objective 0.7249 scores {'general': 0.6014, 'json': 0.8995, 'pt_fin': 0.6738} improved=False changed_frac=4.63e-03
+  #15: objective 0.7253 scores {'general': 0.6016, 'json': 0.8997, 'pt_fin': 0.6745} improved=True changed_frac=5.79e-03
+  #16: objective 0.7253 scores {'general': 0.6019, 'json': 0.8995, 'pt_fin': 0.6745} improved=True changed_frac=6.94e-03
+  #17: objective 0.7248 scores {'general': 0.6008, 'json': 0.8997, 'pt_fin': 0.6738} improved=False changed_frac=7.52e-03
+  #18: objective 0.7250 scores {'general': 0.6012, 'json': 0.8992, 'pt_fin': 0.6746} improved=False changed_frac=8.10e-03
+  #19: objective 0.7251 scores {'general': 0.6011, 'json': 0.8997, 'pt_fin': 0.6745} improved=False changed_frac=8.10e-03
+  #20: objective 0.7252 scores {'general': 0.6014, 'json': 0.8992, 'pt_fin': 0.6749} improved=False changed_frac=6.94e-03
+  #21: objective 0.7252 scores {'general': 0.6016, 'json': 0.8995, 'pt_fin': 0.6746} improved=False changed_frac=6.94e-03
+  #22: objective 0.7252 scores {'general': 0.6016, 'json': 0.8995, 'pt_fin': 0.6745} improved=False changed_frac=8.10e-03
+  #23: objective 0.7244 scores {'general': 0.6003, 'json': 0.8995, 'pt_fin': 0.6735} improved=False changed_frac=8.10e-03
+  #24: objective 0.7254 scores {'general': 0.6017, 'json': 0.8997, 'pt_fin': 0.6746} improved=True changed_frac=7.52e-03
+  your notes, round 0: Score the original weights first. Probe both scale directions on one block of the final layer's base projection. Then test attenuation on a block of the final spline projection and a block of the penu
+  your notes, round 1: Test amplification of a final-layer spline block, opposing scale directions on separate late input projections, and attenuation of two earlier output projections. Keep the accepted final-layer base ed
+  your notes, round 2: Test whether modest attenuation in two final-layer output blocks improves agreement. Then test a stronger final-layer input spline contribution and scaling of output base weights in two preceding laye
+  your notes, round 3: Test a small gain on the current final base projection, then adjust selected input channels of the final spline and input base projections. Probe two earlier output spline blocks for gains from amplif
+  your notes, round 4: Test amplification in the first half of the final output base projection and attenuation in the second half. Then test attenuation of a final input spline block, amplification of a final input base bl
+
+Tensors (name shape rms mean min max | rms of change vs original, fraction changed):
+layers.0.mlp.kan1.base_weight shape=(256,512) rms=0.03251 mean=6.407e-05 min=-0.1522 max=0.1453 drms=0 changed=0
+layers.0.mlp.kan1.spline_weight shape=(256,4096) rms=0.02814 mean=0.0002666 min=-0.2115 max=0.2404 drms=0 changed=0
+layers.0.mlp.kan2.base_weight shape=(512,256) rms=0.03587 mean=-0.0005574 min=-0.173 max=0.167 drms=0 changed=0
+layers.0.mlp.kan2.spline_weight shape=(512,2048) rms=0.02595 mean=-0.0003138 min=-0.2166 max=0.1894 drms=0 changed=0
+layers.1.mlp.kan1.base_weight shape=(256,512) rms=0.02802 mean=0.0004734 min=-0.1205 max=0.1137 drms=0 changed=0
+layers.1.mlp.kan1.spline_weight shape=(256,4096) rms=0.02392 mean=0.001024 min=-0.1788 max=0.1604 drms=0 changed=0
+layers.1.mlp.kan2.base_weight shape=(512,256) rms=0.02267 mean=-0.0002831 min=-0.1152 max=0.1145 drms=0 changed=0
+layers.1.mlp.kan2.spline_weight shape=(512,2048) rms=0.02104 mean=-0.0004089 min=-0.2127 max=0.1717 drms=0 changed=0
+layers.2.mlp.kan1.base_weight shape=(256,512) rms=0.02838 mean=0.0006788 min=-0.133 max=0.1192 drms=0 changed=0
+layers.2.mlp.kan1.spline_weight shape=(256,4096) rms=0.02609 mean=0.001443 min=-0.1781 max=0.1845 drms=0 changed=0
+layers.2.mlp.kan2.base_weight shape=(512,256) rms=0.02223 mean=8.513e-05 min=-0.1179 max=0.1244 drms=0 changed=0
+layers.2.mlp.kan2.spline_weight shape=(512,2048) rms=0.02338 mean=2.781e-05 min=-0.2039 max=0.454 drms=0 changed=0
+layers.3.mlp.kan1.base_weight shape=(256,512) rms=0.02831 mean=0.001041 min=-0.1359 max=0.1127 drms=0 changed=0
+layers.3.mlp.kan1.spline_weight shape=(256,4096) rms=0.02605 mean=0.0019 min=-0.1957 max=0.1749 drms=0 changed=0
+layers.3.mlp.kan2.base_weight shape=(512,256) rms=0.02317 mean=2.726e-05 min=-0.1068 max=0.1417 drms=0 changed=0
+layers.3.mlp.kan2.spline_weight shape=(512,2048) rms=0.02446 mean=-7.391e-06 min=-0.1998 max=0.2108 drms=0 changed=0
+layers.4.mlp.kan1.base_weight shape=(256,512) rms=0.02845 mean=0.001303 min=-0.1242 max=0.1251 drms=0 changed=0
+layers.4.mlp.kan1.spline_weight shape=(256,4096) rms=0.02632 mean=0.002166 min=-0.1767 max=0.1936 drms=0 changed=0
+layers.4.mlp.kan2.base_weight shape=(512,256) rms=0.02371 mean=0.0001434 min=-0.1112 max=0.1472 drms=0 changed=0
+layers.4.mlp.kan2.spline_weight shape=(512,2048) rms=0.02519 mean=2.417e-05 min=-0.1933 max=0.2144 drms=0 changed=0
+layers.5.mlp.kan1.base_weight shape=(256,512) rms=0.02963 mean=0.001469 min=-0.1545 max=0.1212 drms=0 changed=0
+layers.5.mlp.kan1.spline_weight shape=(256,4096) rms=0.02576 mean=0.002597 min=-0.1643 max=0.1673 drms=0 changed=0
+layers.5.mlp.kan2.base_weight shape=(512,256) rms=0.02462 mean=0.0001586 min=-0.1158 max=0.1691 drms=0 changed=0
+layers.5.mlp.kan2.spline_weight shape=(512,2048) rms=0.02597 mean=6.936e-05 min=-0.2918 max=0.2875 drms=0 changed=0
+layers.6.mlp.kan1.base_weight shape=(256,512) rms=0.02926 mean=0.001672 min=-0.1287 max=0.1218 drms=0 changed=0
+layers.6.mlp.kan1.spline_weight shape=(256,4096) rms=0.02636 mean=0.002804 min=-0.1667 max=0.1966 drms=0 changed=0
+layers.6.mlp.kan2.base_weight shape=(512,256) rms=0.02702 mean=0.0002814 min=-0.1545 max=0.2498 drms=0 changed=0
+layers.6.mlp.kan2.spline_weight shape=(512,2048) rms=0.02843 mean=0.0002916 min=-0.2612 max=0.5249 drms=0 changed=0
+layers.7.mlp.kan1.base_weight shape=(256,512) rms=0.02943 mean=0.002014 min=-0.1287 max=0.1223 drms=0 changed=0
+layers.7.mlp.kan1.spline_weight shape=(256,4096) rms=0.02641 mean=0.003054 min=-0.1673 max=0.1894 drms=0 changed=0
+layers.7.mlp.kan2.base_weight shape=(512,256) rms=0.02783 mean=0.000337 min=-0.1498 max=0.3313 drms=0 changed=0
+layers.7.mlp.kan2.spline_weight shape=(512,2048) rms=0.02946 mean=0.0004594 min=-0.3481 max=1.038 drms=0 changed=0
+layers.8.mlp.kan1.base_weight shape=(256,512) rms=0.02966 mean=0.002278 min=-0.1336 max=0.1275 drms=0 changed=0
+layers.8.mlp.kan1.spline_weight shape=(256,4096) rms=0.02577 mean=0.003278 min=-0.1831 max=0.1736 drms=0 changed=0
+layers.8.mlp.kan2.base_weight shape=(512,256) rms=0.02817 mean=0.0004192 min=-0.1358 max=0.2443 drms=0 changed=0
+layers.8.mlp.kan2.spline_weight shape=(512,2048) rms=0.02948 mean=0.0004584 min=-0.3278 max=0.6942 drms=0 changed=0
+layers.9.mlp.kan1.base_weight shape=(256,512) rms=0.02967 mean=0.002289 min=-0.1354 max=0.133 drms=0 changed=0
+layers.9.mlp.kan1.spline_weight shape=(256,4096) rms=0.02553 mean=0.003197 min=-0.2683 max=0.2129 drms=0 changed=0
+layers.9.mlp.kan2.base_weight shape=(512,256) rms=0.02989 mean=0.0003229 min=-0.1798 max=0.1887 drms=0 changed=0
+layers.9.mlp.kan2.spline_weight shape=(512,2048) rms=0.03242 mean=0.0004402 min=-0.3745 max=0.3757 drms=0 changed=0
+layers.10.mlp.kan1.base_weight shape=(256,512) rms=0.02903 mean=0.00218 min=-0.1368 max=0.1344 drms=0 changed=0
+layers.10.mlp.kan1.spline_weight shape=(256,4096) rms=0.02399 mean=0.002675 min=-0.1557 max=0.184 drms=0 changed=0
+layers.10.mlp.kan2.base_weight shape=(512,256) rms=0.03182 mean=0.0002215 min=-0.278 max=0.2604 drms=0.001123 changed=0.125
+layers.10.mlp.kan2.spline_weight shape=(512,2048) rms=0.03463 mean=0.0002793 min=-0.5362 max=0.4235 drms=0 changed=0
+layers.11.mlp.kan1.base_weight shape=(256,512) rms=0.02837 mean=0.001315 min=-0.1209 max=0.151 drms=0 changed=0
+layers.11.mlp.kan1.spline_weight shape=(256,4096) rms=0.02162 mean=0.001486 min=-0.3143 max=0.3755 drms=0 changed=0
+layers.11.mlp.kan2.base_weight shape=(512,256) rms=0.03167 mean=-0.0004361 min=-0.3462 max=0.289 drms=0.002904 changed=1
+layers.11.mlp.kan2.spline_weight shape=(512,2048) rms=0.0337 mean=-0.0005871 min=-0.5056 max=0.4673 drms=0.00046 changed=0.0625
+
+Answer with one JSON object and nothing else:
+{"candidates": [[op, ...], ...] (1 to 5 candidates, applied in order), "queries": [...] (optional),
+ "notes": "<at most 60 words: what you are testing>"}

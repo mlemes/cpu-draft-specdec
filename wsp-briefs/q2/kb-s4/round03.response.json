@@ -1,0 +1,22 @@
+{
+  "candidates": [
+    [
+      {"op": "scale", "tensor": "layers.10.mlp.kan2.spline_weight", "rows": null, "cols": [0, 64], "factor": 1.12}
+    ],
+    [
+      {"op": "reset", "tensor": "layers.10.mlp.kan2.spline_weight", "rows": null, "cols": [0, 64]},
+      {"op": "scale", "tensor": "layers.10.mlp.kan2.spline_weight", "rows": null, "cols": [0, 64], "factor": 0.88}
+    ],
+    [
+      {"op": "scale", "tensor": "layers.7.mlp.kan2.base_weight", "rows": null, "cols": [0, 64], "factor": 1.2}
+    ],
+    [
+      {"op": "reset", "tensor": "layers.7.mlp.kan2.base_weight", "rows": null, "cols": [0, 64]},
+      {"op": "scale", "tensor": "layers.7.mlp.kan2.base_weight", "rows": null, "cols": [0, 64], "factor": 0.8}
+    ],
+    [
+      {"op": "scale", "tensor": "layers.8.mlp.kan1.spline_weight", "rows": null, "cols": [0, 128], "factor": 1.2}
+    ]
+  ],
+  "notes": "Compare equal amplification and attenuation from original values on a layer 10 KAN2 spline slice and a layer 7 KAN2 base slice. Probe amplification on a layer 8 KAN1 spline slice. [U] The effect of each candidate on mean teacher agreement is unknown until scoring."
+}

@@ -1,0 +1,25 @@
+{
+  "candidates": [
+    [
+      {"op": "reset", "tensor": "layers.8.mlp.down_proj.weight", "rows": null, "cols": [96, 128]},
+      {"op": "scale", "tensor": "layers.11.mlp.down_proj.weight", "rows": null, "cols": [168, 200], "factor": 0.9}
+    ],
+    [
+      {"op": "reset", "tensor": "layers.8.mlp.down_proj.weight", "rows": null, "cols": [64, 96]},
+      {"op": "scale", "tensor": "layers.7.mlp.down_proj.weight", "rows": null, "cols": [0, 32], "factor": 0.9}
+    ],
+    [
+      {"op": "reset", "tensor": "layers.11.mlp.down_proj.weight", "rows": null, "cols": [0, 32]},
+      {"op": "scale", "tensor": "layers.11.mlp.down_proj.weight", "rows": null, "cols": [0, 32], "factor": 0.86}
+    ],
+    [
+      {"op": "reset", "tensor": "layers.8.mlp.down_proj.weight", "rows": null, "cols": [0, 64]},
+      {"op": "scale", "tensor": "layers.8.mlp.down_proj.weight", "rows": null, "cols": [0, 64], "factor": 0.87}
+    ],
+    [
+      {"op": "reset", "tensor": "layers.10.mlp.down_proj.weight", "rows": null, "cols": [0, 64]},
+      {"op": "scale", "tensor": "layers.10.mlp.down_proj.weight", "rows": null, "cols": [0, 64], "factor": 0.93}
+    ]
+  ],
+  "notes": "Test whether shifting two disjoint 32-column blocks from layer 8 to layers 11 and 7 improves mean agreement. Then test stronger attenuation on narrow blocks in layers 11 and 8 and weaker attenuation on a narrow block in layer 10."
+}

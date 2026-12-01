@@ -1,0 +1,62 @@
+{
+  "candidates": [
+    [
+      {
+        "op": "reset",
+        "tensor": "layers.8.mlp.up_proj.weight",
+        "rows": [0, 64],
+        "cols": null
+      },
+      {
+        "op": "scale",
+        "tensor": "layers.8.mlp.up_proj.weight",
+        "rows": [0, 64],
+        "cols": null,
+        "factor": 0.88
+      }
+    ],
+    [
+      {
+        "op": "reset",
+        "tensor": "layers.8.mlp.up_proj.weight",
+        "rows": [0, 64],
+        "cols": null
+      },
+      {
+        "op": "scale",
+        "tensor": "layers.8.mlp.up_proj.weight",
+        "rows": [0, 64],
+        "cols": null,
+        "factor": 0.96
+      }
+    ],
+    [
+      {
+        "op": "scale",
+        "tensor": "layers.8.mlp.gate_proj.weight",
+        "rows": [0, 64],
+        "cols": null,
+        "factor": 0.95
+      }
+    ],
+    [
+      {
+        "op": "scale",
+        "tensor": "layers.8.mlp.up_proj.weight",
+        "rows": [64, 128],
+        "cols": null,
+        "factor": 0.94
+      }
+    ],
+    [
+      {
+        "op": "scale",
+        "tensor": "layers.6.mlp.down_proj.weight",
+        "rows": null,
+        "cols": [0, 64],
+        "factor": 0.94
+      }
+    ]
+  ],
+  "notes": "Compare two attenuation strengths for layer 8's first 64 up-projection rows, resetting to the original weights for each. Then test mild gate attenuation on the same channels, up-projection attenuation on the adjacent 64 channels, and a down-projection attenuation probe in layer 6."
+}

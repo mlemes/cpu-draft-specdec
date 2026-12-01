@@ -1,0 +1,24 @@
+{
+  "candidates": [
+    [
+      {"op": "reset", "tensor": "layers.11.mlp.kan2.base_weight", "rows": null, "cols": null},
+      {"op": "scale", "tensor": "layers.11.mlp.kan2.base_weight", "rows": null, "cols": null, "factor": 1.1}
+    ],
+    [
+      {"op": "reset", "tensor": "layers.11.mlp.kan2.base_weight", "rows": null, "cols": null},
+      {"op": "scale", "tensor": "layers.11.mlp.kan2.base_weight", "rows": null, "cols": null, "factor": 1.3}
+    ],
+    [
+      {"op": "reset", "tensor": "layers.11.mlp.kan2.base_weight", "rows": null, "cols": null},
+      {"op": "scale", "tensor": "layers.11.mlp.kan2.base_weight", "rows": null, "cols": null, "factor": 1.25}
+    ],
+    [
+      {"op": "scale", "tensor": "layers.11.mlp.kan1.base_weight", "rows": null, "cols": null, "factor": 0.85}
+    ],
+    [
+      {"op": "reset", "tensor": "layers.11.mlp.kan1.base_weight", "rows": null, "cols": null},
+      {"op": "scale", "tensor": "layers.11.mlp.kan1.base_weight", "rows": null, "cols": null, "factor": 1.15}
+    ]
+  ],
+  "notes": "[E] The reported change RMS divided by current RMS is consistent with a 1.20 KAN2 scale if the accepted edit was a uniform scaling. [U] Test nearby layer 11 KAN2 scales, then test whether a 15% decrease or increase in layer 11 KAN1 base weights improves agreement with the best KAN2 scale."
+}

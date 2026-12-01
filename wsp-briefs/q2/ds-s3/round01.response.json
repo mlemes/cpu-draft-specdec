@@ -1,0 +1,22 @@
+{
+  "candidates": [
+    [
+      {"op": "scale", "tensor": "layers.11.mlp.down_proj.weight", "rows": null, "cols": [0, 64], "factor": 1.12}
+    ],
+    [
+      {"op": "reset", "tensor": "layers.11.mlp.down_proj.weight", "rows": null, "cols": [0, 64]},
+      {"op": "scale", "tensor": "layers.11.mlp.down_proj.weight", "rows": null, "cols": [0, 64], "factor": 0.88}
+    ],
+    [
+      {"op": "scale", "tensor": "layers.8.mlp.down_proj.weight", "rows": null, "cols": [0, 64], "factor": 1.12}
+    ],
+    [
+      {"op": "reset", "tensor": "layers.8.mlp.down_proj.weight", "rows": null, "cols": [0, 64]},
+      {"op": "scale", "tensor": "layers.8.mlp.down_proj.weight", "rows": null, "cols": [0, 64], "factor": 0.88}
+    ],
+    [
+      {"op": "scale", "tensor": "layers.9.mlp.down_proj.weight", "rows": null, "cols": [0, 64], "factor": 1.12}
+    ]
+  ],
+  "notes": "[V] Two prior 64-column down-projection edits improved the objective. [U] Whether scaling the first 64 columns by either sign of 12% in layers 11 and 8, or increasing them by 12% in layer 9, improves mean agreement. Each scale is relative to the original block."
+}

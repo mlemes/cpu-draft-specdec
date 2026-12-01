@@ -1,0 +1,8 @@
+{"note": "Answers of gpt-6.2-sol (high) to the first Q1 brief, whose refit reproduced the trained function at any radius. Discarded on 2026-12-01 (plan, 'Common refit, revised'). Task ids in order.",
+ "runs": [
+  {"task": "6013cb3b-a650-471a-8de1-c5ef4df00c20", "radii": [2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2.05,2,2.15,2]},
+  {"task": "65bce26b-a980-4f04-b966-c2f8c48003ef", "radii": [2,2,2,2,2,2,2,2,2,2,2,2,2,2,2.1,2,2.2,2,2.2,2,2.4,2,2.6,2]},
+  {"task": "7d753888-a011-41c8-8f1f-ae5197d16a66", "radii": [2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2], "rationale_excerpt": "At radius 2.0, every original spline remains exactly representable in the refit basis"},
+  {"task": "800dbca4-0d7a-42c1-acfd-176f99a046c9", "radii": [2,2,2,2,2,2,2,2,2,2,2,2,2,2,2.1,2,2.2,2,2.2,2,2.3,2,2.5,2]},
+  {"task": "d1ceb000-3edd-48a5-95ca-44944161589f", "radii": [2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2], "rationale_excerpt": "Radius 2 preserves the original basis, so the original coefficients give zero error"}
+ ]}

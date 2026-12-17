@@ -1,0 +1,102 @@
+% Rows are produced by audit.py from the complete paired observations.
+\input{numbers}
+\newcommand{\TimingTable}{%
+\begin{table}[t]
+\centering
+\begin{tabular}{@{}lrrrr@{}}
+\hline
+Workload & $\gamma$ & Decode & Server & Client [95\% CI]\\
+\hline
+\TimingRows
+\hline
+\end{tabular}
+\caption{HTTP study. Warm CPU draft speedups over GPU target alone.
+Decode compares mean generation rates. Server and client compare
+total durations. Intervals resample prompt IDs with all five repeats.}
+\label{tab:time}
+\end{table}}
+
+
+\newcommand{\ScreenTable}{%
+\begin{table}[t]
+\centering
+\begin{tabular}{@{}lrrrr@{}}
+\hline
+Precision & FFN width & 10K & 100K & 1M\\
+\hline
+Q4\_K\_M & 3,072 & 12.86 & 60.91 & 85.44\\
+Q6\_K & 2,048 & 28.31 & 64.19 & 80.70\\
+Q8\_0 & 1,536 & 17.84 & 63.57 & 85.83\\
+\hline
+\end{tabular}
+\caption{Mean validation top-1 agreement (\%) with one
+adapted FFN. Columns count supervised positions. Each
+prediction conditions on the target prefix.}
+\label{tab:screen}
+\end{table}}
+
+\newcommand{\LiveTable}{%
+\begin{table}[t]
+\centering
+\begin{tabular}{@{}lrrlr@{}}
+\hline
+Arm & Mean & p95 & Speedup [95\% CI] & IDs\\
+\hline
+Target & 883 & 905 & 1.00 & 60\\
+Shared & 510 & 728 & 1.73 [1.64, 1.82] & 50\\
+Routed & 515 & 728 & 1.71 [1.63, 1.80] & 50\\
+Shuffled & 519 & 736 & 1.70 [1.61, 1.80] & 49\\
+\hline
+\end{tabular}
+\caption{Local pipe study. Warm client time in milliseconds
+over 300 calls per arm. The last column counts exact token
+sequence matches among 60 distinct prompts.}
+\label{tab:live}
+\end{table}}
+
+\newcommand{\BankTable}{%
+\begin{table}[t]
+\centering
+\begin{tabular}{@{}lrrrr@{}}
+\hline
+& & \multicolumn{3}{c}{Adapted FFNs}\\
+Bank size & Used & 1 & 6 & 12\\
+\hline
+1 (shared) & 1 & 85.83 & 86.33 & 86.59\\
+6 & 6 & 85.94 & 86.20 & 85.78\\
+12 & 9 & 85.99 & 85.83 & 86.07\\
+24 & 14 & 85.78 & 85.96 & 85.62\\
+\hline
+\end{tabular}
+\caption{Validation agreement (\%) at Q8\_0 and 1M positions.
+Used counts distinct routes taken by the 60 prompts. All
+multi-specialist rows use prompt clustering.}
+\label{tab:bank}
+\end{table}}
+
+\newcommand{\WorkloadTable}{%
+\begin{table}[t]
+\centering
+\begin{tabular}{@{}lrrr@{}}
+\hline
+Workload & Shared & Routed & Exact\\
+\hline
+Chat & 1.30 & 1.33 & 3/5 \\
+Instruction & 1.58 & 1.56 & 4/5 \\
+Summary & 1.40 & 1.39 & 5/5 \\
+Question answering & 1.55 & 1.59 & 3/5 \\
+Translation & 1.48 & 1.46 & 5/5 \\
+JSON & 2.14 & 2.11 & 5/5 \\
+Arithmetic & 2.08 & 2.04 & 5/5 \\
+Python & 2.13 & 2.03 & 5/5 \\
+Finance (EN) & 2.12 & 2.23 & 4/5 \\
+Finance (PT) & 2.10 & 2.02 & 2/5 \\
+Law (EN) & 1.69 & 1.60 & 5/5 \\
+Law (PT) & 1.86 & 1.83 & 4/5 \\
+\hline
+\end{tabular}
+\caption{Local pipe speedups versus target-only per workload.
+Each ratio uses 25 paired calls. Exact counts distinct
+prompts with identical routed and target-only token IDs.}
+\label{tab:workload}
+\end{table}}

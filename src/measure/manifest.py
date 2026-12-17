@@ -10,6 +10,8 @@ import pathlib
 import subprocess
 from typing import Iterable
 
+from measure.durable import atomic_binary
+
 
 def _read_stripped(path: pathlib.Path) -> str | None:
     try:
@@ -134,8 +136,6 @@ def write_manifest(
         "extra": dict(extra) if extra is not None else {},
     }
 
-    (out_dir / "manifest.json").write_text(
-        json.dumps(manifest, indent=2) + "\n",
-        encoding="utf-8",
-    )
+    with atomic_binary(out_dir / "manifest.json") as f:
+        f.write((json.dumps(manifest, indent=2) + "\n").encode())
     return manifest

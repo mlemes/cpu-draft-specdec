@@ -1,0 +1,177 @@
+{
+  "run_id": "depth-quant-20261216T0217Z",
+  "utc_timestamp": "2026-12-16T02:26:40Z",
+  "system": {
+    "kernel": "7.0.0-48-generic",
+    "cpu_model": "AMD Ryzen 5 5500X3D 6-Core Processor",
+    "nproc": 12,
+    "smt_control": "on",
+    "governor": "performance",
+    "boost": "1",
+    "thp": "always [madvise] never",
+    "mem_total_kib": 31738028,
+    "swap_used_kib": 120
+  },
+  "git_commit": "95ffedfdf35394fc3ee0d737b8281f991e9c52ca",
+  "files": [
+    {
+      "path": "/mnt/hdd1/cpu-draft-specdec/runs/depth-quant-20261216T0217Z/traces.json",
+      "bytes": 54995,
+      "sha256": "325c4e70ab5991bad982d2818492845cb8dbfed8b7cb7901965ea30005754dd8"
+    },
+    {
+      "path": "third_party/llama.cpp/build/bin/llama-quantize",
+      "bytes": 17880,
+      "sha256": "93fa6b7d62c3f4d9c82935eb4133d95bc3e8399491f8ee944eac06d95eb73afc"
+    },
+    {
+      "path": "/home/mlemes/Projects/research/cpu-draft-specdec/experiments/stage-b-distillation/b5-cache-behavior/configs/prepare_depth.py",
+      "bytes": 5671,
+      "sha256": "c6dc776511eeff1157fc482fae65730ea9ef95aa47279a49764d14c382d110f9"
+    },
+    {
+      "path": "/mnt/hdd1/cpu-draft-specdec/runs/b2/kd-pruned-prose45json23-20261122T105044Z/manifest.json",
+      "bytes": 2288,
+      "sha256": "0161795184809072d2ce7fbb569949784e620d950730252da42828c1e9648368"
+    },
+    {
+      "path": "/mnt/hdd1/cpu-draft-specdec/runs/b2/kd-pruned-prose45json23-20261122T105044Z/final.pt",
+      "bytes": 523182615,
+      "sha256": "83edd0c0c217ee72d3a3a2ad31670deb48f655de58edea9e5359653c2e5e0460"
+    },
+    {
+      "path": "/mnt/hdd1/cpu-draft-specdec/runs/b2/kd-pruned-L18-20261122T135232Z/manifest.json",
+      "bytes": 2282,
+      "sha256": "0c1125ef21a5bc668e9e25f052ecec0fb34c8155505ea068482302b83a80eade"
+    },
+    {
+      "path": "/mnt/hdd1/cpu-draft-specdec/runs/b2/kd-pruned-L18-20261122T135232Z/final.pt",
+      "bytes": 595581263,
+      "sha256": "7e02b9740ea7467b342b93d43ae540b4ed5373fe1523cd9f80b4f28adc870b2f"
+    }
+  ],
+  "extra": {
+    "stage": "preparation only",
+    "models": {
+      "L12-Q8_0": {
+        "path": "/mnt/hdd1/cpu-draft-specdec/runs/depth-quant-20261216T0217Z/models/L12-Q8_0.gguf",
+        "sha256": "d48065e5ba56bd1d05643dcb7370179bdb5fb01366661be930afd68622f0ee9f",
+        "stored_tensor_bytes": 139587072,
+        "parameters_excluding_input": 52968960,
+        "map_sha256": "c9273e01aa7c993903986a3203365d390fdc2fcb063617a8aab4342867865169",
+        "output_type": "Q8_0",
+        "lookup_bytes": 607744,
+        "embedding_row_bytes": 544,
+        "estimated_active_bytes": 56934432,
+        "estimated_five_token_union_max_bytes": 56936608
+      },
+      "L12-Q6_K": {
+        "path": "/mnt/hdd1/cpu-draft-specdec/runs/depth-quant-20261216T0217Z/models/L12-Q6_K.gguf",
+        "sha256": "9d722edeb705adef396c3939d75bcdba15489161d379adbb88588940fe1dbe01",
+        "stored_tensor_bytes": 107922432,
+        "parameters_excluding_input": 52968960,
+        "map_sha256": "c9273e01aa7c993903986a3203365d390fdc2fcb063617a8aab4342867865169",
+        "output_type": "Q6_K",
+        "lookup_bytes": 607744,
+        "embedding_row_bytes": 420,
+        "estimated_active_bytes": 44109732,
+        "estimated_five_token_union_max_bytes": 44111412
+      },
+      "L12-Q5_K_M": {
+        "path": "/mnt/hdd1/cpu-draft-specdec/runs/depth-quant-20261216T0217Z/models/L12-Q5_K_M.gguf",
+        "sha256": "d704e2cf8b5d6d3d1b5fa155df6240f9941720e4f52b412138658113b37731fe",
+        "stored_tensor_bytes": 93465088,
+        "parameters_excluding_input": 52968960,
+        "map_sha256": "c9273e01aa7c993903986a3203365d390fdc2fcb063617a8aab4342867865169",
+        "output_type": "Q6_K",
+        "lookup_bytes": 607744,
+        "embedding_row_bytes": 352,
+        "estimated_active_bytes": 39983968,
+        "estimated_five_token_union_max_bytes": 39985376
+      },
+      "L12-Q4_K_M": {
+        "path": "/mnt/hdd1/cpu-draft-specdec/runs/depth-quant-20261216T0217Z/models/L12-Q4_K_M.gguf",
+        "sha256": "8cc7018eb264d0fb924ef8cf2d2766c7672fa513ab30b3c7cc0663c414892d6d",
+        "stored_tensor_bytes": 79858176,
+        "parameters_excluding_input": 52968960,
+        "map_sha256": "c9273e01aa7c993903986a3203365d390fdc2fcb063617a8aab4342867865169",
+        "output_type": "Q6_K",
+        "lookup_bytes": 607744,
+        "embedding_row_bytes": 288,
+        "estimated_active_bytes": 36100896,
+        "estimated_five_token_union_max_bytes": 36102048
+      },
+      "L18-Q8_0": {
+        "path": "/mnt/hdd1/cpu-draft-specdec/runs/depth-quant-20261216T0217Z/models/L18-Q8_0.gguf",
+        "sha256": "90409aed87e3ba1ca15250eac1505b698de4df52a9dfbd450d681c7eaf1a41ca",
+        "stored_tensor_bytes": 158836224,
+        "parameters_excluding_input": 71064576,
+        "map_sha256": "c9273e01aa7c993903986a3203365d390fdc2fcb063617a8aab4342867865169",
+        "output_type": "Q8_0",
+        "lookup_bytes": 607744,
+        "embedding_row_bytes": 544,
+        "estimated_active_bytes": 76183584,
+        "estimated_five_token_union_max_bytes": 76185760
+      },
+      "L18-Q6_K": {
+        "path": "/mnt/hdd1/cpu-draft-specdec/runs/depth-quant-20261216T0217Z/models/L18-Q6_K.gguf",
+        "sha256": "011675f23325a644b3f6b8ce6dcd367c65e4633e56417509ead025b5feea6141",
+        "stored_tensor_bytes": 122790912,
+        "parameters_excluding_input": 71064576,
+        "map_sha256": "c9273e01aa7c993903986a3203365d390fdc2fcb063617a8aab4342867865169",
+        "output_type": "Q6_K",
+        "lookup_bytes": 607744,
+        "embedding_row_bytes": 420,
+        "estimated_active_bytes": 58978212,
+        "estimated_five_token_union_max_bytes": 58979892
+      },
+      "L18-Q5_K_M": {
+        "path": "/mnt/hdd1/cpu-draft-specdec/runs/depth-quant-20261216T0217Z/models/L18-Q5_K_M.gguf",
+        "sha256": "f4362d6c6caec5347948f0f5d652fceb6b5a1c4d8b093b650fa431a0f8da482a",
+        "stored_tensor_bytes": 106270720,
+        "parameters_excluding_input": 71064576,
+        "map_sha256": "c9273e01aa7c993903986a3203365d390fdc2fcb063617a8aab4342867865169",
+        "output_type": "Q6_K",
+        "lookup_bytes": 607744,
+        "embedding_row_bytes": 352,
+        "estimated_active_bytes": 52789600,
+        "estimated_five_token_union_max_bytes": 52791008
+      },
+      "L18-Q4_K_M": {
+        "path": "/mnt/hdd1/cpu-draft-specdec/runs/depth-quant-20261216T0217Z/models/L18-Q4_K_M.gguf",
+        "sha256": "fbd5b4696f82a8099fbd1f28bb6e5e50d616ec9399ddb02770cbd9d14639117d",
+        "stored_tensor_bytes": 90722304,
+        "parameters_excluding_input": 71064576,
+        "map_sha256": "c9273e01aa7c993903986a3203365d390fdc2fcb063617a8aab4342867865169",
+        "output_type": "Q6_K",
+        "lookup_bytes": 607744,
+        "embedding_row_bytes": 288,
+        "estimated_active_bytes": 46965024,
+        "estimated_five_token_union_max_bytes": 46966176
+      },
+      "paper-Q8_0": {
+        "path": "/mnt/hdd1/cpu-draft-specdec/gguf/students/ds-kd-pruned-json23-96M-Q8_0.gguf",
+        "sha256": "f615c0d91900a51fde2cf6fb7572927c62e04c3fee693c588afe72e4f53d1620",
+        "stored_tensor_bytes": 139587072,
+        "parameters_excluding_input": 52968960,
+        "map_sha256": "c9273e01aa7c993903986a3203365d390fdc2fcb063617a8aab4342867865169",
+        "output_type": "Q8_0",
+        "lookup_bytes": 607744,
+        "embedding_row_bytes": 544,
+        "estimated_active_bytes": 56934432,
+        "estimated_five_token_union_max_bytes": 56936608
+      }
+    },
+    "traces_sha256": "325c4e70ab5991bad982d2818492845cb8dbfed8b7cb7901965ea30005754dd8",
+    "screened_training_sources": {
+      "general.jsonl": "c0490d818cc191541465da487b48416edeab0062426dfcaff75ac96c4ff0f3b5",
+      "general2.jsonl": "ae4ac145aee83ad8de9ecbbcd3153602f99cf32ada96f9ea1b430b7242b129cd",
+      "pt_general.jsonl": "2015869d6f0d1a617399c11f822f82f439a7551adad9e7503983c0dd233050b6",
+      "pt_general2.jsonl": "894b877b5d55bc77ccc9d472fa041721d8b132c898e5d49a3a326549e4bb14df",
+      "pt_fin.jsonl": "1357c7c70c36592587684e3a09414dddf8a9663fdbf2e5169b487233ea38e798",
+      "json.jsonl": "c1f544963cdcbb11ac1af1663c7fa9e3f245efdc9ed4cfc0424bd2568ea1d74e",
+      "json_extra.jsonl": "3a00e13a43e0f4b5deaeb15300e875d0db01f681807d36d8be01a35bc6e6d366"
+    },
+    "llama_commit": "29b52d398b294509746ec0a3f28948a3107c0213"
+  }
+}

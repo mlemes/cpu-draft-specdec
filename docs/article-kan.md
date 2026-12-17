@@ -1,5 +1,9 @@
 # Kolmogorov-Arnold networks as the feed-forward block of a CPU draft model
 
+> [V] **December 17, 2026 update.** The [later 12-workload sweep](../experiments/stage-b-distillation/b5-cache-behavior/results/progressive-20261216/notes.md) found 1.73× local client speedup for the shared draft and 1.71× for six specialists. Both matched 50/60 target-only sequences. These separate development measurements use new students and inputs. See the [current paper](../emc2-2027/preview/paper.pdf).
+
+> **Correction, 2026-12-15 [V].** This historical article predates a split audit. The teacher input used for the base JSON domain included 91/100 Hermes evaluation prompts and reference answers. We withdraw the Hermes comparisons and mixed text-match counts as evidence for unseen requests. The error arose in the original JSON split, independently of extra structured data. See the [corrected protocol](proposal.md#design-change-2026-12-15-json-split-correction-and-expanded-development-probe). [U] The magnitude of any inflation is unknown.
+
 *Status: working article, 2026-11-26; three-seed update 2026-11-27. These are development results: the evaluation prompts were seen by the agents that ran the experiment, and an independent second pass on sealed prompts is planned before publication (`docs/proposal.md`, design change 2026-11-27). Experiment b10 (`experiments/stage-b-distillation/b10-kan-ffn/`). Companion to `docs/article.md`, which explains the project, speculative decoding and the student model.*
 
 **The question.** A small draft model on the CPU proposes tokens for a large model on the GPU, and its weights must fit in the CPU cache, so its budget is fixed in bytes. Does a KAN feed-forward block make the draft agree with the large model more often for the same bytes? *Agreement* is the fraction of positions where the draft's most likely next token equals the large model's.

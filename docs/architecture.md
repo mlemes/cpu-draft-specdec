@@ -1,6 +1,12 @@
 # Architecture
 
-Status (2026-11-22): Stage A measurement tooling, Stage B teacher/training tooling, the draft-head patch and the student exporter are built; the overlapped speculative loop is planned. Update this file whenever a component's behavior changes.
+[V] December 17, 2026. The [completed development sweep](../experiments/stage-b-distillation/b5-cache-behavior/results/progressive-20261216/notes.md) uses a sequential local worker. The original research design below also describes planned components.
+
+## Measured configuration
+
+[V] The [live worker](../experiments/stage-b-distillation/b5-cache-behavior/configs/live_sweep.cpp) uses a CPU Q8_0 student (hidden 512, FFN 1,536) and CUDA Qwen3-8B Q4_K_M. A TF-IDF centroid chooses one of six suffixes for the request. The [bank](../experiments/stage-b-distillation/b5-cache-behavior/configs/specialist_bank.h) copies six layers of quantized gate, up and down projections into existing slots when the route changes. A shared control uses the same slots and a single suffix. Drafting precedes verification. No overlap or per-token routing is used in this comparison.
+
+[V] The earlier [request-level diagram](assets/request-moe.svg) illustrates the twelve-specialist pilot. The following component list also covers proposed architectures.
 
 ## Components
 
@@ -14,6 +20,10 @@ Status (2026-11-22): Stage A measurement tooling, Stage B teacher/training tooli
 | Teacher scorer | `src/teacher/teacher_score` (C++, libllama) | Built. Packs corpus text into fixed-length sequences, runs the deployed target and stores per-position top-32 log-probabilities (spec: `docs/specs/stage-b-tooling.md` §2) |
 | Training | `src/train/` | Built: V′ selection, Qwen3-layout student, pruned initialization from Qwen3-0.6B, teacher batcher, KD/CE/TV losses, trainer and offline-acceptance evaluator, FFN types (swiglu, mlp, mlp_rational, gr_kan, bspline_kan) and train.ffn_init for b10 (§3). Planned: MoE upcycling, sticky-routing penalty |
 | Model building | `src/models/` | Built: GGUF I/O, random-weight GGUFs for latency sweeps, and student GGUF exporter with V′ head (`export_student_gguf.py`). Quantize with the patched `llama-quantize` (`output_vmap.weight` stays I32) (pruning lives in `src/train/prune_init.py`) |
+
+## Development probe for EMC² (2026-12-15)
+
+[V] `src/data/emc2_prompts.py` verifies the frozen student's training inputs, screens the six development workloads and hashes the selected prompts. `src/measure/emc2_run.py` uses the A4 server command and HTTP client for matched greedy requests. `src/measure/greedy_pairs.py` joins on workload, prompt ID, repeat and cold/warm state. The target-only response is the reference. String matches, emitted ID matches and timing differences are separate observations. This is a C1 development probe, separate from the sealed B11 evaluator.
 
 ## Pinned runtime
 
@@ -49,3 +59,19 @@ Status (2026-11-22): Stage A measurement tooling, Stage B teacher/training tooli
 - Target file, quantization and sampler chain are fixed across compared runs.
 - Draft and target share token IDs. V′ only restricts what the draft can propose.
 - After every round both KV caches hold exactly the committed prefix.
+
+## B5 depth and precision probe
+
+[V] The [B5 controller](../experiments/stage-b-distillation/b5-cache-behavior/depth.md) uses `measure.exec_in_group` to place a CPU-only llama.cpp worker in an operator-provisioned CAT group before any threads start. The controller reads MBM and LLC occupancy outside the worker at prefill and decode boundaries. Missing counters, overlapping masks or unexpected group membership invalidate the run.
+
+[V] The [width comparison](../experiments/stage-b-distillation/b5-cache-behavior/width.md) uses the same B5 worker and counters. Two 12-layer SwiGLU checkpoints retain 2,560 or 3,072 neurons per layer. The controller measures each format alongside L12 and L18 in the same sweep.
+
+## Request-level specialization
+
+[V] The [request-level specialization pilot](../experiments/stage-b-distillation/b5-cache-behavior/specialists.md) fits a TF-IDF router on training prompts. It chooses one Q8_0 SwiGLU block for the final layer of a shared pruned Qwen3-0.6B draft. The CPU probe has one writable slot. The bank stays in host memory. A change of route copies three matrices into that slot after clearing the prior request's KV state. Prefill includes the copy. The selector runs offline, so its latency is excluded.
+
+[V] The [progressive sweep](../experiments/stage-b-distillation/b5-cache-behavior/progressive.md) adds variable-depth quantized FFN banks, a domain-trained prompt classifier and an in-process sequential GPU verifier. The CPU and target caches roll back to the committed prefix after rejected guesses.
+
+[V] The progressive controller holds a single-writer lock. Its stages use request journals and atomic checkpoints to resume after an interruption. The operator restores the benchmark environment before [relaunching the service](../experiments/stage-b-distillation/b5-cache-behavior/progressive.md#power-loss-recovery).
+
+[V] The resctrl reader distinguishes the kernel's `Unavailable` signal from other invalid readings. The progressive controller owns [worker retries](../experiments/stage-b-distillation/b5-cache-behavior/progressive.md#missing-counter-readings) for that signal.

@@ -1,0 +1,309 @@
+\usepackage[hyphens]{url}
+\usepackage{graphicx}
+\urlstyle{rm}
+\def\UrlFont{\rm}
+\usepackage{natbib}
+\usepackage{caption}
+\frenchspacing
+\ifdefined\AnonymousReview
+  \pdfinfo{/TemplateVersion (2027.1)}
+\else
+  \pdfinfo{/TemplateVersion (2027.2)}
+\fi
+\input{author-prose}
+\input{tables}
+\title{Does a CPU Draft Need Specialists? Sequential Speculative Decoding on a Desktop}
+\begin{document}
+\maketitle
+\begin{abstract}
+\AbstractText
+\end{abstract}
+
+\section{Two Decisions for a Desktop}
+A small model can propose tokens on the CPU while a
+larger model resides on the GPU. In our implementation the
+GPU waits until the CPU finishes its proposals. If the second
+of four guesses fails, the time spent drafting the last two is
+lost. A useful student must repay this cost by reducing the
+number of GPU calls. A second decision is whether to
+store multiple sets of weights and select one per request.
+This could improve proposals without increasing the number
+of active layers, at the expense of routing and weight copies.
+
+We study both decisions with a single local client. Our
+primary experiment pairs a shared student with a routed
+one at the same active tensor budget. A separate HTTP
+experiment tests how changing proposal length interacts
+with the workload. We distinguish measured observations
+[V], layout estimates [E] and open questions [U].
+
+\subsection{Related Work}
+Speculative sampling can preserve a target distribution
+under an appropriate acceptance and correction rule
+\citep{leviathan2023}. Our verifier compares greedy token
+IDs. It accepts the matching prefix, supplies the next target
+token and rolls back uncommitted cache entries. We test
+whether the resulting sequence agrees with the same target
+decoding one token at a time in finite precision.
+
+\citet{papaspec} measure CPU drafting concurrent with GPU
+verification in PaPaSpec (Sec.~4.3 and Appendix~A.4).
+Their two-socket Xeon implementation uses AMX and keeps
+the conditioning computation, final drafter layer and output
+head on the H100. Here even the draft output projection runs
+on the CPU, and drafting and verification are sequential.
+SpecStream includes a CPU draft comparison on an A800
+at 16K input tokens \citep[Fig.~1(b)]{specstream2026}.
+These systems have different hardware, contexts and cost
+boundaries. All speed ratios below use a local baseline
+measured in the same experiment.
+
+\section{Shared and Routed Students}
+[V] We use a six-core Ryzen 5 5500X3D with 96\,MiB L3,
+30\,GiB RAM and an 8\,GiB RTX 3070. The GPU target is
+Qwen3-8B \citep{qwen2025} in Q4\_K\_M (SHA-256 prefix
+d98cdcbd03e1). We use llama.cpp revision 29b52d398b
+with a reduced-head patch (a94c552fa4de). A batch-one
+worker holds both models. The draft uses six CPU threads,
+no GPU layers and no extra repacking buffers.
+
+\paragraph{What changes with the prompt.}
+We prune Qwen3-0.6B to 12 layers of hidden width 512.
+The student consumes the target tokenizer's full ID space
+but scores a reduced vocabulary, related to FR-Spec
+\citep{frspec2025}. We retain 32,768 output IDs, prioritizing
+special IDs and frequent training responses. A map restores
+target IDs. The verifier can emit an omitted token.
+
+Each student trains for four epochs on hard greedy labels
+from the GPU target. We then adapt only the final $L$
+feed-forward networks (FFNs) for two more epochs, using
+AdamW at learning rates $3\cdot10^{-4}$ and $1.5\cdot10^{-4}$
+in the two phases. The shared control adapts on all prompts.
+With $K$ specialists we fit spherical $k$-means to training
+prompt TF-IDF vectors and adapt one copy of the FFN
+suffix per cluster on its assigned examples. At inference
+we choose one cluster for the whole request. A route change
+copies its quantized matrices into the same CPU slots.
+Attention and the rest of the student remain shared.
+
+\paragraph{Twelve development workloads.}
+We derive chat, instruction following, summarization,
+question answering and English-to-Portuguese translation
+from NOAA storm reports. USGS earthquake observations
+supply JSON, arithmetic and Python tasks. Finance uses US
+Treasury yields and Brazilian central bank exchange rates.
+Law uses US Federal Register rules and Brazilian Chamber
+of Deputies filings. Finance and law each contribute one
+English and one Portuguese workload. These are constructed
+tasks with recurring instructions. A router can learn those
+instructions without recognizing the underlying subject.
+
+Training records span May through December 2025.
+Separate 2026 sets
+supply five prompts per workload for selection and five for
+final comparison. We separate source groups and screen for
+overlapping material and repeated answers. Held-out answers
+inform exclusion checks. [U] Dates identify new events and
+cannot rule out prior publication of related text or facts.
+The study is a development evaluation, without independent
+sealing or a score for semantic correctness.
+
+\section{Selection and Cache Measurements}
+[V] We count distinct supervised token positions, excluding
+prompt tokens, padding and repeated epochs. Nested budgets
+of 10K, 100K and 1M use 71, 639 and 6,378 examples.
+Workload budgets differ by at most one token. We shorten
+only the last answer per workload. Training answers are
+capped at 192 tokens and evaluation answers at 64.
+
+\ScreenTable
+We first screen nine precision, width and data combinations
+with one adapted FFN (Table~\ref{tab:screen}). Width and
+precision vary together, so their separate effects cannot
+be inferred. We retain the profile with the highest average
+fraction of target tokens predicted correctly given the
+reference prefix. We then cross $K\in\{1,6,12,24\}$ with
+$L\in\{1,6,12\}$ at that profile, reusing its first control.
+We advance the highest-scoring multi-specialist bank for a
+routing comparison, even if a shared model scores higher.
+
+We also train a bank on fixed workload pairs. A two-layer
+prompt classifier predicts those assignments. Access to the
+true workload supplies a diagnostic control. Only clustering
+and predicted routing compete for the final comparison.
+This yields 22 distinct validation configurations. For each
+of the 11 multi-specialist cases we also shuffle assignments
+among prompts while keeping route counts fixed.
+
+\paragraph{What fits.}
+[E] The selected Q8\_0 draft has 52,968,960 parameters
+outside the input embedding. Its tensors occupy 139.59 MB.
+Counting one embedding row, the output map and remaining
+tensors gives 56.93 MB per token. One six-layer suffix is
+15.04 MB within that footprint. The six stored alternatives
+add a 90.24 MB bank in RAM. These estimates exclude activations and cache state.
+
+\BankTable
+\paragraph{Capacity test.}
+[V] We disable SMT, pin threads to cores 0--5 under the
+performance governor and reserve two of sixteen L3 ways
+for other processes. Using Linux resctrl we allocate 14 ways
+(84\,MiB) or four (24\,MiB) to the CPU probe. We measure
+group memory bandwidth monitoring (MBM) byte deltas
+per decoded token and end-of-decode cache occupancy.
+Each of five repeats starts with a separate first request
+at each allocation, followed by the warm series. We use all 60 validation prompts at 14 ways
+and the same one per workload at both allocations for
+the paired traffic comparison.
+
+Eligibility requires a layout estimate of at most 84\,MiB and
+a 95\% upper confidence bound below one for the ratio
+of mean MBM bytes per token at 14 versus four ways.
+All 22 passed. For six adapted FFNs this ratio was
+0.034 [0.033, 0.035] with the shared model and
+0.036 [0.034, 0.038] with six specialists. Both show much
+less group traffic under the larger allocation. Neither
+MBM nor occupancy identifies individual resident tensors.
+
+\paragraph{Does the routing signal survive selection?}
+Table~\ref{tab:bank} shows that the shared 12-FFN control led at 86.59\%.
+Only nine of twelve and fourteen of twenty-four clusters
+received validation traffic. Increasing the number of
+available specialists did not consistently raise agreement.
+The best clustered bank used six specialists and six FFNs.
+Its 86.20\% exceeded its shuffled control by 1.17 percentage
+points [0.52, 1.85]. Both workload-based selectors scored
+85.91\%. These comparisons are exploratory after selection.
+The final shared comparator has six adapted FFNs (86.33\%)
+to match the selected bank's depth.
+
+\section{Live Generation on Held-Out Prompts}
+\LiveTable
+[V] We compare the GPU target alone, the matched shared
+draft, the selected bank and its shuffled routing control.
+Each greedy worker uses a 2,048-token context, up to four
+guesses per round and a fresh prefix per request. The shared and routed banks
+have SHA-256 prefixes 6b26c178b84b and a9d40986dd94.
+They use the same base draft (425c6ffb9fd1). We shuffle
+arm and prompt order with seed 1234. Each of five repeats
+uses the same 60 prompts in the same order across arms.
+We separate 20 first calls. All 1,200 warm calls returned
+64 tokens each.
+
+The client clock runs from route selection through receipt
+of token IDs over a synchronous local pipe. It includes
+tokenization, weight changes, prefill, a counter handshake,
+CPU drafting, GPU verification and rollback. It excludes
+worker startup and retry overhead. Prefill includes the first
+target prediction. We divide mean target-only client time
+by mean draft-assisted time. Intervals use 10,000 paired
+percentile bootstrap samples of prompt IDs (seed zero),
+holding five repeats together. They describe variation across
+the sampled prompts conditional on this run.
+
+\paragraph{Speed and agreement.}
+Both CPU drafts reduced mean time and empirical p95
+(Table~\ref{tab:live}). For the shared draft, mean prefill
+rose from 56 to 86 ms while generation fell from 826 to
+423 ms. The routed draft spent 89 ms on prefill and 424 ms
+on generation. Cluster selection itself averaged 0.23 ms.
+The direct shared-to-routed duration ratio was
+0.991 [0.975, 1.008]. The shuffled-to-routed ratio was
+1.008 [0.987, 1.030]. The small differences do not establish
+a live latency benefit from choosing the learned route.
+
+The shared and routed drafts had 68.8\% and 68.5\% of
+proposals accepted. Each reproduced the same-repeat target
+sequence on 250 of 300 requests. Outputs within each arm
+were stable across repeats, so this represents 50 of 60
+distinct prompts. In Portuguese finance only two of five
+matched with the routed draft despite a $2.02\times$ time
+ratio. Acceptance is a property of proposed tokens. It
+cannot certify the final sequence.
+
+\WorkloadTable
+Table~\ref{tab:workload} shows the risk of pooling workload
+results. For example, English finance had the largest
+routed speedup, yet one of its five outputs diverged.
+Portuguese finance had three divergences. The two tasks
+use different data and calculations, so their contrast
+cannot isolate a language effect.
+
+\paragraph{Interruptions.}
+An unavailable counter invalidated the current attempt.
+We resumed from committed requests after worker restart
+and warmup. Of 1,200 warm observations, 316 immediately
+followed a restart (68 target, 89 shared, 77 routed and 82
+shuffled). Two shuffled requests recorded swap
+activity. Removing a prompt--repeat set if any arm had
+either flag left 100 matched sets across 50 prompts. Both
+drafts gave $1.72\times$ on this subset. This descriptive
+check changes the prompt mix and cannot remove all
+effects of interruption.
+
+\section{A Separate Workload Check}
+\TimingTable
+[V] The size of the gain depends on the measurement
+setting. In a separate localhost HTTP experiment we used
+the same target and a different frozen Q8\_0 student
+(f615c0d91900) distilled on 96M tokens with top-32 target
+scores. SMT was enabled, cache ways shared and other GPU
+clients present. We withdrew historical Hermes results
+\citep{hermes2024} after finding 91 of 100 requests with
+reference answers in the teacher input. We retained those
+weights and used a new JSON source. No normalized
+evaluation prefix or user turn matched the screened teacher
+inputs. This change cannot isolate the effect of leakage.
+
+Each workload has 100 prompts from WikiText-103
+\citep{wikitext}, Portuguese Copom minutes \citep{copom},
+JSON Mode Verifiable \citep{jsonmode}, HumanEval
+\citep{humaneval}, GSM8K \citep{math} or translation of
+English passages into Brazilian Portuguese \citep{alice}.
+For each fixed block length we compare five warm repeats
+against the same server without a draft. Decoding is greedy
+with the same context and output cap as above. The client
+opens a fresh loopback connection per request and parses
+the response. Server time adds prefill and generation.
+Decode throughput averages individual rates, excluding
+the first token. HTTP and pipe ratios have different
+baselines, students and prompts.
+
+With six guesses, JSON reached $1.65\times$ decode
+throughput and $1.35\times$ client speedup. All 100 token
+sequences matched. Four versus six guesses gave a client
+duration ratio of 1.006 [0.989, 1.023]. English at two
+guesses gained 7\% in decode throughput but lost the gain
+after prefill. Only 45 of 100 English strings matched
+the target at this length. In a translation case at four
+guesses, the same string arose from two different token
+sequences. We therefore keep text comparisons separate
+from comparisons of IDs. On Copom at six guesses, mean client time
+fell by 59 ms while p95 rose by 105 ms. All three lengths
+slowed Python, math and translation. The five earthquake
+Python prompts in the pipe study gave $2.03\times$
+with routing. A task label alone is a poor deployment rule.
+
+\paragraph{Limits of these comparisons.}
+The six-workload study ran on a shared desktop. The
+twelve-workload study partitioned L3, but capacity control
+does not isolate the CPU scheduler or GPU. In particular,
+the restart analysis measures successful attempts and does
+not estimate time to finish a batch of requests under counter
+failures. The 60 prompts also reuse task templates, with
+only five examples per workload. A claim about an entire
+domain would require more varied independent requests.
+
+\section{Conclusion}
+\ConclusionText
+
+\paragraph{AI assistance.}
+The author used OpenAI tools and delegated coding agents
+for experimental software, data checks, analysis, literature
+search, drafting, editing and typesetting. The development
+pipeline also assisted in evaluating its own outputs.
+Independent sealed evaluation remains outstanding.
+\label{body-end}
+\bibliography{references}
+\end{document}

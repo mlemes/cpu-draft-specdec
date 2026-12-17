@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1520" height="884" viewBox="0 0 1520 884" role="img" aria-labelledby="title desc">
+<title id="title">Request-level mixture of experts in the CPU draft</title>
+<desc id="desc">In the 12-specialist pilot, an English finance prompt selects specialist 4 by nearest TF-IDF centroid. Before prefill the CPU copies that specialist's three matrices into the last feed-forward slot if needed. The embeddings, eleven decoder layers, final attention and output head are shared. The same specialist handles the entire request.</desc>
+<defs>
+  <style>
+    text {font-family:Lato,Arial,sans-serif;fill:#122d45}
+    .title {font-size:47px;font-weight:900}
+    .sub {font-size:24px;fill:#455f74}
+    .label {font-size:17px;letter-spacing:2px;font-weight:900}
+    .h {font-size:24px;font-weight:800}
+    .b {font-size:20px;fill:#3c576b}
+    .fine {font-size:18px;fill:#486278}
+    .blue {fill:#215a9f}
+    .teal {fill:#007367}
+    .white {fill:#fff}
+    .box {fill:#fff;stroke:#b8cbd9;stroke-width:2}
+    .flow {stroke:#215a9f;stroke-width:3.5;fill:none;marker-end:url(#bluehead)}
+    .route {stroke:#008375;stroke-width:3.5;fill:none;marker-end:url(#greenhead)}
+    .num {font-size:20px;font-weight:800;text-anchor:middle}
+  </style>
+  <marker id="bluehead" markerWidth="9" markerHeight="9" refX="7.5" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#215a9f"/></marker>
+  <marker id="greenhead" markerWidth="9" markerHeight="9" refX="7.5" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#008375"/></marker>
+</defs>
+<rect width="1520" height="884" fill="#f7fafc"/>
+<path d="M0 0H1520" stroke="#008375" stroke-width="14"/>
+<text x="52" y="76" class="title">One specialist per request</text>
+<text x="54" y="119" class="sub">The CPU draft shares every layer except the feed-forward block in the final decoder layer.</text>
+<text x="1464" y="67" class="label teal" text-anchor="end">MIXTURE OF EXPERTS  /  K = 12</text>
+<path d="M54 148H1466" stroke="#c4d3de" stroke-width="2"/>
+<text x="54" y="191" class="label teal">01   SELECT ONCE BEFORE PREFILL</text>
+<rect x="54" y="217" width="231" height="151" rx="14" fill="#112f49"/>
+<g text-anchor="middle">
+<text x="169" y="257" class="label" style="fill:#a5e9de">INPUT PROMPT</text>
+<text x="169" y="301" class="h white">English finance</text>
+<text x="169" y="335" class="b" style="fill:#d1e0eb">Treasury yields</text>
+</g>
+<path d="M285 292H345" class="route"/>
+<rect x="350" y="217" width="313" height="151" rx="14" fill="#e3f6f1" stroke="#77bcaf" stroke-width="2"/>
+<g text-anchor="middle">
+<text x="506" y="257" class="h teal">Learned router</text>
+<text x="506" y="298" class="b">Prompt → TF-IDF vector</text>
+<text x="506" y="332" class="b">Nearest cluster centroid</text>
+</g>
+<path d="M663 292H734" class="route"/>
+<rect x="739" y="199" width="727" height="169" rx="14" class="box"/>
+<text x="762" y="236" class="h">Specialists in host RAM</text>
+<text x="1441" y="234" text-anchor="end" class="fine">12 alternatives  ·  2.39 MiB each</text>
+<g class="num">
+<rect x="767" y="255" width="46" height="52" rx="7" fill="#e9eff4"/><text x="790" y="288" fill="#486278">0</text>
+<rect x="824" y="255" width="46" height="52" rx="7" fill="#e9eff4"/><text x="847" y="288" fill="#486278">1</text>
+<rect x="881" y="255" width="46" height="52" rx="7" fill="#e9eff4"/><text x="904" y="288" fill="#486278">2</text>
+<rect x="938" y="255" width="46" height="52" rx="7" fill="#e9eff4"/><text x="961" y="288" fill="#486278">3</text>
+<rect x="995" y="255" width="46" height="52" rx="7" fill="#00776a"/><text x="1018" y="288" class="white">4</text>
+<rect x="1052" y="255" width="46" height="52" rx="7" fill="#e9eff4"/><text x="1075" y="288" fill="#486278">5</text>
+<rect x="1109" y="255" width="46" height="52" rx="7" fill="#e9eff4"/><text x="1132" y="288" fill="#486278">6</text>
+<rect x="1166" y="255" width="46" height="52" rx="7" fill="#e9eff4"/><text x="1189" y="288" fill="#486278">7</text>
+<rect x="1223" y="255" width="46" height="52" rx="7" fill="#e9eff4"/><text x="1246" y="288" fill="#486278">8</text>
+<rect x="1280" y="255" width="46" height="52" rx="7" fill="#e9eff4"/><text x="1303" y="288" fill="#486278">9</text>
+<rect x="1337" y="255" width="46" height="52" rx="7" fill="#e9eff4"/><text x="1360" y="288" fill="#486278">10</text>
+<rect x="1394" y="255" width="46" height="52" rx="7" fill="#e9eff4"/><text x="1417" y="288" fill="#486278">11</text>
+</g>
+<text x="1103" y="343" text-anchor="middle" class="b teal" font-weight="700">The router selects specialist 4 for this prompt.</text>
+<path d="M1018 368V467" stroke="#008375" stroke-width="3.5"/>
+<text x="1042" y="410" class="b teal" font-weight="700">Copy weights if the route changes</text>
+<text x="1042" y="439" class="fine">Gate, up and down projections</text>
+<path d="M169 368V467" stroke="#215a9f" stroke-width="3.5"/>
+<text x="205" y="438" class="label blue">02   REUSE THE SAME SPECIALIST FOR EVERY TOKEN</text>
+<rect x="54" y="467" width="1412" height="221" rx="18" fill="#e7eff8" stroke="#cadbea" stroke-width="2"/>
+<path d="M169 467V510" class="flow"/>
+<path d="M1018 467V509" class="route"/>
+<rect x="77" y="514" width="184" height="118" rx="11" class="box"/>
+<rect x="323" y="526" width="221" height="118" rx="10" fill="#c4d4e4"/>
+<rect x="317" y="520" width="221" height="118" rx="10" fill="#d7e4ee" stroke="#b8cbd9"/>
+<rect x="311" y="514" width="221" height="118" rx="11" class="box"/>
+<path d="M261 573H307" class="flow"/>
+<path d="M532 573H603" class="flow"/>
+<rect x="584" y="484" width="563" height="182" rx="14" stroke="#89a9c6" fill="none" stroke-dasharray="6 5" stroke-width="2"/>
+<rect x="607" y="514" width="217" height="118" rx="11" class="box"/>
+<path d="M824 573H910" class="flow"/>
+<rect x="914" y="514" width="208" height="118" rx="11" fill="#00776a"/>
+<path d="M1122 573H1194" class="flow"/>
+<rect x="1198" y="514" width="244" height="118" rx="11" class="box"/>
+<g text-anchor="middle">
+<text x="169" y="561" class="h">Embedding</text>
+<text x="169" y="598" class="b">512 features</text>
+<text x="421" y="561" class="h">Layers 1–11</text>
+<text x="421" y="598" class="b">Shared decoder</text>
+<text x="715" y="561" class="h">Self-attention</text>
+<text x="715" y="598" class="b">Shared weights</text>
+<text x="1018" y="551" class="h white">Specialist 4</text>
+<text x="1018" y="584" class="b white">SwiGLU · Q8_0</text>
+<text x="1018" y="612" class="fine white">512 → 1,536 → 512</text>
+<text x="1320" y="561" class="h">Shared head</text>
+<text x="1320" y="598" class="b">32,768 output IDs</text>
+<text x="866" y="656" class="label blue">LAYER 12</text>
+<text x="169" y="662" class="label blue">CPU DRAFT</text>
+<text x="1320" y="662" class="label blue">NEXT TOKEN</text>
+</g>
+<text x="54" y="737" class="label blue">ACTIVE WEIGHTS  /  ESTIMATE</text>
+<text x="54" y="779" class="h">54.30 MiB per token</text>
+<text x="54" y="813" class="b">Includes one 2.39 MiB specialist.</text>
+<text x="54" y="842" class="b">The other eleven stay inactive.</text>
+<path d="M495 720V850M980 720V850" stroke="#c4d3de" stroke-width="2"/>
+<text x="532" y="737" class="label blue">CPU CACHE  /  MEASURED</text>
+<text x="532" y="779" class="h">84 MiB of L3 allocated</text>
+<text x="532" y="813" class="b">Group counters show cache reuse.</text>
+<text x="532" y="842" class="b">Individual weight residency is unknown.</text>
+<text x="1016" y="737" class="label blue">MODEL ORIGIN  /  PILOT</text>
+<text x="1016" y="779" class="h">Pruned from Qwen3-0.6B</text>
+<text x="1016" y="813" class="b">Qwen3-8B Q4_K_M on the GPU supplied</text>
+<text x="1016" y="842" class="b">training labels and evaluation prefixes.</text>
+</svg>

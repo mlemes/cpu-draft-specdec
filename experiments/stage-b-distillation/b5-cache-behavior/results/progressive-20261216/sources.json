@@ -1,0 +1,343 @@
+{
+  "storm2025": {
+    "url": "https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d2025_c20261119.csv.gz",
+    "sha256": "dfa4627401446932774886035c4921f339ca74fe69d505bed319751553d739b9",
+    "domains": [
+      "chat",
+      "instruction",
+      "qa",
+      "summary",
+      "translation"
+    ]
+  },
+  "quakes": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&starttime=2025-06-01&endtime=2025-12-31&minmagnitude=4",
+    "sha256": "a113dd6d730dee5cdcdb1014c88f68f47929ffc300163bb80990a8363e7107b9",
+    "domains": [
+      "json",
+      "math",
+      "python"
+    ]
+  },
+  "treasury": {
+    "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2025",
+    "sha256": "cc5379ee3ddf6f0abc6af82804a67a1d0a85f9b9b5c2fcc9d6755615c2e56972",
+    "domains": [
+      "finance_en"
+    ]
+  },
+  "fxJPY": {
+    "url": "https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/CotacaoMoedaPeriodo(moeda=@moeda,dataInicial=@dataInicial,dataFinalCotacao=@dataFinalCotacao)?@moeda='JPY'&@dataInicial='06-01-2025'&@dataFinalCotacao='12-31-2025'&$format=json",
+    "sha256": "1c76d3354ace173b4d9d72ddc1054690e4b0e1446c3aca07eb900509d2547c9d",
+    "domains": [
+      "finance_pt"
+    ]
+  },
+  "fr2": {
+    "url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bpublication_date%5D%5Bgte%5D=2025-06-01&conditions%5Bpublication_date%5D%5Blte%5D=2025-12-31&conditions%5Btype%5D%5B%5D=RULE&per_page=1000&page=2",
+    "sha256": "945079fe0fb3bd34d9cd9beaddf27addd045633a4240a591a6b37afdcbe5daf7",
+    "domains": [
+      "law_en"
+    ]
+  },
+  "bill18": {
+    "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?siglaTipo=PL&dataApresentacaoInicio=2025-08-01&dataApresentacaoFim=2025-09-30&itens=100&pagina=8",
+    "sha256": "2f3d3434f8697de4f0b4b13ba1a556d626c3478c7e0ffbcb1e777aac25a3e01a",
+    "domains": [
+      "law_pt"
+    ]
+  },
+  "fxNOK": {
+    "url": "https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/CotacaoMoedaPeriodo(moeda=@moeda,dataInicial=@dataInicial,dataFinalCotacao=@dataFinalCotacao)?@moeda='NOK'&@dataInicial='06-01-2025'&@dataFinalCotacao='12-31-2025'&$format=json",
+    "sha256": "f5c0049d34ddefb79df57f582749444343839cbf2ba323afb99191220da3d7eb",
+    "domains": [
+      "finance_pt"
+    ]
+  },
+  "fr": {
+    "url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bpublication_date%5D%5Bgte%5D=2025-06-01&conditions%5Bpublication_date%5D%5Blte%5D=2025-12-31&conditions%5Btype%5D%5B%5D=RULE&per_page=1000&page=1",
+    "sha256": "9b428e060b4ed145c979426d86f081bd6400e600124f6cbc3f20ed115001a811",
+    "domains": [
+      "law_en"
+    ]
+  },
+  "bill07": {
+    "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?siglaTipo=PL&dataApresentacaoInicio=2025-06-01&dataApresentacaoFim=2025-07-31&itens=100&pagina=7",
+    "sha256": "c2cef43625123fc415dcd3788708b4f7f6a7863a55c4aaeed78122a7aa3c1229",
+    "domains": [
+      "law_pt"
+    ]
+  },
+  "fxDKK": {
+    "url": "https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/CotacaoMoedaPeriodo(moeda=@moeda,dataInicial=@dataInicial,dataFinalCotacao=@dataFinalCotacao)?@moeda='DKK'&@dataInicial='06-01-2025'&@dataFinalCotacao='12-31-2025'&$format=json",
+    "sha256": "bea587a1e10b072abc6dfd02fbd5008a870d087bbe61fda8b13770a44170e866",
+    "domains": [
+      "finance_pt"
+    ]
+  },
+  "bill13": {
+    "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?siglaTipo=PL&dataApresentacaoInicio=2025-08-01&dataApresentacaoFim=2025-09-30&itens=100&pagina=3",
+    "sha256": "d478cf342f99ce371458ada8776325d7dfc2475041bc0d1e76f3af75aa525316",
+    "domains": [
+      "law_pt"
+    ]
+  },
+  "bill28": {
+    "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?siglaTipo=PL&dataApresentacaoInicio=2025-10-01&dataApresentacaoFim=2025-11-30&itens=100&pagina=8",
+    "sha256": "4969c7c2ae114eb1d40351afe50634b00140e97e79c5d91657ce8c3de4ae0481",
+    "domains": [
+      "law_pt"
+    ]
+  },
+  "fxCAD": {
+    "url": "https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/CotacaoMoedaPeriodo(moeda=@moeda,dataInicial=@dataInicial,dataFinalCotacao=@dataFinalCotacao)?@moeda='CAD'&@dataInicial='06-01-2025'&@dataFinalCotacao='12-31-2025'&$format=json",
+    "sha256": "27688057c8b7eb33f3f69df32f019ba176958c0f97c43fb7172e0d4c9f83d4bd",
+    "domains": [
+      "finance_pt"
+    ]
+  },
+  "bill08": {
+    "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?siglaTipo=PL&dataApresentacaoInicio=2025-06-01&dataApresentacaoFim=2025-07-31&itens=100&pagina=8",
+    "sha256": "99002a5e2d100d170d06fe8603adeb5fae9c04ac7b398646211d9031cea83617",
+    "domains": [
+      "law_pt"
+    ]
+  },
+  "fxCHF": {
+    "url": "https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/CotacaoMoedaPeriodo(moeda=@moeda,dataInicial=@dataInicial,dataFinalCotacao=@dataFinalCotacao)?@moeda='CHF'&@dataInicial='06-01-2025'&@dataFinalCotacao='12-31-2025'&$format=json",
+    "sha256": "271bd10074431f7cd33f44af4e80c5bf256c93184a562dedd288d32ce3cf17af",
+    "domains": [
+      "finance_pt"
+    ]
+  },
+  "bill11": {
+    "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?siglaTipo=PL&dataApresentacaoInicio=2025-08-01&dataApresentacaoFim=2025-09-30&itens=100&pagina=1",
+    "sha256": "752a18002edcd4c49deaf24ffadb536cc448edce0b68553c9a2f3194d5544e34",
+    "domains": [
+      "law_pt"
+    ]
+  },
+  "fxGBP": {
+    "url": "https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/CotacaoMoedaPeriodo(moeda=@moeda,dataInicial=@dataInicial,dataFinalCotacao=@dataFinalCotacao)?@moeda='GBP'&@dataInicial='06-01-2025'&@dataFinalCotacao='12-31-2025'&$format=json",
+    "sha256": "68905f010a1fb1b0b42c76947adeeac07b03e41b3a482ef76ef04186486cf20e",
+    "domains": [
+      "finance_pt"
+    ]
+  },
+  "bill02": {
+    "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?siglaTipo=PL&dataApresentacaoInicio=2025-06-01&dataApresentacaoFim=2025-07-31&itens=100&pagina=2",
+    "sha256": "e12080f15b6e38f10dc3e5953fd068cb05dee008761ea40e20b25a1e10e0871f",
+    "domains": [
+      "law_pt"
+    ]
+  },
+  "fxUSD": {
+    "url": "https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/CotacaoMoedaPeriodo(moeda=@moeda,dataInicial=@dataInicial,dataFinalCotacao=@dataFinalCotacao)?@moeda='USD'&@dataInicial='06-01-2025'&@dataFinalCotacao='12-31-2025'&$format=json",
+    "sha256": "3d34833d17de37bb247d0a2d8298b192c3ca643e8b6edd1145fbdef5b3e7e417",
+    "domains": [
+      "finance_pt"
+    ]
+  },
+  "bill17": {
+    "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?siglaTipo=PL&dataApresentacaoInicio=2025-08-01&dataApresentacaoFim=2025-09-30&itens=100&pagina=7",
+    "sha256": "c2e671798bc1ed0d12df963467d07936d89778920c6e250f786b0c8ed5c33a83",
+    "domains": [
+      "law_pt"
+    ]
+  },
+  "fxSEK": {
+    "url": "https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/CotacaoMoedaPeriodo(moeda=@moeda,dataInicial=@dataInicial,dataFinalCotacao=@dataFinalCotacao)?@moeda='SEK'&@dataInicial='06-01-2025'&@dataFinalCotacao='12-31-2025'&$format=json",
+    "sha256": "eec462f69ecd5fadb50ad19307009fb7f3ead7333f98c347a32ffed016c556e2",
+    "domains": [
+      "finance_pt"
+    ]
+  },
+  "fxAUD": {
+    "url": "https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/CotacaoMoedaPeriodo(moeda=@moeda,dataInicial=@dataInicial,dataFinalCotacao=@dataFinalCotacao)?@moeda='AUD'&@dataInicial='06-01-2025'&@dataFinalCotacao='12-31-2025'&$format=json",
+    "sha256": "242a6b8aeb55d49ea7f03ee3ed4bca9ba678dd782c3f6922ad4f6aa0ca8eafe1",
+    "domains": [
+      "finance_pt"
+    ]
+  },
+  "bill09": {
+    "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?siglaTipo=PL&dataApresentacaoInicio=2025-06-01&dataApresentacaoFim=2025-07-31&itens=100&pagina=9",
+    "sha256": "58763182bba8c03750776ee956306b1a52ae915058c5d00db246f1e8169dfdb3",
+    "domains": [
+      "law_pt"
+    ]
+  },
+  "bill19": {
+    "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?siglaTipo=PL&dataApresentacaoInicio=2025-08-01&dataApresentacaoFim=2025-09-30&itens=100&pagina=9",
+    "sha256": "ec3429b9497b2b0467fcb3fa21e2cd03645909397bccf87437ccd172155ad70b",
+    "domains": [
+      "law_pt"
+    ]
+  },
+  "bill21": {
+    "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?siglaTipo=PL&dataApresentacaoInicio=2025-10-01&dataApresentacaoFim=2025-11-30&itens=100&pagina=1",
+    "sha256": "0f165e8b68d8de1e90ca5f45b9407054cd3db23dc3a6038fea4775ddff14699a",
+    "domains": [
+      "law_pt"
+    ]
+  },
+  "bill22": {
+    "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?siglaTipo=PL&dataApresentacaoInicio=2025-10-01&dataApresentacaoFim=2025-11-30&itens=100&pagina=2",
+    "sha256": "fd3c39c9b8448c9251b51470ad2315bfba4fbbb1911e8b533180d5b6a09259aa",
+    "domains": [
+      "law_pt"
+    ]
+  },
+  "bill04": {
+    "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?siglaTipo=PL&dataApresentacaoInicio=2025-06-01&dataApresentacaoFim=2025-07-31&itens=100&pagina=4",
+    "sha256": "8d7a0c65ce98bf26bdb62ef0a1480626b01b547f302dcb7779a0d3e6f7f0e31c",
+    "domains": [
+      "law_pt"
+    ]
+  },
+  "bill06": {
+    "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?siglaTipo=PL&dataApresentacaoInicio=2025-06-01&dataApresentacaoFim=2025-07-31&itens=100&pagina=6",
+    "sha256": "dfcc56189e55fe0b99c508e2d73639dcce68fb58a2fdeb7442770aa56f8ffbe8",
+    "domains": [
+      "law_pt"
+    ]
+  },
+  "bcb": {
+    "url": "https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/CotacaoMoedaPeriodo(moeda=@moeda,dataInicial=@dataInicial,dataFinalCotacao=@dataFinalCotacao)?@moeda='EUR'&@dataInicial='06-01-2025'&@dataFinalCotacao='12-31-2025'&$format=json",
+    "sha256": "0150de029a8dad9bd586ec5573619426c6d1bb532c9f2e9e3fb6e8bf2fea410c",
+    "domains": [
+      "finance_pt"
+    ]
+  },
+  "bill16": {
+    "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?siglaTipo=PL&dataApresentacaoInicio=2025-08-01&dataApresentacaoFim=2025-09-30&itens=100&pagina=6",
+    "sha256": "4a48228698beccd28a95d07ec38866032b81442171e7942a2f639c99e81604f3",
+    "domains": [
+      "law_pt"
+    ]
+  },
+  "bill03": {
+    "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?siglaTipo=PL&dataApresentacaoInicio=2025-06-01&dataApresentacaoFim=2025-07-31&itens=100&pagina=3",
+    "sha256": "5ff514a80ce944074b6e2941d83b44c7bafa3fef53961894a56ad7463c80518f",
+    "domains": [
+      "law_pt"
+    ]
+  },
+  "bill05": {
+    "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?siglaTipo=PL&dataApresentacaoInicio=2025-06-01&dataApresentacaoFim=2025-07-31&itens=100&pagina=5",
+    "sha256": "86b6fc9eafdd38e9fbda3c399fc6dbbf17a55299aea2169642cbfd2be2852f67",
+    "domains": [
+      "law_pt"
+    ]
+  },
+  "bill25": {
+    "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?siglaTipo=PL&dataApresentacaoInicio=2025-10-01&dataApresentacaoFim=2025-11-30&itens=100&pagina=5",
+    "sha256": "ffa389deca67e7f9b7805071bfcbaec1cb50d00db92fcdda0c71339c72df1071",
+    "domains": [
+      "law_pt"
+    ]
+  },
+  "br1": {
+    "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?siglaTipo=PL&dataApresentacaoInicio=2025-06-01&dataApresentacaoFim=2025-07-31&itens=100&pagina=1",
+    "sha256": "8f3463b0d0c23b8c78814be3b8a7fa5317b0c4749f30299789e3d0813b500831",
+    "domains": [
+      "law_pt"
+    ]
+  },
+  "bill15": {
+    "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?siglaTipo=PL&dataApresentacaoInicio=2025-08-01&dataApresentacaoFim=2025-09-30&itens=100&pagina=5",
+    "sha256": "a9887ef814f6349af5b8eb46277c0f0174a164ea30ee751b7bdb064e11001e66",
+    "domains": [
+      "law_pt"
+    ]
+  },
+  "bill23": {
+    "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?siglaTipo=PL&dataApresentacaoInicio=2025-10-01&dataApresentacaoFim=2025-11-30&itens=100&pagina=3",
+    "sha256": "a92a26cc2db3a969d35209d2f56520a06d66f3a4f64adf1d0f0338579d530e15",
+    "domains": [
+      "law_pt"
+    ]
+  },
+  "bill24": {
+    "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?siglaTipo=PL&dataApresentacaoInicio=2025-10-01&dataApresentacaoFim=2025-11-30&itens=100&pagina=4",
+    "sha256": "81b2b9cc11230f405e1b177c476158f99992959b7685a263441142e761426745",
+    "domains": [
+      "law_pt"
+    ]
+  },
+  "bill14": {
+    "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?siglaTipo=PL&dataApresentacaoInicio=2025-08-01&dataApresentacaoFim=2025-09-30&itens=100&pagina=4",
+    "sha256": "35bfbb469703d2865502bad805d2e73c7633a91245f02d023a6ec1fe6420734f",
+    "domains": [
+      "law_pt"
+    ]
+  },
+  "bill12": {
+    "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?siglaTipo=PL&dataApresentacaoInicio=2025-08-01&dataApresentacaoFim=2025-09-30&itens=100&pagina=2",
+    "sha256": "90f9888920414418cdc557310f3cdb487e7b7901c929c78ce6dbe5576eae76bc",
+    "domains": [
+      "law_pt"
+    ]
+  },
+  "bill27": {
+    "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?siglaTipo=PL&dataApresentacaoInicio=2025-10-01&dataApresentacaoFim=2025-11-30&itens=100&pagina=7",
+    "sha256": "d20d1038af815f651647736d427204a0f074eb70a033cb82e94633049ea18899",
+    "domains": [
+      "law_pt"
+    ]
+  },
+  "bill29": {
+    "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?siglaTipo=PL&dataApresentacaoInicio=2025-10-01&dataApresentacaoFim=2025-11-30&itens=100&pagina=9",
+    "sha256": "2fba529a00590c6ebd36f217e9042d8a83d8265afc186cf15c0f6e3b50b911aa",
+    "domains": [
+      "law_pt"
+    ]
+  },
+  "storm2026": {
+    "url": "https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d2026_c20261119.csv.gz",
+    "sha256": "dc9f5ada3c40a567a3035a01617c400135fbc4fa64ed79ab9f00aeff1169a237",
+    "domains": [
+      "chat",
+      "instruction",
+      "qa",
+      "summary",
+      "translation"
+    ]
+  },
+  "usgs26": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&starttime=2026-06-01&endtime=2026-11-30&minmagnitude=5.5",
+    "sha256": "f24afcd9000c58aef415564337513bfae6d74bc0ebad4da126ca96a8d33e2781",
+    "domains": [
+      "json",
+      "math",
+      "python"
+    ]
+  },
+  "treasury26": {
+    "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2026",
+    "sha256": "88b3c06eb93d6a4568ab06f56545669a130290ad2916c1896ec05a9b75c71a7b",
+    "domains": [
+      "finance_en"
+    ]
+  },
+  "fx26": {
+    "url": "https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/CotacaoMoedaPeriodo(moeda=@moeda,dataInicial=@dataInicial,dataFinalCotacao=@dataFinalCotacao)?@moeda='EUR'&@dataInicial='06-01-2026'&@dataFinalCotacao='11-30-2026'&$format=json",
+    "sha256": "194efa7e39ecd6dbb3d29102001cdd9ad0c83cda0941025fae57a4cbf3b5b579",
+    "domains": [
+      "finance_pt"
+    ]
+  },
+  "fr26": {
+    "url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bpublication_date%5D%5Bgte%5D=2026-02-01&conditions%5Bpublication_date%5D%5Blte%5D=2026-05-31&conditions%5Btype%5D%5B%5D=RULE&per_page=1000&page=1",
+    "sha256": "52fb154f91482dae3cdb1788ce078a433e617a41cb4a516e3fe5e62e7d7d6407",
+    "domains": [
+      "law_en"
+    ]
+  },
+  "evalbill": {
+    "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?siglaTipo=PL&dataApresentacaoInicio=2026-06-01&dataApresentacaoFim=2026-07-31&itens=100&pagina=1",
+    "sha256": "a547157482dfd8960e596006f064ad8ad0d85e35a2bd4336289d5167ab8acf03",
+    "domains": [
+      "law_pt"
+    ]
+  }
+}

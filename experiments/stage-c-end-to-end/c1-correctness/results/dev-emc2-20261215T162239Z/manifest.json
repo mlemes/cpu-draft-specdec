@@ -1,0 +1,365 @@
+{
+  "run_id": "dev-emc2-20261215T162239Z",
+  "utc_timestamp": "2026-12-15T16:22:51Z",
+  "system": {
+    "kernel": "7.0.0-48-generic",
+    "cpu_model": "AMD Ryzen 5 5500X3D 6-Core Processor",
+    "nproc": 12,
+    "smt_control": "on",
+    "governor": "performance",
+    "boost": "1",
+    "thp": "always [madvise] never",
+    "mem_total_kib": 31738028,
+    "swap_used_kib": 0
+  },
+  "git_commit": "95ffedfdf35394fc3ee0d737b8281f991e9c52ca",
+  "files": [
+    {
+      "path": "/mnt/hdd1/cpu-draft-specdec/gguf/Qwen3-8B-Q4_K_M.gguf",
+      "bytes": 5027783488,
+      "sha256": "d98cdcbd03e17ce47681435b5150e34c1417f50b5c0019dd560e4882c5745785"
+    },
+    {
+      "path": "/mnt/hdd1/cpu-draft-specdec/gguf/students/ds-kd-pruned-json23-96M-Q8_0.gguf",
+      "bytes": 145527712,
+      "sha256": "f615c0d91900a51fde2cf6fb7572927c62e04c3fee693c588afe72e4f53d1620"
+    },
+    {
+      "path": "/home/mlemes/Projects/research/cpu-draft-specdec/third_party/llama.cpp/build/bin/llama-server",
+      "bytes": 30752,
+      "sha256": "e495363591430e855e73aae4b113ac146b48f3193ab1c8fd66caead6735f27c0"
+    },
+    {
+      "path": "/mnt/hdd1/cpu-draft-specdec/runs/emc2-20261215/prompts/prompts_manifest.json",
+      "bytes": 2916,
+      "sha256": "c504850ecbb5f493617d85196aa1d1670bd50d7f26452803718e0507b2cf2c50"
+    }
+  ],
+  "extra": {
+    "status": "development",
+    "raw": "/mnt/hdd1/cpu-draft-specdec/runs/dev-emc2-20261215T162239Z",
+    "limitations": "SMT on, no CAT or MBA isolation, desktop GPU clients, unsealed C1 probe",
+    "cat_mask": null,
+    "mba": null,
+    "affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "threads": 6,
+    "context": 2048,
+    "sampler": {
+      "temperature": 0,
+      "top_k": 0,
+      "top_p": 1.0,
+      "min_p": 0,
+      "n_predict": 64,
+      "cache_prompt": false,
+      "return_tokens": true
+    },
+    "seed": "1234 + within-domain index",
+    "repeats": 5,
+    "per_domain": 100,
+    "commands": {
+      "none:0": [
+        "/home/mlemes/Projects/research/cpu-draft-specdec/third_party/llama.cpp/build/bin/llama-server",
+        "-m",
+        "/mnt/hdd1/cpu-draft-specdec/gguf/Qwen3-8B-Q4_K_M.gguf",
+        "-ngl",
+        "99",
+        "-c",
+        "2048",
+        "-np",
+        "1",
+        "--port",
+        "18427",
+        "--no-webui",
+        "-t",
+        "6",
+        "-tb",
+        "6"
+      ],
+      "cpu:2": [
+        "/home/mlemes/Projects/research/cpu-draft-specdec/third_party/llama.cpp/build/bin/llama-server",
+        "-m",
+        "/mnt/hdd1/cpu-draft-specdec/gguf/Qwen3-8B-Q4_K_M.gguf",
+        "-ngl",
+        "99",
+        "-c",
+        "2048",
+        "-np",
+        "1",
+        "--port",
+        "18427",
+        "--no-webui",
+        "-md",
+        "/mnt/hdd1/cpu-draft-specdec/gguf/students/ds-kd-pruned-json23-96M-Q8_0.gguf",
+        "--spec-type",
+        "draft-simple",
+        "--spec-draft-n-max",
+        "2",
+        "--spec-draft-n-min",
+        "2",
+        "--spec-draft-p-min",
+        "0",
+        "-ngld",
+        "0",
+        "-devd",
+        "none",
+        "-td",
+        "6",
+        "-tbd",
+        "6",
+        "-t",
+        "6",
+        "-tb",
+        "6"
+      ],
+      "cpu:6": [
+        "/home/mlemes/Projects/research/cpu-draft-specdec/third_party/llama.cpp/build/bin/llama-server",
+        "-m",
+        "/mnt/hdd1/cpu-draft-specdec/gguf/Qwen3-8B-Q4_K_M.gguf",
+        "-ngl",
+        "99",
+        "-c",
+        "2048",
+        "-np",
+        "1",
+        "--port",
+        "18427",
+        "--no-webui",
+        "-md",
+        "/mnt/hdd1/cpu-draft-specdec/gguf/students/ds-kd-pruned-json23-96M-Q8_0.gguf",
+        "--spec-type",
+        "draft-simple",
+        "--spec-draft-n-max",
+        "6",
+        "--spec-draft-n-min",
+        "6",
+        "--spec-draft-p-min",
+        "0",
+        "-ngld",
+        "0",
+        "-devd",
+        "none",
+        "-td",
+        "6",
+        "-tbd",
+        "6",
+        "-t",
+        "6",
+        "-tb",
+        "6"
+      ],
+      "cpu:4": [
+        "/home/mlemes/Projects/research/cpu-draft-specdec/third_party/llama.cpp/build/bin/llama-server",
+        "-m",
+        "/mnt/hdd1/cpu-draft-specdec/gguf/Qwen3-8B-Q4_K_M.gguf",
+        "-ngl",
+        "99",
+        "-c",
+        "2048",
+        "-np",
+        "1",
+        "--port",
+        "18427",
+        "--no-webui",
+        "-md",
+        "/mnt/hdd1/cpu-draft-specdec/gguf/students/ds-kd-pruned-json23-96M-Q8_0.gguf",
+        "--spec-type",
+        "draft-simple",
+        "--spec-draft-n-max",
+        "4",
+        "--spec-draft-n-min",
+        "4",
+        "--spec-draft-p-min",
+        "0",
+        "-ngld",
+        "0",
+        "-devd",
+        "none",
+        "-td",
+        "6",
+        "-tbd",
+        "6",
+        "-t",
+        "6",
+        "-tb",
+        "6"
+      ],
+      "gpu:4": [
+        "/home/mlemes/Projects/research/cpu-draft-specdec/third_party/llama.cpp/build/bin/llama-server",
+        "-m",
+        "/mnt/hdd1/cpu-draft-specdec/gguf/Qwen3-8B-Q4_K_M.gguf",
+        "-ngl",
+        "99",
+        "-c",
+        "2048",
+        "-np",
+        "1",
+        "--port",
+        "18427",
+        "--no-webui",
+        "-md",
+        "/mnt/hdd1/cpu-draft-specdec/gguf/students/ds-kd-pruned-json23-96M-Q8_0.gguf",
+        "--spec-type",
+        "draft-simple",
+        "--spec-draft-n-max",
+        "4",
+        "--spec-draft-n-min",
+        "4",
+        "--spec-draft-p-min",
+        "0",
+        "-ngld",
+        "99",
+        "-t",
+        "6",
+        "-tb",
+        "6"
+      ],
+      "ngram:4": [
+        "/home/mlemes/Projects/research/cpu-draft-specdec/third_party/llama.cpp/build/bin/llama-server",
+        "-m",
+        "/mnt/hdd1/cpu-draft-specdec/gguf/Qwen3-8B-Q4_K_M.gguf",
+        "-ngl",
+        "99",
+        "-c",
+        "2048",
+        "-np",
+        "1",
+        "--port",
+        "18427",
+        "--no-webui",
+        "--spec-type",
+        "ngram-simple",
+        "--spec-ngram-simple-size-n",
+        "3",
+        "--spec-ngram-simple-size-m",
+        "4",
+        "--spec-ngram-simple-min-hits",
+        "1",
+        "-t",
+        "6",
+        "-tb",
+        "6"
+      ]
+    },
+    "start": {
+      "swap": [
+        "pswpin 0",
+        "pswpout 0"
+      ],
+      "gpu": "Tue Dec 15 13:22:39 2026       \n+-----------------------------------------------------------------------------------------+\n| NVIDIA-SMI 595.112.07             Driver Version: 595.112.07     CUDA Version: 13.2     |\n+-----------------------------------------+------------------------+----------------------+\n| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |\n| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\n|                                         |                        |               MIG M. |\n|=========================================+========================+======================|\n|   0  NVIDIA GeForce RTX 3070        Off |   00000000:07:00.0 Off |                  N/A |\n| 53%   54C    P8             16W /  250W |     318MiB /   8192MiB |      0%      Default |\n|                                         |                        |                  N/A |\n+-----------------------------------------+------------------------+----------------------+\n\n+-----------------------------------------------------------------------------------------+\n| Processes:                                                                              |\n|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\n|        ID   ID                                                               Usage      |\n|=========================================================================================|\n|    0   N/A  N/A            4954      G   /usr/bin/gnome-shell                    117MiB |\n|    0   N/A  N/A            5612      G   /usr/bin/Xwayland                         3MiB |\n|    0   N/A  N/A           23949    C+G   ...rack-uuid=3190708988185955192         79MiB |\n+-----------------------------------------------------------------------------------------+\n"
+    },
+    "llama_commit": "29b52d398b294509746ec0a3f28948a3107c0213",
+    "patch_sha256": "a94c552fa4deb737664428456ebf2c5ca9419c0d757e16bba370adcd89db21e7",
+    "build": [
+      "CMAKE_BUILD_TYPE:STRING=Release",
+      "CMAKE_CUDA_ARCHITECTURES:UNINITIALIZED=86",
+      "CMAKE_CUDA_HOST_COMPILER:UNINITIALIZED=/usr/bin/g++-13",
+      "GGML_CUDA:BOOL=ON",
+      "GGML_NATIVE:BOOL=ON",
+      "LLAMA_CURL:UNINITIALIZED=OFF"
+    ],
+    "source": {
+      "emc2_run.py": "8bcf7d44be998664dc9f4951865b167e6cb87e3f2096965a6feaaf04db322d15",
+      "a4_reference_draft.py": "885278c32c93f1595310db651a7c26a1b5b35b255740f77f99d8a026e48879b3",
+      "emc2_prompts.py": "e17bc5474c12c2311c2dd0be0bef6acaa27c44488ddecd01b8c38f7052846415"
+    },
+    "models": {
+      "Q4_K_M": {
+        "gguf_tensor_bytes": 5021827072,
+        "estimated_dense_bytes_per_token": 4671768832,
+        "runtime_repacked_bytes": null
+      },
+      "Q8_0": {
+        "gguf_tensor_bytes": 139587072,
+        "estimated_dense_bytes_per_token": 56934432,
+        "runtime_repacked_bytes": null
+      }
+    },
+    "prompts": {
+      "status": "development",
+      "seed": 20261215,
+      "files": {
+        "general": {
+          "file": "prompts_general.jsonl",
+          "rows": 100,
+          "sha256": "670a743ca0546efa8ae31d0ac2d08fda68be7daf2eea239fbc51f70abaa47fea",
+          "source": "Salesforce/wikitext wikitext-103-raw-v1 test (CC-BY-SA-3.0)"
+        },
+        "pt_fin": {
+          "file": "prompts_pt_fin.jsonl",
+          "rows": 100,
+          "sha256": "6c0df5a7a64fa275d5e78bef801165f217c0b8db62163f0f824ef6462c404738",
+          "source": "Banco Central do Brasil, atas do Copom 262-282 (dados abertos)"
+        },
+        "json": {
+          "file": "prompts_json.jsonl",
+          "rows": 100,
+          "sha256": "6662c448460826c87e8408c705311ee1c871739c2d3c8cb2f11ea71bc31ab963",
+          "source": "interstellarninja/json-mode-verifiable rev e09f03a0 (Apache-2.0)"
+        },
+        "code": {
+          "file": "prompts_code.jsonl",
+          "rows": 100,
+          "sha256": "cfe557cad050f0d2af7bde6cbd51800d8c78542fcf8a990efae5939b3df5be84",
+          "source": "https://raw.githubusercontent.com/openai/human-eval/master/data/HumanEval.jsonl.gz"
+        },
+        "math": {
+          "file": "prompts_math.jsonl",
+          "rows": 100,
+          "sha256": "d4f8e4a5bb1a212808524055641fe61ff3cfb2520fa1b6f78cf0c096b3e18f84",
+          "source": "https://raw.githubusercontent.com/openai/grade-school-math/master/grade_school_math/data/test.jsonl"
+        },
+        "translation": {
+          "file": "prompts_translation.jsonl",
+          "rows": 100,
+          "sha256": "79691d73b6ba8e8c43fc5c2cc1e69f3ad5c903c40c826f222645512652e25723",
+          "source": "https://www.gutenberg.org/cache/epub/11/pg11.txt"
+        }
+      },
+      "sources": {
+        "HumanEval.jsonl.gz": [
+          "https://raw.githubusercontent.com/openai/human-eval/master/data/HumanEval.jsonl.gz",
+          "b796127e635a67f93fb35c04f4cb03cf06f38c8072ee7cee8833d7bee06979ef",
+          "MIT"
+        ],
+        "test.jsonl": [
+          "https://raw.githubusercontent.com/openai/grade-school-math/master/grade_school_math/data/test.jsonl",
+          "3730d312f6e3440559ace48831e51066acaca737f6eabec99bccb9e4b3c39d14",
+          "MIT"
+        ],
+        "pg11.txt": [
+          "https://www.gutenberg.org/cache/epub/11/pg11.txt",
+          "01b38ea4c710a84bc18d0bd41271a5a1a92b94e97b2812f4dece97d4a694725e",
+          "Project Gutenberg #11"
+        ]
+      },
+      "json_source": "interstellarninja/json-mode-verifiable rev e09f03a0 (Apache-2.0)",
+      "teacher_inputs": {
+        "general.jsonl": "c0490d818cc191541465da487b48416edeab0062426dfcaff75ac96c4ff0f3b5",
+        "pt_general.jsonl": "2015869d6f0d1a617399c11f822f82f439a7551adad9e7503983c0dd233050b6",
+        "pt_fin.jsonl": "1357c7c70c36592587684e3a09414dddf8a9663fdbf2e5169b487233ea38e798",
+        "json.jsonl": "c1f544963cdcbb11ac1af1663c7fa9e3f245efdc9ed4cfc0424bd2568ea1d74e",
+        "json_extra.jsonl": "3a00e13a43e0f4b5deaeb15300e875d0db01f681807d36d8be01a35bc6e6d366"
+      },
+      "training_manifest_sha256": "0318b67cec1255c10aceacea7f5f1ddabb95a30b81137e1b2dfa008d67a56dc8",
+      "normalized_substring_collisions": 0
+    },
+    "end_note": "End snapshot and hashes added by the corrected finalize helper on process exit. Original acquisition script saved under raw/driver.py.",
+    "end": {
+      "swap": [
+        "pswpin 0",
+        "pswpout 31"
+      ],
+      "gpu": "Tue Dec 15 18:15:55 2026       \n+-----------------------------------------------------------------------------------------+\n| NVIDIA-SMI 595.112.07             Driver Version: 595.112.07     CUDA Version: 13.2     |\n+-----------------------------------------+------------------------+----------------------+\n| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |\n| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\n|                                         |                        |               MIG M. |\n|=========================================+========================+======================|\n|   0  NVIDIA GeForce RTX 3070        Off |   00000000:07:00.0 Off |                  N/A |\n| 57%   63C    P2            102W /  250W |     301MiB /   8192MiB |      0%      Default |\n|                                         |                        |                  N/A |\n+-----------------------------------------+------------------------+----------------------+\n\n+-----------------------------------------------------------------------------------------+\n| Processes:                                                                              |\n|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\n|        ID   ID                                                               Usage      |\n|=========================================================================================|\n|    0   N/A  N/A            4954      G   /usr/bin/gnome-shell                    117MiB |\n|    0   N/A  N/A            5612      G   /usr/bin/Xwayland                         3MiB |\n|    0   N/A  N/A           23949    C+G   ...rack-uuid=3190708988185955192         62MiB |\n+-----------------------------------------------------------------------------------------+\n"
+    },
+    "end_utc": "2026-12-15T21:15:55.649326+00:00",
+    "responses_sha256": "b6cc671f19cd1c5bf4cc61dbf2bc0b440195d3b94b7f02ca5d59397570c6dc36",
+    "metrics_sha256": "92ac6814fbf10ffb8881dbcce9af39cbf28b656a5fd2f716529f5cbc046aaf88"
+  }
+}

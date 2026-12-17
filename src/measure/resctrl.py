@@ -9,6 +9,17 @@ import re
 _GROUP_NAME_RE = re.compile(r"^[A-Za-z0-9_-]+$")
 
 
+class CounterUnavailable(ValueError):
+    """The kernel has no measurement for this counter at this boundary."""
+
+
+def _read_counter(path: pathlib.Path) -> int:
+    value = path.read_text(encoding="utf-8").strip()
+    if value == "Unavailable":
+        raise CounterUnavailable(f"{path}: Unavailable")
+    return int(value)
+
+
 def _is_contiguous_mask(mask: int) -> bool:
     if mask <= 0:
         return False
@@ -98,12 +109,12 @@ class Resctrl:
     def read_mbm_total(self, name: str, domain: str = "mon_L3_00") -> int:
         group_dir = self._group_dir(name, allow_root=True)
         path = group_dir / "mon_data" / domain / "mbm_total_bytes"
-        return int(path.read_text(encoding="utf-8").strip())
+        return _read_counter(path)
 
     def read_occupancy(self, name: str, domain: str = "mon_L3_00") -> int:
         group_dir = self._group_dir(name, allow_root=True)
         path = group_dir / "mon_data" / domain / "llc_occupancy"
-        return int(path.read_text(encoding="utf-8").strip())
+        return _read_counter(path)
 
     def remove_group(self, name: str) -> None:
         group_dir = self._group_dir(name, allow_root=False)

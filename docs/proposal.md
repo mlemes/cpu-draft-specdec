@@ -1,6 +1,6 @@
 # CPU draft, GPU target: cache-resident speculative decoding
 
-Research proposal. Written 2026-11-20. Status: design only, no experiment run yet.
+Original proposal dated 2026-11-20. [V] The [progressive development experiment](../experiments/stage-b-distillation/b5-cache-behavior/results/progressive-20261216/notes.md) completed on December 17, 2026 UTC. The original hypotheses and later design changes are recorded below.
 
 ## Evidence labels
 
@@ -55,7 +55,7 @@ H1 is falsified if the lower bound of the 95% confidence interval of the speedup
 | PowerInfer, Deja Vu, TEAL, Fiddler, HOBBIT [R] | Locality of sparse activations and experts, studied for large models. |
 | SuffixDecoding, REST, prompt lookup [R] | Model-free proposers, used here as baselines. |
 
-**Gap.** No located work runs a CPU-resident neural draft feeding a GPU verifier at batch 1, and none measures L3 residency of a draft's active weights. A later search should re-check this before writing.
+**Scope, revised 2026-12-15.** [V] [PaPaSpec §4.3 and A.4](https://arxiv.org/html/2611.37439v1#A4) measures overlap with the last draft layer and LM head on the verifier GPU. [SpecStream Fig. 1(b)](https://arxiv.org/pdf/2609.33184v2#page=3) includes a full CPU draft. Our question concerns sequential drafting on the consumer desktop and matched request-level agreement. We make no priority claim.
 
 ## 3. Environment (inspected 2026-11-20)
 
@@ -267,6 +267,34 @@ Approved by the operator on 2026-11-30. Two additions, both under the KAN hypoth
 The b10 article also gets a correction: B-spline bases are non-zero out to ±(range + 3h), not ±range, so "inputs outside [−2, 2] use only the ordinary weight path" overstated the inactive fraction.
 
 Both experiments are scored under ml-referee, set up before they are scored (design change 2026-11-27; mapping in the b11 plan, "ml-referee design").
+
+### Design change 2026-12-15: JSON split correction and expanded development probe
+
+[V] The historical JSON corpus included 91/100 A4 prompts with reference answers. The evaluation shuffle followed two prose samplers while training reset the generator. Retire all historical Hermes comparisons as evidence for unseen performance, including offline agreement and the pooled C1 counts. Preserve the original records for audit. New corpus builds exclude the actual normalized A4 user turns.
+
+For EMC², freeze the original JSON23 GGUF and replace Hermes evaluation with independently sourced JSON-mode requests. Keep the A4 prose for continuity. Add HumanEval Python completion, GSM8K math and English-to-Portuguese literary translation. Screen normalized user turns or full continuations against all five inputs to the student's teacher runs. Use the same calls for greedy string/ID comparison, decode, server and localhost client measurements. Compare target-only, CPU lengths 2/4/6, GPU length 4 and trigram lookup up to 4. Use six CPU threads, five repeat blocks and report cold probes separately. No sampled-decoding claims.
+
+[V] The operator authorized this development pass with SMT on, no CAT isolation and desktop GPU clients. No H1 decision, independent certification, cache or energy claim follows. The C1 correctness gate for formal C3 reporting and the November 27 publication gate remain in force.
+
+### Design change 2026-12-15: retain more layers at lower precision
+
+[V] The [B5 development probe](../experiments/stage-b-distillation/b5-cache-behavior/depth.md) adds Q6_K, Q5_K_M and Q4_K_M exports to Q8_0 for the existing 12- and 18-layer checkpoints. Each depth uses its own Q8_0 control. At fixed precision the two depths share data and effective batch size, with different microbatch schedules. Measure group-level occupancy and memory traffic for every arm, with the same two ways reserved for background work as in A0. Fixed traces end at 256 and 2,048 positions. [V] The [2026-12-16 UTC sweep](../experiments/stage-b-distillation/b5-cache-behavior/results/depth-20261216T030126Z/notes.md) found lower traffic with reduced precision. The deeper drafts remained slower than the 12-layer Q8_0 control on both fixed traces. [U] The fraction of weights resident in cache and the effect on client latency remain open.
+
+### Design change 2026-12-16: width instead of extra layers
+
+[V] The [B5 width probe](../experiments/stage-b-distillation/b5-cache-behavior/width.md) keeps 12 layers and tests FFN widths 2,560 and 3,072 against 1,536. It uses the B5 training budget and repeats the monitored 12- and 18-layer controls at Q8_0, Q5_K_M and Q4_K_M. The primary comparisons change width at fixed format or format at fixed width. Comparing a wider low-precision draft with L12 Q8_0 addresses the combined trade-off. [U] CPU-only measurements do not establish speculative decoding speedup.
+
+### Design change 2026-12-16. Learned routing per request
+
+[V] The B5 [request-level specialization pilot](../experiments/stage-b-distillation/b5-cache-behavior/specialists.md) compares 1, 3, 6, 12 and 24 learned final-layer FFNs on the same twelve workloads. Every request uses one FFN throughout. The training split and evaluation split use different years after the base model release. Fresh hard labels replace the older distillation corpus for this comparison. The proposed layer-wise top-2 MoE, speculative speedup and sealed pass remain separate questions.
+
+### Design change 2026-12-16. Progressive selection
+
+[V] The [progressive sweep](../experiments/stage-b-distillation/b5-cache-behavior/progressive.md) screens three paired precision and width profiles at nested budgets of 10K, 100K and 1M distinct supervised positions. The retained profile and budget proceed to K = 1, 6, 12 and 24 with 1, 6 and 12 specialized FFNs. Clustering, neural and known-domain selectors are compared with an evaluation-only route shuffle. A separate holdout compares live generation against the GPU target alone and a matched shared control.
+
+### Development outcome 2026-12-17
+
+[V] The [22 screens and held-out comparison](../experiments/stage-b-distillation/b5-cache-behavior/results/progressive-20261216/notes.md) selected Q8_0, width 1,536 and 1M supervised positions. Among multi-specialist candidates the selected bank used six specialists with six adapted FFNs. Its mean local client time was 515.1 ms against 510.5 ms for a matched shared student and 882.6 ms for the GPU target. The shared / routed ratio was 0.991 [0.975, 1.008]. Both drafts matched the full greedy reference on 50/60 prompts. Both showed lower group traffic with more cache ways. [U] This leaves exactness, weight-level residency, generalization and adaptation payback unresolved. No independent publication gate is satisfied by this development run.
 
 ### Adaptation cost model
 

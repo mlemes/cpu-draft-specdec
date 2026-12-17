@@ -1,0 +1,1542 @@
+{
+  "window": {
+    "cutoff": "2025-04-29",
+    "as_of": "2026-12-16"
+  },
+  "snapshots": {
+    "iss202506": {
+      "url": "https://www.nasa.gov/blogs/spacestation/2025/06/",
+      "sha256": "a96d48d9541e13094f467605f2ec8fc87962c3ef82cb637ecb19e163edfe3a7f"
+    },
+    "iss202506p2": {
+      "url": "https://www.nasa.gov/blogs/spacestation/2025/06/page/2/",
+      "sha256": "dc89cef34213a14a85b8f90f924f8ea23c3db2d7f6426f53637b902adac02932"
+    },
+    "iss202508": {
+      "url": "https://www.nasa.gov/blogs/spacestation/2025/08/",
+      "sha256": "3dd7f4148fd18a5a356955fa65863daa0b885a43c4eab856ea3c3298cbff0c0a"
+    },
+    "iss202508p2": {
+      "url": "https://www.nasa.gov/blogs/spacestation/2025/08/page/2/",
+      "sha256": "57f18a70ea3d25fd5be84b68dd91dc27d1df82cca6b779cb847eda196e940376"
+    },
+    "iss202509": {
+      "url": "https://www.nasa.gov/blogs/spacestation/2025/09/",
+      "sha256": "07d3994b1978fdd2fd2631be58b82683c4fd126d7fec538f452e8ae48c25f26f"
+    },
+    "iss202509p2": {
+      "url": "https://www.nasa.gov/blogs/spacestation/2025/09/page/2/",
+      "sha256": "5991db884c9a56b101fc623ef46138fb1ad727195f772e657163ed810437d643"
+    },
+    "iss202511": {
+      "url": "https://www.nasa.gov/blogs/spacestation/2025/11/",
+      "sha256": "fee899e5a2b25d61b5cf5713f6d4ffbabc446fd8dfb856f0e6d3654f8447d98e"
+    },
+    "iss202512": {
+      "url": "https://www.nasa.gov/blogs/spacestation/2025/12/",
+      "sha256": "2b631ba463335f45ba715ea611ea5e6e9c0739050a99dfeb9e3b74b07bbb01ad"
+    },
+    "usgs": {
+      "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&starttime=2025-06-01&endtime=2025-12-31&minmagnitude=5.5",
+      "sha256": "784186f2966a85985cfda4846d78e0550314625f5797c1c7af1061bb56bfa7cb"
+    },
+    "treasury": {
+      "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2025",
+      "sha256": "cc5379ee3ddf6f0abc6af82804a67a1d0a85f9b9b5c2fcc9d6755615c2e56972"
+    },
+    "ptax": {
+      "url": "https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/CotacaoDolarPeriodo(dataInicial=@dataInicial,dataFinalCotacao=@dataFinalCotacao)?@dataInicial='06-01-2025'&@dataFinalCotacao='12-31-2025'&$format=json",
+      "sha256": "abbeb1790734e535167a1ff2f50b62d4877acdaf9716b8df2f24aec93a799adc"
+    },
+    "sc24": {
+      "url": "https://www.supremecourt.gov/opinions/slipopinion/24",
+      "sha256": "81b2cb6c3438bd15c039465b2fb9a36e74b756107c748a76ad834263551b12f9"
+    },
+    "br2025": {
+      "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?siglaTipo=PL&dataApresentacaoInicio=2025-09-01&dataApresentacaoFim=2025-10-31&itens=100",
+      "sha256": "fa653971b6e7a7801fff5812277bc0687a0d2f811386cbcd593bea6488214d5b"
+    },
+    "iss202606": {
+      "url": "https://www.nasa.gov/blogs/spacestation/2026/06/",
+      "sha256": "0df95745078b5dec313ccb3c832f02ae01f51ee2375233de5f3aac097b941d0c"
+    },
+    "iss202607": {
+      "url": "https://www.nasa.gov/blogs/spacestation/2026/07/",
+      "sha256": "7fe648aa9554ada5d5bc9401adc29d055a043766275895d1d9f99fc4130866a9"
+    },
+    "iss202608": {
+      "url": "https://www.nasa.gov/blogs/spacestation/2026/08/",
+      "sha256": "27503f6596483bb584944a0f5c59bd79b706f91f6ecf4cecbff662b0db3147ed"
+    },
+    "iss202609": {
+      "url": "https://www.nasa.gov/blogs/spacestation/2026/09/",
+      "sha256": "64cd4928fb076603ea06d5b09e316c90ca5019f26c8fb1c829661485da4fbb71"
+    },
+    "iss2026": {
+      "url": "https://www.nasa.gov/blogs/spacestation/2026/10/",
+      "sha256": "767ba879ed2fd632216a4a612d8a7200731a75616b00af30bf5795f3fcd40eac"
+    },
+    "usgs26": {
+      "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&starttime=2026-06-01&endtime=2026-11-30&minmagnitude=5.5",
+      "sha256": "f24afcd9000c58aef415564337513bfae6d74bc0ebad4da126ca96a8d33e2781"
+    },
+    "treasury26": {
+      "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2026",
+      "sha256": "88b3c06eb93d6a4568ab06f56545669a130290ad2916c1896ec05a9b75c71a7b"
+    },
+    "ptax26": {
+      "url": "https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/CotacaoDolarPeriodo(dataInicial=@dataInicial,dataFinalCotacao=@dataFinalCotacao)?@dataInicial='06-01-2026'&@dataFinalCotacao='11-30-2026'&$format=json",
+      "sha256": "233689094cd2f5a3be1d81fd0cc72081917c17db4ffd4e7abcd2f02013764234"
+    },
+    "sc25": {
+      "url": "https://www.supremecourt.gov/opinions/slipopinion/25",
+      "sha256": "7afdba63e0b9ea8008ccd704e64dd8ca37141b58584f9469760d1275c68ac900"
+    },
+    "br2026": {
+      "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?siglaTipo=PL&dataApresentacaoInicio=2026-09-01&dataApresentacaoFim=2026-10-31&itens=100",
+      "sha256": "d3033ada9702ecd1da40c2549ae683d9a6e343dfed81cba3749f1bfd19c55ecc"
+    }
+  },
+  "records": {
+    "2025-chat-000": {
+      "published": "2025-06-30",
+      "group": "https://www.nasa.gov/blogs/spacestation/2025/06/30/crews-fill-day-with-muscle-heart-and-brain-research-before-cargo-mission-swap/",
+      "evidence": "NASA ISS dispatch for this day",
+      "snapshot": "iss202506",
+      "source": "https://www.nasa.gov/blogs/spacestation/2025/06/30/crews-fill-day-with-muscle-heart-and-brain-research-before-cargo-mission-swap/",
+      "material_sha256": "b8ab9064466542bf4e41d36ae4a7acc6ca19c356fc1a4216cee1ea1a42cfd7e5"
+    },
+    "2025-instruction-001": {
+      "published": "2025-06-27",
+      "group": "https://www.nasa.gov/blogs/spacestation/2025/06/27/ax-4-meets-expedition-73-and-begins-space-research/",
+      "evidence": "NASA ISS dispatch for this day",
+      "snapshot": "iss202506",
+      "source": "https://www.nasa.gov/blogs/spacestation/2025/06/27/ax-4-meets-expedition-73-and-begins-space-research/",
+      "material_sha256": "29721fbdeda3c1aa219a148e47565c935979d1f1db39905aeb3bbe95761f5ec3"
+    },
+    "2025-summary-002": {
+      "published": "2025-06-26",
+      "group": "https://www.nasa.gov/blogs/spacestation/2025/06/26/axiom-mission-4-mission-approaches-station-for-docking-on-nasa/",
+      "evidence": "NASA ISS dispatch for this day",
+      "snapshot": "iss202506",
+      "source": "https://www.nasa.gov/blogs/spacestation/2025/06/26/axiom-mission-4-mission-approaches-station-for-docking-on-nasa/",
+      "material_sha256": "adac0f041ed78c8ded6edc8652f8bb1ccba416542b3dc5b12a336c17db998618"
+    },
+    "2025-qa-003": {
+      "published": "2025-06-25",
+      "group": "https://www.nasa.gov/blogs/spacestation/2025/06/25/axioms-fourth-private-mission-launches-to-station-aboard-dragon/",
+      "evidence": "NASA ISS dispatch for this day",
+      "snapshot": "iss202506",
+      "source": "https://www.nasa.gov/blogs/spacestation/2025/06/25/axioms-fourth-private-mission-launches-to-station-aboard-dragon/",
+      "material_sha256": "99923f51acb0cb4121e1b441985bd118f3ec78cd1bd570adde7d7aa7f15f8d03"
+    },
+    "2025-translation-004": {
+      "published": "2025-06-25",
+      "group": "https://www.nasa.gov/blogs/spacestation/2025/06/25/axiom-mission-4-launching-on-dragon-soon-live-on-nasa/",
+      "evidence": "NASA ISS dispatch for this day",
+      "snapshot": "iss202506",
+      "source": "https://www.nasa.gov/blogs/spacestation/2025/06/25/axiom-mission-4-launching-on-dragon-soon-live-on-nasa/",
+      "material_sha256": "be626aaf4d63d4b0799ab77e54654b7eeba8b8cc5c53c7552b6a1321bb268ad0"
+    },
+    "2025-chat-005": {
+      "published": "2025-06-23",
+      "group": "https://www.nasa.gov/blogs/spacestation/2025/06/23/week-starts-with-pharma-research-earth-observations-and-videography/",
+      "evidence": "NASA ISS dispatch for this day",
+      "snapshot": "iss202506p2",
+      "source": "https://www.nasa.gov/blogs/spacestation/2025/06/23/week-starts-with-pharma-research-earth-observations-and-videography/",
+      "material_sha256": "a3c8eab90bee0de170d7305a421d8b653656ef52e7ed99e7fc34e10a3e6e9f2d"
+    },
+    "2025-instruction-006": {
+      "published": "2025-06-20",
+      "group": "https://www.nasa.gov/blogs/spacestation/2025/06/20/expedition-73-wraps-week-with-relaxation-light-science-and-emergency-drill/",
+      "evidence": "NASA ISS dispatch for this day",
+      "snapshot": "iss202506p2",
+      "source": "https://www.nasa.gov/blogs/spacestation/2025/06/20/expedition-73-wraps-week-with-relaxation-light-science-and-emergency-drill/",
+      "material_sha256": "aa10528e071b7ec415fa7cada825da6ac70b360a480e7ba0ccf015a0931332c7"
+    },
+    "2025-summary-007": {
+      "published": "2025-06-18",
+      "group": "https://www.nasa.gov/blogs/spacestation/2025/06/18/crew-videotapes-photographs-station-activities-and-hardware-for-training-and-inspection/",
+      "evidence": "NASA ISS dispatch for this day",
+      "snapshot": "iss202506p2",
+      "source": "https://www.nasa.gov/blogs/spacestation/2025/06/18/crew-videotapes-photographs-station-activities-and-hardware-for-training-and-inspection/",
+      "material_sha256": "d88e2fd801f6f074b0045021684055f608a9a29ca2fe63351d5d40bda9e95bcf"
+    },
+    "2025-qa-008": {
+      "published": "2025-06-17",
+      "group": "https://www.nasa.gov/blogs/spacestation/2025/06/17/crew-works-exercise-and-earth-studies-spacesuit-checks-and-lab-inspections/",
+      "evidence": "NASA ISS dispatch for this day",
+      "snapshot": "iss202506p2",
+      "source": "https://www.nasa.gov/blogs/spacestation/2025/06/17/crew-works-exercise-and-earth-studies-spacesuit-checks-and-lab-inspections/",
+      "material_sha256": "ec043eb7c61f61d9a45f910f82b8e4f2fccf7c29a85458f17e84337c7deeca2d"
+    },
+    "2025-translation-009": {
+      "published": "2025-06-16",
+      "group": "https://www.nasa.gov/blogs/spacestation/2025/06/16/science-maintenance-and-window-inspections-kick-off-week/",
+      "evidence": "NASA ISS dispatch for this day",
+      "snapshot": "iss202506p2",
+      "source": "https://www.nasa.gov/blogs/spacestation/2025/06/16/science-maintenance-and-window-inspections-kick-off-week/",
+      "material_sha256": "d5b94c383751ec3674c5b3aa379cd215b87d6e5e4b34016329b6c4790d6f4077"
+    },
+    "2025-chat-010": {
+      "published": "2025-06-14",
+      "group": "https://www.nasa.gov/blogs/spacestation/2025/06/14/nasa-partners-review-axiom-mission-4-launch-opportunities/",
+      "evidence": "NASA ISS dispatch for this day",
+      "snapshot": "iss202506p2",
+      "source": "https://www.nasa.gov/blogs/spacestation/2025/06/14/nasa-partners-review-axiom-mission-4-launch-opportunities/",
+      "material_sha256": "ab750f7ee17296798dad442e114654aefcf7e0c0b25a86ae4d71e548ccf0b47d"
+    },
+    "2025-instruction-011": {
+      "published": "2025-06-13",
+      "group": "https://www.nasa.gov/blogs/spacestation/2025/06/13/station-crew-ends-week-with-half-shift-filled-with-space-research/",
+      "evidence": "NASA ISS dispatch for this day",
+      "snapshot": "iss202506p2",
+      "source": "https://www.nasa.gov/blogs/spacestation/2025/06/13/station-crew-ends-week-with-half-shift-filled-with-space-research/",
+      "material_sha256": "f3965f69c7c9319970a14a0afbf2bd5df53b7dad75cee6b175ca1b3e4f97263d"
+    },
+    "2025-summary-012": {
+      "published": "2025-06-12",
+      "group": "https://www.nasa.gov/blogs/spacestation/2025/06/12/nasa-axiom-space-delay-axiom-mission-4-launch-to-space-station/",
+      "evidence": "NASA ISS dispatch for this day",
+      "snapshot": "iss202506p2",
+      "source": "https://www.nasa.gov/blogs/spacestation/2025/06/12/nasa-axiom-space-delay-axiom-mission-4-launch-to-space-station/",
+      "material_sha256": "ed3aa75856d0711f7b7e9438d634296c8bedf0e4e32bb82ae058b958f1e1678a"
+    },
+    "2025-qa-013": {
+      "published": "2025-08-29",
+      "group": "https://www.nasa.gov/blogs/spacestation/2025/08/29/bone-and-brain-research-fine-tuning-long-term-astronaut-health/",
+      "evidence": "NASA ISS dispatch for this day",
+      "snapshot": "iss202508",
+      "source": "https://www.nasa.gov/blogs/spacestation/2025/08/29/bone-and-brain-research-fine-tuning-long-term-astronaut-health/",
+      "material_sha256": "c6e2c1e997dfbe409d0f39d2a2bdacfc9169b97ac3d9355fb60f25c15f55819b"
+    },
+    "2025-translation-014": {
+      "published": "2025-08-28",
+      "group": "https://www.nasa.gov/blogs/spacestation/2025/08/28/space-fitness-and-agriculture-top-station-science-schedule/",
+      "evidence": "NASA ISS dispatch for this day",
+      "snapshot": "iss202508",
+      "source": "https://www.nasa.gov/blogs/spacestation/2025/08/28/space-fitness-and-agriculture-top-station-science-schedule/",
+      "material_sha256": "0959ab726c671414220792fe9ea6b5236ac606b0cb4d915d4ab2fbe168e9c208"
+    },
+    "2025-chat-015": {
+      "published": "2025-08-27",
+      "group": "https://www.nasa.gov/blogs/spacestation/2025/08/27/head-and-eye-health-dragon-reboost-preps-and-emergency-drill-fill-crew-day/",
+      "evidence": "NASA ISS dispatch for this day",
+      "snapshot": "iss202508",
+      "source": "https://www.nasa.gov/blogs/spacestation/2025/08/27/head-and-eye-health-dragon-reboost-preps-and-emergency-drill-fill-crew-day/",
+      "material_sha256": "15fcb0b41d7e4d036665d38f7eb9fcab1d70b24245fab80e8f82fb75ea534526"
+    },
+    "2025-instruction-016": {
+      "published": "2025-08-26",
+      "group": "https://www.nasa.gov/blogs/spacestation/2025/08/26/crew-sets-up-liver-tissue-research-and-preps-for-dragon-reboost/",
+      "evidence": "NASA ISS dispatch for this day",
+      "snapshot": "iss202508",
+      "source": "https://www.nasa.gov/blogs/spacestation/2025/08/26/crew-sets-up-liver-tissue-research-and-preps-for-dragon-reboost/",
+      "material_sha256": "ce43ffb81082f056960d8253acf4473b7eaca1baf2bb984608bbbf1191b5db27"
+    },
+    "2025-summary-017": {
+      "published": "2025-08-25",
+      "group": "https://www.nasa.gov/blogs/spacestation/2025/08/25/spacex-dragon-docks-to-station-delivering-new-science-supplies/",
+      "evidence": "NASA ISS dispatch for this day",
+      "snapshot": "iss202508",
+      "source": "https://www.nasa.gov/blogs/spacestation/2025/08/25/spacex-dragon-docks-to-station-delivering-new-science-supplies/",
+      "material_sha256": "2d1d80427b74eebba97ede0fb72bf5e127721858c7bd565c5bb1eb2fe56f166f"
+    },
+    "2025-qa-018": {
+      "published": "2025-08-25",
+      "group": "https://www.nasa.gov/blogs/spacestation/2025/08/25/spacex-dragon-cargo-spacecraft-approaching-station-now/",
+      "evidence": "NASA ISS dispatch for this day",
+      "snapshot": "iss202508",
+      "source": "https://www.nasa.gov/blogs/spacestation/2025/08/25/spacex-dragon-cargo-spacecraft-approaching-station-now/",
+      "material_sha256": "d92e20afe4ee3b3728aded21b37a73a547ec3213d698990e33736c273b60f479"
+    },
+    "2025-translation-019": {
+      "published": "2025-08-24",
+      "group": "https://www.nasa.gov/blogs/spacestation/2025/08/24/spacex-dragon-lifts-off-to-resupply-station-crew/",
+      "evidence": "NASA ISS dispatch for this day",
+      "snapshot": "iss202508",
+      "source": "https://www.nasa.gov/blogs/spacestation/2025/08/24/spacex-dragon-lifts-off-to-resupply-station-crew/",
+      "material_sha256": "e06f8dadd756164cc9fabf453dd62f3dde64bbeb110539fb419dd5f2f3e655f0"
+    },
+    "2025-chat-020": {
+      "published": "2025-08-24",
+      "group": "https://www.nasa.gov/blogs/spacestation/2025/08/24/spacex-dragon-cargo-mission-counts-down-to-launch/",
+      "evidence": "NASA ISS dispatch for this day",
+      "snapshot": "iss202508",
+      "source": "https://www.nasa.gov/blogs/spacestation/2025/08/24/spacex-dragon-cargo-mission-counts-down-to-launch/",
+      "material_sha256": "da4f96bf8c69ff4b17b18c0bb3e47a1962529de6f1548de3742825ef49ee7d1a"
+    },
+    "2025-instruction-021": {
+      "published": "2025-08-22",
+      "group": "https://www.nasa.gov/blogs/commercialresupply/2025/08/22/crew-awaits-dragon-cargo-mission-and-keeps-up-human-research/",
+      "evidence": "NASA ISS dispatch for this day",
+      "snapshot": "iss202508",
+      "source": "https://www.nasa.gov/blogs/commercialresupply/2025/08/22/crew-awaits-dragon-cargo-mission-and-keeps-up-human-research/",
+      "material_sha256": "f4f58abf844c9b5c52bed9f3ec6dc8035a692e8a8c6ea30957912d9ede4f531c"
+    },
+    "2025-summary-022": {
+      "published": "2025-08-21",
+      "group": "https://www.nasa.gov/blogs/spacestation/2025/08/21/ultrasound-scans-on-station-monitor-and-protect-crew-cardiovascular-health/",
+      "evidence": "NASA ISS dispatch for this day",
+      "snapshot": "iss202508",
+      "source": "https://www.nasa.gov/blogs/spacestation/2025/08/21/ultrasound-scans-on-station-monitor-and-protect-crew-cardiovascular-health/",
+      "material_sha256": "ab55d581d35c626842b7b2b4019c7bc9746ca023d750499e7c4853f163dfce9e"
+    },
+    "2025-qa-023": {
+      "published": "2025-08-20",
+      "group": "https://www.nasa.gov/blogs/spacestation/2025/08/20/expedition-73-studies-how-space-affects-the-brain-and-the-body/",
+      "evidence": "NASA ISS dispatch for this day",
+      "snapshot": "iss202508p2",
+      "source": "https://www.nasa.gov/blogs/spacestation/2025/08/20/expedition-73-studies-how-space-affects-the-brain-and-the-body/",
+      "material_sha256": "b4ef307efe33efc3bbbbcc17d1611ed957e0dec312ad854a2df3a6d2c8434e49"
+    },
+    "2025-translation-024": {
+      "published": "2025-08-19",
+      "group": "https://www.nasa.gov/blogs/spacestation/2025/08/19/health-monitoring-exercise-science-keep-station-crew-busy/",
+      "evidence": "NASA ISS dispatch for this day",
+      "snapshot": "iss202508p2",
+      "source": "https://www.nasa.gov/blogs/spacestation/2025/08/19/health-monitoring-exercise-science-keep-station-crew-busy/",
+      "material_sha256": "2873492cf901c2d50ce87444c91241226d6b668ab8705fefb3eaccb91d920780"
+    },
+    "2025-chat-025": {
+      "published": "2025-08-13",
+      "group": "https://www.nasa.gov/blogs/spacestation/2025/08/13/crew-tackles-cardiac-research-cargo-ops-and-spacesuit-checks/",
+      "evidence": "NASA ISS dispatch for this day",
+      "snapshot": "iss202508p2",
+      "source": "https://www.nasa.gov/blogs/spacestation/2025/08/13/crew-tackles-cardiac-research-cargo-ops-and-spacesuit-checks/",
+      "material_sha256": "a39088c641108e05cfdaf6b8d3360834bb2562e71e16a1c9505612da26985046"
+    },
+    "2025-instruction-026": {
+      "published": "2025-08-12",
+      "group": "https://www.nasa.gov/blogs/spacestation/2025/08/12/station-crew-tracks-changes-to-eyes-brain-and-blood-in-space/",
+      "evidence": "NASA ISS dispatch for this day",
+      "snapshot": "iss202508p2",
+      "source": "https://www.nasa.gov/blogs/spacestation/2025/08/12/station-crew-tracks-changes-to-eyes-brain-and-blood-in-space/",
+      "material_sha256": "572a2f17b201422b70f6f0252dc668023e7ca9e8636cb4ee7a0a82aa4c9a131c"
+    },
+    "2025-summary-027": {
+      "published": "2025-08-11",
+      "group": "https://www.nasa.gov/blogs/spacestation/2025/08/11/veins-vessels-fill-station-research-schedule-after-crew-returns-to-earth/",
+      "evidence": "NASA ISS dispatch for this day",
+      "snapshot": "iss202508p2",
+      "source": "https://www.nasa.gov/blogs/spacestation/2025/08/11/veins-vessels-fill-station-research-schedule-after-crew-returns-to-earth/",
+      "material_sha256": "b09ed52d83b2983c9d5b02140e400effedb76486de7b32ad2d5bd794f257afa4"
+    },
+    "2025-qa-028": {
+      "published": "2025-09-30",
+      "group": "https://www.nasa.gov/blogs/spacestation/2025/09/30/crew-works-advanced-science-hardware-and-conducts-lab-inspections/",
+      "evidence": "NASA ISS dispatch for this day",
+      "snapshot": "iss202509",
+      "source": "https://www.nasa.gov/blogs/spacestation/2025/09/30/crew-works-advanced-science-hardware-and-conducts-lab-inspections/",
+      "material_sha256": "71289ece40a7952b47f24f7666829b387d32908b08d0886e9ea8b71a5be3a2a1"
+    },
+    "2025-translation-029": {
+      "published": "2025-09-29",
+      "group": "https://www.nasa.gov/blogs/spacestation/2025/09/29/crew-begins-week-configuring-advanced-physics-space-tech-demo-hardware/",
+      "evidence": "NASA ISS dispatch for this day",
+      "snapshot": "iss202509",
+      "source": "https://www.nasa.gov/blogs/spacestation/2025/09/29/crew-begins-week-configuring-advanced-physics-space-tech-demo-hardware/",
+      "material_sha256": "a973b560ccb1ba7dc23c22d84268887aaaec27a340dfd2e224cc4613cf5d676e"
+    },
+    "2025-chat-030": {
+      "published": "2025-09-26",
+      "group": "https://www.nasa.gov/blogs/spacestation/2025/09/26/crew-studies-space-orientation-dna-data-storage-as-dragon-reboosts-station/",
+      "evidence": "NASA ISS dispatch for this day",
+      "snapshot": "iss202509",
+      "source": "https://www.nasa.gov/blogs/spacestation/2025/09/26/crew-studies-space-orientation-dna-data-storage-as-dragon-reboosts-station/",
+      "material_sha256": "f0ba6f38d5dd33aa1d0997de2842749464ea0c08578d754571242ca035c59b51"
+    },
+    "2025-instruction-031": {
+      "published": "2025-09-25",
+      "group": "https://www.nasa.gov/blogs/spacestation/2025/09/25/space-medicine-protecting-crews-station-reboost-aborted/",
+      "evidence": "NASA ISS dispatch for this day",
+      "snapshot": "iss202509",
+      "source": "https://www.nasa.gov/blogs/spacestation/2025/09/25/space-medicine-protecting-crews-station-reboost-aborted/",
+      "material_sha256": "c4b38ceb3403aefe2cb59dbf5d69079c3c5f2693409f3f5adb32f7bb616f6016"
+    },
+    "2025-summary-032": {
+      "published": "2025-09-24",
+      "group": "https://www.nasa.gov/blogs/spacestation/2025/09/24/cutting-edge-medical-studies-look-at-crew-fitness-and-vision/",
+      "evidence": "NASA ISS dispatch for this day",
+      "snapshot": "iss202509",
+      "source": "https://www.nasa.gov/blogs/spacestation/2025/09/24/cutting-edge-medical-studies-look-at-crew-fitness-and-vision/",
+      "material_sha256": "abc9602b8bb46582fab1c3b440c95579aba663154f152603aae6df113606f67b"
+    },
+    "2025-qa-033": {
+      "published": "2025-09-23",
+      "group": "https://www.nasa.gov/blogs/spacestation/2025/09/23/exercise-research-and-computer-upgrades-keep-crew-busy-on-tuesday/",
+      "evidence": "NASA ISS dispatch for this day",
+      "snapshot": "iss202509",
+      "source": "https://www.nasa.gov/blogs/spacestation/2025/09/23/exercise-research-and-computer-upgrades-keep-crew-busy-on-tuesday/",
+      "material_sha256": "8badc4bd5119a11c9f19f4e34c971a5d984b0d4baa7adc85716ff16a8098c427"
+    },
+    "2025-translation-034": {
+      "published": "2025-09-22",
+      "group": "https://www.nasa.gov/blogs/spacestation/2025/09/22/crew-studies-cardiac-health-and-unpacks-cygnus-progress-spacecraft/",
+      "evidence": "NASA ISS dispatch for this day",
+      "snapshot": "iss202509",
+      "source": "https://www.nasa.gov/blogs/spacestation/2025/09/22/crew-studies-cardiac-health-and-unpacks-cygnus-progress-spacecraft/",
+      "material_sha256": "0067f036708a10eb8ffddb97134b0b98ed46386b9b3ff21ff4bbcc2fa34faf74"
+    },
+    "2025-chat-035": {
+      "published": "2025-09-19",
+      "group": "https://www.nasa.gov/blogs/spacestation/2025/09/19/nasa-northrop-grumman-collaboration-ensures-resupply-mission-success/",
+      "evidence": "NASA ISS dispatch for this day",
+      "snapshot": "iss202509",
+      "source": "https://www.nasa.gov/blogs/spacestation/2025/09/19/nasa-northrop-grumman-collaboration-ensures-resupply-mission-success/",
+      "material_sha256": "8ba349d7a2b7f797fab24d15bff47917d42e76b114f03352b4a5fa106615222d"
+    },
+    "2025-instruction-036": {
+      "published": "2025-09-18",
+      "group": "https://www.nasa.gov/blogs/spacestation/2025/09/18/cygnus-xl-cargo-craft-installed-on-stations-unity-module/",
+      "evidence": "NASA ISS dispatch for this day",
+      "snapshot": "iss202509",
+      "source": "https://www.nasa.gov/blogs/spacestation/2025/09/18/cygnus-xl-cargo-craft-installed-on-stations-unity-module/",
+      "material_sha256": "511f5053cb012bb23c27cdbbf3f07fc67df92365e3088264b54a02013c37925a"
+    },
+    "2025-summary-037": {
+      "published": "2025-09-18",
+      "group": "https://www.nasa.gov/blogs/spacestation/2025/09/18/robotic-arm-maneuvering-cygnus-for-station-installation/",
+      "evidence": "NASA ISS dispatch for this day",
+      "snapshot": "iss202509",
+      "source": "https://www.nasa.gov/blogs/spacestation/2025/09/18/robotic-arm-maneuvering-cygnus-for-station-installation/",
+      "material_sha256": "81a9dd162e37aadd6258488cdfedc540dca0b47a7a707b09387f1ff2a990ad5b"
+    },
+    "2025-qa-038": {
+      "published": "2025-09-18",
+      "group": "https://www.nasa.gov/blogs/spacestation/2025/09/18/cygnus-xl-cargo-craft-captured-by-station-robotic-arm/",
+      "evidence": "NASA ISS dispatch for this day",
+      "snapshot": "iss202509p2",
+      "source": "https://www.nasa.gov/blogs/spacestation/2025/09/18/cygnus-xl-cargo-craft-captured-by-station-robotic-arm/",
+      "material_sha256": "c030600240bea66e9e31fa4d7803d910a80fd4048d14afa2ad7cff9048d78a2a"
+    },
+    "2025-translation-039": {
+      "published": "2025-09-16",
+      "group": "https://www.nasa.gov/blogs/spacestation/2025/09/16/station-crew-awaits-cygnus-cargo-mission/",
+      "evidence": "NASA ISS dispatch for this day",
+      "snapshot": "iss202509p2",
+      "source": "https://www.nasa.gov/blogs/spacestation/2025/09/16/station-crew-awaits-cygnus-cargo-mission/",
+      "material_sha256": "f6f49c38376465c4136ba266dd8e3835cc47fc757a7fe655d427ab759fde41a1"
+    },
+    "2025-chat-040": {
+      "published": "2025-09-15",
+      "group": "https://www.nasa.gov/blogs/spacestation/2025/09/15/crew-awaits-second-cargo-mission-in-less-than-a-week-keeps-up-biotech-research/",
+      "evidence": "NASA ISS dispatch for this day",
+      "snapshot": "iss202509p2",
+      "source": "https://www.nasa.gov/blogs/spacestation/2025/09/15/crew-awaits-second-cargo-mission-in-less-than-a-week-keeps-up-biotech-research/",
+      "material_sha256": "725dd3843cc2fae68f5f4f56eb8d4c51cc0ca329b19ccc03d3add4d053cce31e"
+    },
+    "2025-instruction-041": {
+      "published": "2025-09-14",
+      "group": "https://www.nasa.gov/blogs/spacestation/2025/09/14/solar-arrays-deploy-as-cygnus-xl-orbits-toward-station/",
+      "evidence": "NASA ISS dispatch for this day",
+      "snapshot": "iss202509p2",
+      "source": "https://www.nasa.gov/blogs/spacestation/2025/09/14/solar-arrays-deploy-as-cygnus-xl-orbits-toward-station/",
+      "material_sha256": "ca2688c096006dc3f0df092d14033d1ac49c551306e66a426198c7d46ba78aec"
+    },
+    "2025-summary-042": {
+      "published": "2025-09-14",
+      "group": "https://www.nasa.gov/blogs/spacestation/2025/09/14/cygnus-xl-cargo-craft-launches-on-falcon-9-rocket-to-station/",
+      "evidence": "NASA ISS dispatch for this day",
+      "snapshot": "iss202509p2",
+      "source": "https://www.nasa.gov/blogs/spacestation/2025/09/14/cygnus-xl-cargo-craft-launches-on-falcon-9-rocket-to-station/",
+      "material_sha256": "0e0ee1237dd72141c604f6793df5bfbc0a592f2bca00257fcb98bbcfc4b2e25e"
+    },
+    "2025-qa-043": {
+      "published": "2025-09-14",
+      "group": "https://www.nasa.gov/blogs/spacestation/2025/09/14/cygnus-xl-cargo-craft-counts-down-to-launch-on-nasa/",
+      "evidence": "NASA ISS dispatch for this day",
+      "snapshot": "iss202509p2",
+      "source": "https://www.nasa.gov/blogs/spacestation/2025/09/14/cygnus-xl-cargo-craft-counts-down-to-launch-on-nasa/",
+      "material_sha256": "a85834270026fcea3d6be1ed09e364cc7acfb512c9c92c49d45c1908782b4d66"
+    },
+    "2025-translation-044": {
+      "published": "2025-09-13",
+      "group": "https://www.nasa.gov/blogs/spacestation/2025/09/13/progress-93-cargo-craft-docks-to-station-resupplying-crew/",
+      "evidence": "NASA ISS dispatch for this day",
+      "snapshot": "iss202509p2",
+      "source": "https://www.nasa.gov/blogs/spacestation/2025/09/13/progress-93-cargo-craft-docks-to-station-resupplying-crew/",
+      "material_sha256": "48e25dd0becbcacc25307c48a5e8548b3fdb62bac4695c9df720f4b82ef84f26"
+    },
+    "2025-chat-045": {
+      "published": "2025-11-25",
+      "group": "https://www.nasa.gov/blogs/spacestation/2025/11/25/crew-works-wide-variety-of-research-and-awaits-new-arrivals/",
+      "evidence": "NASA ISS dispatch for this day",
+      "snapshot": "iss202511",
+      "source": "https://www.nasa.gov/blogs/spacestation/2025/11/25/crew-works-wide-variety-of-research-and-awaits-new-arrivals/",
+      "material_sha256": "5fb8146bfa59c67a31e0a7cbaabe7ef027e203cce2cc8036b90bbae0d9c4cfba"
+    },
+    "2025-instruction-046": {
+      "published": "2025-11-24",
+      "group": "https://www.nasa.gov/blogs/spacestation/2025/11/24/soyuz-rocket-rolls-out-as-cygnus-parks-away-from-station/",
+      "evidence": "NASA ISS dispatch for this day",
+      "snapshot": "iss202511",
+      "source": "https://www.nasa.gov/blogs/spacestation/2025/11/24/soyuz-rocket-rolls-out-as-cygnus-parks-away-from-station/",
+      "material_sha256": "f78ad5038ca7ca808b45ddc6c5c91993dbfbc64619729913b6adef3fb96524dd"
+    },
+    "2025-summary-047": {
+      "published": "2025-12-29",
+      "group": "https://www.nasa.gov/blogs/spacestation/2025/12/29/spacex-dragon-boosts-stations-orbit/",
+      "evidence": "NASA ISS dispatch for this day",
+      "snapshot": "iss202512",
+      "source": "https://www.nasa.gov/blogs/spacestation/2025/12/29/spacex-dragon-boosts-stations-orbit/",
+      "material_sha256": "e2fc670d7a648afbea6dd1fd5d9416f3ccd698fd851df58438cebff1c90b05f4"
+    },
+    "2025-qa-048": {
+      "published": "2025-12-19",
+      "group": "https://www.nasa.gov/blogs/spacestation/2025/12/19/brain-research-heart-health-wrap-up-work-week-aboard-station/",
+      "evidence": "NASA ISS dispatch for this day",
+      "snapshot": "iss202512",
+      "source": "https://www.nasa.gov/blogs/spacestation/2025/12/19/brain-research-heart-health-wrap-up-work-week-aboard-station/",
+      "material_sha256": "36e4bfbe49001b80edcdf16e288e79d5c414f69dbf9c80587761c7aec340e83b"
+    },
+    "2025-translation-049": {
+      "published": "2025-12-18",
+      "group": "https://www.nasa.gov/blogs/spacestation/2025/12/18/expedition-74-advancing-space-health-and-ai-research-on-station/",
+      "evidence": "NASA ISS dispatch for this day",
+      "snapshot": "iss202512",
+      "source": "https://www.nasa.gov/blogs/spacestation/2025/12/18/expedition-74-advancing-space-health-and-ai-research-on-station/",
+      "material_sha256": "80850a7a7045899176e1573fa0006c2fbbaa0d6920c2e9a2ff8b89caa570aba0"
+    },
+    "2025-json-050": {
+      "published": "2025-12-30",
+      "group": "us7000rlha",
+      "evidence": "USGS earthquake origin time in UTC, earliest possible event evidence",
+      "snapshot": "usgs",
+      "source": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000rlha",
+      "material_sha256": "3224ebd647ecc010e6c66743cbef162c4b74a32d4059c9a2e9cfa955afa88061"
+    },
+    "2025-math-051": {
+      "published": "2025-12-25",
+      "group": "us7000rkqm",
+      "evidence": "USGS earthquake origin time in UTC, earliest possible event evidence",
+      "snapshot": "usgs",
+      "source": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000rkqm",
+      "material_sha256": "e90abf80e9ca783dd3f9662c05cd14e628d06b27860d70cc3de9661c983b3d91"
+    },
+    "2025-python-052": {
+      "published": "2025-12-21",
+      "group": "us6000rwcs",
+      "evidence": "USGS earthquake origin time in UTC, earliest possible event evidence",
+      "snapshot": "usgs",
+      "source": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000rwcs",
+      "material_sha256": "f82eb2a04214f86e8cbc811c3d5d823351998957919ce19f71a209e098e70e1c"
+    },
+    "2025-json-053": {
+      "published": "2025-12-18",
+      "group": "us6000rvmn",
+      "evidence": "USGS earthquake origin time in UTC, earliest possible event evidence",
+      "snapshot": "usgs",
+      "source": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000rvmn",
+      "material_sha256": "cbaab1fbf68bb32627bea3dbdfc24fa58934d7d658819b4c436e30bf3d434197"
+    },
+    "2025-math-054": {
+      "published": "2025-12-08",
+      "group": "us6000rtgd",
+      "evidence": "USGS earthquake origin time in UTC, earliest possible event evidence",
+      "snapshot": "usgs",
+      "source": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000rtgd",
+      "material_sha256": "2f3d5abb9528f9731df40136827b0dcfaa2aa789f6907965dbc80470b4be7ecf"
+    },
+    "2025-python-055": {
+      "published": "2025-12-08",
+      "group": "us6000rtie",
+      "evidence": "USGS earthquake origin time in UTC, earliest possible event evidence",
+      "snapshot": "usgs",
+      "source": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000rtie",
+      "material_sha256": "da0549e73db788228e4e453aa79ea7248835bf0ec6971d3773ec272c7ea6eb6b"
+    },
+    "2025-json-056": {
+      "published": "2025-12-08",
+      "group": "us6000rt9w",
+      "evidence": "USGS earthquake origin time in UTC, earliest possible event evidence",
+      "snapshot": "usgs",
+      "source": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000rt9w",
+      "material_sha256": "14e9c2abebdd0d193b119651d5e05174e9b4898b23e19bcaab7b71db58d7b622"
+    },
+    "2025-math-057": {
+      "published": "2025-12-07",
+      "group": "us6000rt68",
+      "evidence": "USGS earthquake origin time in UTC, earliest possible event evidence",
+      "snapshot": "usgs",
+      "source": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000rt68",
+      "material_sha256": "6872317ce7e8692152cedea3d3d14f2e37f4cecacb79b83775caa68da0c2924f"
+    },
+    "2025-python-058": {
+      "published": "2025-11-28",
+      "group": "us7000rehl",
+      "evidence": "USGS earthquake origin time in UTC, earliest possible event evidence",
+      "snapshot": "usgs",
+      "source": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000rehl",
+      "material_sha256": "52b4a867eb5d17a611fd352004efc026975341936fbdb5c2f8294e0d15275748"
+    },
+    "2025-json-059": {
+      "published": "2025-11-23",
+      "group": "us6000rpxa",
+      "evidence": "USGS earthquake origin time in UTC, earliest possible event evidence",
+      "snapshot": "usgs",
+      "source": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000rpxa",
+      "material_sha256": "a8a31634b8bbc8562f945b36424d831368d628d0e96a3e62918eada01eab5b44"
+    },
+    "2025-math-060": {
+      "published": "2025-11-14",
+      "group": "us6000rnd3",
+      "evidence": "USGS earthquake origin time in UTC, earliest possible event evidence",
+      "snapshot": "usgs",
+      "source": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000rnd3",
+      "material_sha256": "999531b60e6c95199adc1c3c3d494fefc13fdf2d1b5ea087741ac870aae422d7"
+    },
+    "2025-python-061": {
+      "published": "2025-11-09",
+      "group": "us6000rmge",
+      "evidence": "USGS earthquake origin time in UTC, earliest possible event evidence",
+      "snapshot": "usgs",
+      "source": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000rmge",
+      "material_sha256": "f08a686694eb7aad002825035b78bce982ec495d3c41ee21dd1d9ab1aace8647"
+    },
+    "2025-json-062": {
+      "published": "2025-11-09",
+      "group": "us6000rmee",
+      "evidence": "USGS earthquake origin time in UTC, earliest possible event evidence",
+      "snapshot": "usgs",
+      "source": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000rmee",
+      "material_sha256": "cd9404828b8d3cb33df0f593a50c1d298d62b3fdbeb49ddce995708338b8ddc1"
+    },
+    "2025-math-063": {
+      "published": "2025-11-04",
+      "group": "us6000rlji",
+      "evidence": "USGS earthquake origin time in UTC, earliest possible event evidence",
+      "snapshot": "usgs",
+      "source": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000rlji",
+      "material_sha256": "9b68e90b80bd5cf62c8686d7fa83ab555015eadf97f419ec23ad81bf456b7339"
+    },
+    "2025-python-064": {
+      "published": "2025-11-04",
+      "group": "us6000rlbm",
+      "evidence": "USGS earthquake origin time in UTC, earliest possible event evidence",
+      "snapshot": "usgs",
+      "source": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000rlbm",
+      "material_sha256": "efdfae2c9f9d2035993938ccab1438ece116a647e106449578902a1c488f085d"
+    },
+    "2025-json-065": {
+      "published": "2025-11-03",
+      "group": "us6000rl55",
+      "evidence": "USGS earthquake origin time in UTC, earliest possible event evidence",
+      "snapshot": "usgs",
+      "source": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000rl55",
+      "material_sha256": "5989e7ca4113b940b097cb89da7377c74b9efc2c674cfcf30e0a3054c653b380"
+    },
+    "2025-math-066": {
+      "published": "2025-10-13",
+      "group": "us6000rgst",
+      "evidence": "USGS earthquake origin time in UTC, earliest possible event evidence",
+      "snapshot": "usgs",
+      "source": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000rgst",
+      "material_sha256": "d1f5fb65d89ac4615e441f5560fc36579d82df135c7fc684d0e8e05f11e17687"
+    },
+    "2025-python-067": {
+      "published": "2025-10-27",
+      "group": "us6000rjq8",
+      "evidence": "USGS earthquake origin time in UTC, earliest possible event evidence",
+      "snapshot": "usgs",
+      "source": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000rjq8",
+      "material_sha256": "524e2c9c0f81c3c5d89f067489d1b6c0d476a5fa13cb29a999867e2dc973b5bf"
+    },
+    "2025-json-068": {
+      "published": "2025-10-23",
+      "group": "us6000risn",
+      "evidence": "USGS earthquake origin time in UTC, earliest possible event evidence",
+      "snapshot": "usgs",
+      "source": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000risn",
+      "material_sha256": "17a0f4c39ef84de7ee98fb5e6ff510d8a57c66e3416a76645c2120e659da8c5e"
+    },
+    "2025-math-069": {
+      "published": "2025-10-10",
+      "group": "us6000rgf4",
+      "evidence": "USGS earthquake origin time in UTC, earliest possible event evidence",
+      "snapshot": "usgs",
+      "source": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000rgf4",
+      "material_sha256": "4528f9bb8d62f0a878f0c02ff52143c33811f268c67fbc6b0e6384c7830ba932"
+    },
+    "2025-python-070": {
+      "published": "2025-10-13",
+      "group": "us6000rgul",
+      "evidence": "USGS earthquake origin time in UTC, earliest possible event evidence",
+      "snapshot": "usgs",
+      "source": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000rgul",
+      "material_sha256": "7d738de575c911bb368e8d1b2ac1ee712acd5a9af55b6237f3f039b229f5b89f"
+    },
+    "2025-json-071": {
+      "published": "2025-10-11",
+      "group": "us6000rgk9",
+      "evidence": "USGS earthquake origin time in UTC, earliest possible event evidence",
+      "snapshot": "usgs",
+      "source": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000rgk9",
+      "material_sha256": "9452f240924f4afa65beccfaaace47f89122d2710089daa0bafe1eddce605a6c"
+    },
+    "2025-math-072": {
+      "published": "2025-09-18",
+      "group": "us7000qx3d",
+      "evidence": "USGS earthquake origin time in UTC, earliest possible event evidence",
+      "snapshot": "usgs",
+      "source": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000qx3d",
+      "material_sha256": "bdf07c2b863df1ad403b6d797b894c8016d790c53119b80cf116e0e522f38c95"
+    },
+    "2025-python-073": {
+      "published": "2025-10-10",
+      "group": "us6000rfyw",
+      "evidence": "USGS earthquake origin time in UTC, earliest possible event evidence",
+      "snapshot": "usgs",
+      "source": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000rfyw",
+      "material_sha256": "26d95ab8d9578a3219e52a9826fd3a9cb71fdaa7d1fcc99abb8af12fd58545c1"
+    },
+    "2025-json-074": {
+      "published": "2025-10-09",
+      "group": "us6000rfs1",
+      "evidence": "USGS earthquake origin time in UTC, earliest possible event evidence",
+      "snapshot": "usgs",
+      "source": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000rfs1",
+      "material_sha256": "c540db3a7f048219477accb6a2e67e0b06e08b4a8713f40195968bad82207e96"
+    },
+    "2025-math-075": {
+      "published": "2025-10-04",
+      "group": "us6000resn",
+      "evidence": "USGS earthquake origin time in UTC, earliest possible event evidence",
+      "snapshot": "usgs",
+      "source": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000resn",
+      "material_sha256": "f9497b1758d036a2876917da8fe52c01d852ef0d00bdac342deb44391032c869"
+    },
+    "2025-python-076": {
+      "published": "2025-09-30",
+      "group": "us6000rdta",
+      "evidence": "USGS earthquake origin time in UTC, earliest possible event evidence",
+      "snapshot": "usgs",
+      "source": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000rdta",
+      "material_sha256": "a200743d6a7ace8916b14a350d0b042465ce36994411b88d152016170bb6bab8"
+    },
+    "2025-json-077": {
+      "published": "2025-09-26",
+      "group": "us6000rd1w",
+      "evidence": "USGS earthquake origin time in UTC, earliest possible event evidence",
+      "snapshot": "usgs",
+      "source": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000rd1w",
+      "material_sha256": "a643b8174d6c723e142a820cadfb99117b68070c23d64578111f094a2281a15c"
+    },
+    "2025-math-078": {
+      "published": "2025-08-29",
+      "group": "us7000qrw3",
+      "evidence": "USGS earthquake origin time in UTC, earliest possible event evidence",
+      "snapshot": "usgs",
+      "source": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000qrw3",
+      "material_sha256": "7203ae3a45144f60746ba0ef961fce826ddb11107fb30734a8c9aa4a209f0991"
+    },
+    "2025-python-079": {
+      "published": "2025-09-19",
+      "group": "us6000rge8",
+      "evidence": "USGS earthquake origin time in UTC, earliest possible event evidence",
+      "snapshot": "usgs",
+      "source": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000rge8",
+      "material_sha256": "38bd226fc3b9d13e7c8715f27a0d01a6ea704b2a4080e63c6ff005216f836b95"
+    },
+    "2025-finance_en-080": {
+      "published": "2025-06-05",
+      "group": "treasury2025-06-02",
+      "evidence": "Official daily observations ending on this date, starting 2025-06-02",
+      "snapshot": "treasury",
+      "source": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2025",
+      "material_sha256": "12308adeddcbef6cdc3806b383f4a738207788f2cb9c2ac60c28e5b844c990c3"
+    },
+    "2025-finance_en-081": {
+      "published": "2025-06-12",
+      "group": "treasury2025-06-09",
+      "evidence": "Official daily observations ending on this date, starting 2025-06-09",
+      "snapshot": "treasury",
+      "source": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2025",
+      "material_sha256": "8e8e0545ee3f5895f4fd079f8ba628aa40dc250e51bc3272c1dd55be23817d29"
+    },
+    "2025-finance_en-082": {
+      "published": "2025-06-20",
+      "group": "treasury2025-06-16",
+      "evidence": "Official daily observations ending on this date, starting 2025-06-16",
+      "snapshot": "treasury",
+      "source": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2025",
+      "material_sha256": "525a1f62cfb5a575d028cc24a3b70f99d956e9eff1f1c9d4ec5208731c0eea33"
+    },
+    "2025-finance_en-083": {
+      "published": "2025-06-27",
+      "group": "treasury2025-06-24",
+      "evidence": "Official daily observations ending on this date, starting 2025-06-24",
+      "snapshot": "treasury",
+      "source": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2025",
+      "material_sha256": "59fd729c9e5632b9b563052ea89591d946557df8c22ed8831fe24308ff7ccf3e"
+    },
+    "2025-finance_en-084": {
+      "published": "2025-07-07",
+      "group": "treasury2025-07-01",
+      "evidence": "Official daily observations ending on this date, starting 2025-07-01",
+      "snapshot": "treasury",
+      "source": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2025",
+      "material_sha256": "a5231867fda0b336481502335a896a5232e3d0810f087602430f7afb9e91a05e"
+    },
+    "2025-finance_en-085": {
+      "published": "2025-07-14",
+      "group": "treasury2025-07-09",
+      "evidence": "Official daily observations ending on this date, starting 2025-07-09",
+      "snapshot": "treasury",
+      "source": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2025",
+      "material_sha256": "9a9d75238399f7630c0ca61b6133484b30e90115a447074f9603f88561dd8998"
+    },
+    "2025-finance_en-086": {
+      "published": "2025-07-21",
+      "group": "treasury2025-07-16",
+      "evidence": "Official daily observations ending on this date, starting 2025-07-16",
+      "snapshot": "treasury",
+      "source": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2025",
+      "material_sha256": "1370038ac50610928f7377e93ab6a46cf127a944adc9a9e085bea0285fd732d8"
+    },
+    "2025-finance_en-087": {
+      "published": "2025-07-28",
+      "group": "treasury2025-07-23",
+      "evidence": "Official daily observations ending on this date, starting 2025-07-23",
+      "snapshot": "treasury",
+      "source": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2025",
+      "material_sha256": "403c216cc167261f5cd7466d0b250acdffc9afa00ae40043e781e01a472aaed2"
+    },
+    "2025-finance_en-088": {
+      "published": "2025-08-04",
+      "group": "treasury2025-07-30",
+      "evidence": "Official daily observations ending on this date, starting 2025-07-30",
+      "snapshot": "treasury",
+      "source": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2025",
+      "material_sha256": "b8d4d9bbf05bf9c34b0b8fe19e280f6717d86b115fcd2df67f02fc47aa2c34ef"
+    },
+    "2025-finance_en-089": {
+      "published": "2025-08-11",
+      "group": "treasury2025-08-06",
+      "evidence": "Official daily observations ending on this date, starting 2025-08-06",
+      "snapshot": "treasury",
+      "source": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2025",
+      "material_sha256": "9d28bfc92f4a5d6c82cff09ab656d2d152111053f1bc9eac0361af7e3389a9d1"
+    },
+    "2025-finance_pt-090": {
+      "published": "2025-06-05",
+      "group": "ptax2025-06-02",
+      "evidence": "Official daily observations ending on this date, starting 2025-06-02",
+      "snapshot": "ptax",
+      "source": "https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/CotacaoDolarPeriodo(dataInicial=@dataInicial,dataFinalCotacao=@dataFinalCotacao)?@dataInicial='06-01-2025'&@dataFinalCotacao='12-31-2025'&$format=json",
+      "material_sha256": "404d6602c0b7a08dce464911db0b77297002ed7489603229eb892538147503a5"
+    },
+    "2025-finance_pt-091": {
+      "published": "2025-06-12",
+      "group": "ptax2025-06-09",
+      "evidence": "Official daily observations ending on this date, starting 2025-06-09",
+      "snapshot": "ptax",
+      "source": "https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/CotacaoDolarPeriodo(dataInicial=@dataInicial,dataFinalCotacao=@dataFinalCotacao)?@dataInicial='06-01-2025'&@dataFinalCotacao='12-31-2025'&$format=json",
+      "material_sha256": "9c0d64c6a301c3c1b131f6e238e3565e558d5ac7099dcedcd555e28a81268e05"
+    },
+    "2025-finance_pt-092": {
+      "published": "2025-06-20",
+      "group": "ptax2025-06-16",
+      "evidence": "Official daily observations ending on this date, starting 2025-06-16",
+      "snapshot": "ptax",
+      "source": "https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/CotacaoDolarPeriodo(dataInicial=@dataInicial,dataFinalCotacao=@dataFinalCotacao)?@dataInicial='06-01-2025'&@dataFinalCotacao='12-31-2025'&$format=json",
+      "material_sha256": "3826448c7c3a5dbc68567271452cf4a87bf7bfb2c6711c6698bca66b1d947854"
+    },
+    "2025-finance_pt-093": {
+      "published": "2025-06-27",
+      "group": "ptax2025-06-24",
+      "evidence": "Official daily observations ending on this date, starting 2025-06-24",
+      "snapshot": "ptax",
+      "source": "https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/CotacaoDolarPeriodo(dataInicial=@dataInicial,dataFinalCotacao=@dataFinalCotacao)?@dataInicial='06-01-2025'&@dataFinalCotacao='12-31-2025'&$format=json",
+      "material_sha256": "b255c889ecd8d574150e49e0f53b58d690bb0fa3f4be24fe3cefb872ade22919"
+    },
+    "2025-finance_pt-094": {
+      "published": "2025-07-04",
+      "group": "ptax2025-07-01",
+      "evidence": "Official daily observations ending on this date, starting 2025-07-01",
+      "snapshot": "ptax",
+      "source": "https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/CotacaoDolarPeriodo(dataInicial=@dataInicial,dataFinalCotacao=@dataFinalCotacao)?@dataInicial='06-01-2025'&@dataFinalCotacao='12-31-2025'&$format=json",
+      "material_sha256": "c7849c449f9b30c1cc094f6ffe46b7a73fb5e6d1af61a271617a6c8c08b5a81a"
+    },
+    "2025-finance_pt-095": {
+      "published": "2025-07-11",
+      "group": "ptax2025-07-08",
+      "evidence": "Official daily observations ending on this date, starting 2025-07-08",
+      "snapshot": "ptax",
+      "source": "https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/CotacaoDolarPeriodo(dataInicial=@dataInicial,dataFinalCotacao=@dataFinalCotacao)?@dataInicial='06-01-2025'&@dataFinalCotacao='12-31-2025'&$format=json",
+      "material_sha256": "05aa2bc6fedc6364057d735f884237177b84a29d46bfea0992fb8d201c2c978f"
+    },
+    "2025-finance_pt-096": {
+      "published": "2025-07-18",
+      "group": "ptax2025-07-15",
+      "evidence": "Official daily observations ending on this date, starting 2025-07-15",
+      "snapshot": "ptax",
+      "source": "https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/CotacaoDolarPeriodo(dataInicial=@dataInicial,dataFinalCotacao=@dataFinalCotacao)?@dataInicial='06-01-2025'&@dataFinalCotacao='12-31-2025'&$format=json",
+      "material_sha256": "52ff96db36253d48304275ae0f3051e5d2e2392921eaef8c713b9ec66b24c17d"
+    },
+    "2025-finance_pt-097": {
+      "published": "2025-07-25",
+      "group": "ptax2025-07-22",
+      "evidence": "Official daily observations ending on this date, starting 2025-07-22",
+      "snapshot": "ptax",
+      "source": "https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/CotacaoDolarPeriodo(dataInicial=@dataInicial,dataFinalCotacao=@dataFinalCotacao)?@dataInicial='06-01-2025'&@dataFinalCotacao='12-31-2025'&$format=json",
+      "material_sha256": "d666824710eb59767a815a7c8cdfb9a1d2de32f99cf490df2755ccfce159897a"
+    },
+    "2025-finance_pt-098": {
+      "published": "2025-08-01",
+      "group": "ptax2025-07-29",
+      "evidence": "Official daily observations ending on this date, starting 2025-07-29",
+      "snapshot": "ptax",
+      "source": "https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/CotacaoDolarPeriodo(dataInicial=@dataInicial,dataFinalCotacao=@dataFinalCotacao)?@dataInicial='06-01-2025'&@dataFinalCotacao='12-31-2025'&$format=json",
+      "material_sha256": "45ea7a71c89ed1f99ece007eaa63e23bd0c05fefec51538175f0ef934128a334"
+    },
+    "2025-finance_pt-099": {
+      "published": "2025-08-08",
+      "group": "ptax2025-08-05",
+      "evidence": "Official daily observations ending on this date, starting 2025-08-05",
+      "snapshot": "ptax",
+      "source": "https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/CotacaoDolarPeriodo(dataInicial=@dataInicial,dataFinalCotacao=@dataFinalCotacao)?@dataInicial='06-01-2025'&@dataFinalCotacao='12-31-2025'&$format=json",
+      "material_sha256": "6150a1b08f8c1dc9d0da0d6afd821dfe15b239ae8b97a739cc9c8bb93af58845"
+    },
+    "2025-law_en-100": {
+      "published": "2025-06-30",
+      "group": "SCOTUS 24-809",
+      "evidence": "US Supreme Court dated disposition on slip opinion index",
+      "snapshot": "sc24",
+      "source": "https://www.supremecourt.gov/opinions/24pdf/606us2r67_8nka.pdf",
+      "material_sha256": "de70dcee1043ac55c20f183ef9ab5b32c0c771d25bd9e02e715db2fe9aa29e92"
+    },
+    "2025-law_en-101": {
+      "published": "2025-06-27",
+      "group": "SCOTUS 24A884",
+      "evidence": "US Supreme Court dated disposition on slip opinion index",
+      "snapshot": "sc24",
+      "source": "https://www.supremecourt.gov/opinions/24pdf/606us2r66_j426.pdf",
+      "material_sha256": "ffb150ef82f168c21dea64825d65c56eba92490b55289ec37ce38814c4bee54d"
+    },
+    "2025-law_en-102": {
+      "published": "2025-06-27",
+      "group": "SCOTUS 24-316",
+      "evidence": "US Supreme Court dated disposition on slip opinion index",
+      "snapshot": "sc24",
+      "source": "https://www.supremecourt.gov/opinions/24pdf/606us2r65_3314.pdf",
+      "material_sha256": "dfe0c618cd52c9aa5198409dc5b39545585898212612d98b74cf4c4c7a72ad14"
+    },
+    "2025-law_en-103": {
+      "published": "2025-06-27",
+      "group": "SCOTUS 24-354",
+      "evidence": "US Supreme Court dated disposition on slip opinion index",
+      "snapshot": "sc24",
+      "source": "https://www.supremecourt.gov/opinions/24pdf/606us2r64_8nj9.pdf",
+      "material_sha256": "4614e36b02c494251928ca13e7091fa56e8c035e1f88a144044b958fbcbcbc98"
+    },
+    "2025-law_en-104": {
+      "published": "2025-06-27",
+      "group": "SCOTUS 24-297",
+      "evidence": "US Supreme Court dated disposition on slip opinion index",
+      "snapshot": "sc24",
+      "source": "https://www.supremecourt.gov/opinions/24pdf/606us2r63_n648.pdf",
+      "material_sha256": "00a454b81293e39d6f6c7d75e5aacc57adbc5e448f1f7a30b522af264f5ac8de"
+    },
+    "2025-law_en-105": {
+      "published": "2025-06-27",
+      "group": "SCOTUS 23-1122",
+      "evidence": "US Supreme Court dated disposition on slip opinion index",
+      "snapshot": "sc24",
+      "source": "https://www.supremecourt.gov/opinions/24pdf/606us2r62_986b.pdf",
+      "material_sha256": "8cff723182943865f7f6b3a15831d95fff657d921f9cfa8277cc8b215a7a56a5"
+    },
+    "2025-law_en-106": {
+      "published": "2025-06-26",
+      "group": "SCOTUS 23-1002",
+      "evidence": "US Supreme Court dated disposition on slip opinion index",
+      "snapshot": "sc24",
+      "source": "https://www.supremecourt.gov/opinions/24pdf/606us1r61_2dp3.pdf",
+      "material_sha256": "abc2e86c1db004cb253ae1d3a87a4bdc5d85fdedac7daa85af76f6efc0de75c3"
+    },
+    "2025-law_en-107": {
+      "published": "2025-06-26",
+      "group": "SCOTUS 23-1275",
+      "evidence": "US Supreme Court dated disposition on slip opinion index",
+      "snapshot": "sc24",
+      "source": "https://www.supremecourt.gov/opinions/24pdf/606us1r60_h3ci.pdf",
+      "material_sha256": "1a6bdb955d187b826c5a9209ae408913f0f2f44081aef1ace54a7ff872da54f1"
+    },
+    "2025-law_en-108": {
+      "published": "2025-06-26",
+      "group": "SCOTUS 23-7809",
+      "evidence": "US Supreme Court dated disposition on slip opinion index",
+      "snapshot": "sc24",
+      "source": "https://www.supremecourt.gov/opinions/24pdf/606us1r59_g31h.pdf",
+      "material_sha256": "4ee1d9302f83c131e0232cb52ec393f55855bc808dbc49b9204833d836b9efca"
+    },
+    "2025-law_en-109": {
+      "published": "2025-06-26",
+      "group": "SCOTUS 23-1270",
+      "evidence": "US Supreme Court dated disposition on slip opinion index",
+      "snapshot": "sc24",
+      "source": "https://www.supremecourt.gov/opinions/24pdf/606us1r58_5h25.pdf",
+      "material_sha256": "fbddfcb4d2a427cbde81da9282a4bef65f1afc5f2464257193faacd3c8b889ce"
+    },
+    "2025-law_pt-110": {
+      "published": "2025-09-01",
+      "group": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2555141",
+      "evidence": "Câmara dos Deputados dataApresentacao of this specific filing",
+      "snapshot": "br2025",
+      "source": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2555141",
+      "material_sha256": "1ca5b2632817e308988337072e465775b772b9b8079201555cb2f4b83a5ba080"
+    },
+    "2025-law_pt-111": {
+      "published": "2025-09-01",
+      "group": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2555218",
+      "evidence": "Câmara dos Deputados dataApresentacao of this specific filing",
+      "snapshot": "br2025",
+      "source": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2555218",
+      "material_sha256": "e0ac1d42c320912f342d0df261488ccd97234102dbe9d18d55f9d643f4b5def8"
+    },
+    "2025-law_pt-112": {
+      "published": "2025-09-01",
+      "group": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2555219",
+      "evidence": "Câmara dos Deputados dataApresentacao of this specific filing",
+      "snapshot": "br2025",
+      "source": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2555219",
+      "material_sha256": "c677898af2e8fae5a047b25015f8c8dfc44bad83d271b477d9857f45f5c269da"
+    },
+    "2025-law_pt-113": {
+      "published": "2025-09-01",
+      "group": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2555233",
+      "evidence": "Câmara dos Deputados dataApresentacao of this specific filing",
+      "snapshot": "br2025",
+      "source": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2555233",
+      "material_sha256": "8ce86448e120f3a9cda4e816a1ddf447fdbc59581142d35b015c555f26a5d581"
+    },
+    "2025-law_pt-114": {
+      "published": "2025-09-01",
+      "group": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2555254",
+      "evidence": "Câmara dos Deputados dataApresentacao of this specific filing",
+      "snapshot": "br2025",
+      "source": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2555254",
+      "material_sha256": "6e3cff3fdb5863fb243c77002f66a18f8fc9b8c4129b2a56c71841f1b3901a93"
+    },
+    "2025-law_pt-115": {
+      "published": "2025-09-01",
+      "group": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2555255",
+      "evidence": "Câmara dos Deputados dataApresentacao of this specific filing",
+      "snapshot": "br2025",
+      "source": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2555255",
+      "material_sha256": "9d8a146a7ad3184300427bc0ca2b968d74e18cce50ab7c94812d26e39592b89d"
+    },
+    "2025-law_pt-116": {
+      "published": "2025-09-01",
+      "group": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2555271",
+      "evidence": "Câmara dos Deputados dataApresentacao of this specific filing",
+      "snapshot": "br2025",
+      "source": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2555271",
+      "material_sha256": "11d09e4afe6c7779accf13ae57aaef154b739cee2164965f66e4721a960ff5b7"
+    },
+    "2025-law_pt-117": {
+      "published": "2025-09-01",
+      "group": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2555272",
+      "evidence": "Câmara dos Deputados dataApresentacao of this specific filing",
+      "snapshot": "br2025",
+      "source": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2555272",
+      "material_sha256": "f9ec0beda940933cc390d11f452ad4b765fed0f60901fd90874c8f8ec867b525"
+    },
+    "2025-law_pt-118": {
+      "published": "2025-09-01",
+      "group": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2555310",
+      "evidence": "Câmara dos Deputados dataApresentacao of this specific filing",
+      "snapshot": "br2025",
+      "source": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2555310",
+      "material_sha256": "a4172de917f95c3684bb9bc47eab06c90ec5621bb107571bbb63f90e3caf23b9"
+    },
+    "2025-law_pt-119": {
+      "published": "2025-09-01",
+      "group": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2555350",
+      "evidence": "Câmara dos Deputados dataApresentacao of this specific filing",
+      "snapshot": "br2025",
+      "source": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2555350",
+      "material_sha256": "fcf79d0cff968f72df00558d93747606c9f79a1fc5a32c2786c4b3dda2fc68a2"
+    },
+    "2026-chat-000": {
+      "published": "2026-06-30",
+      "group": "https://www.nasa.gov/blogs/spacestation/2026/06/30/astronauts-repair-canadarm2-robotic-arm-and-complete-spacewalk/",
+      "evidence": "NASA ISS dispatch for this day",
+      "snapshot": "iss202606",
+      "source": "https://www.nasa.gov/blogs/spacestation/2026/06/30/astronauts-repair-canadarm2-robotic-arm-and-complete-spacewalk/",
+      "material_sha256": "9b946d7fba5ebc47ab36b23a95c745203d10c9691aa17a9750a1e40c2e6bfd28"
+    },
+    "2026-instruction-001": {
+      "published": "2026-06-30",
+      "group": "https://www.nasa.gov/blogs/spacestation/2026/06/30/spacewalkers-continuing-canadarm2-robotic-arm-repairs/",
+      "evidence": "NASA ISS dispatch for this day",
+      "snapshot": "iss202606",
+      "source": "https://www.nasa.gov/blogs/spacestation/2026/06/30/spacewalkers-continuing-canadarm2-robotic-arm-repairs/",
+      "material_sha256": "3f416c2ffe017a4a5343fad72912c5ee431bd78b4b2df6c3a1bbf92cdfec26fc"
+    },
+    "2026-summary-002": {
+      "published": "2026-06-30",
+      "group": "https://www.nasa.gov/blogs/spacestation/2026/06/30/astronauts-begin-spacewalk-to-repair-canadarm2-robotic-arm/",
+      "evidence": "NASA ISS dispatch for this day",
+      "snapshot": "iss202606",
+      "source": "https://www.nasa.gov/blogs/spacestation/2026/06/30/astronauts-begin-spacewalk-to-repair-canadarm2-robotic-arm/",
+      "material_sha256": "80e776996686a8227e2122477ebda2a599ed067be8c96b034e07f61dfb26b9b3"
+    },
+    "2026-qa-003": {
+      "published": "2026-06-29",
+      "group": "https://www.nasa.gov/blogs/spacestation/2026/06/29/astronauts-ready-for-tuesday-spacewalk-to-repair-canadarm2-robotic-arm/",
+      "evidence": "NASA ISS dispatch for this day",
+      "snapshot": "iss202606",
+      "source": "https://www.nasa.gov/blogs/spacestation/2026/06/29/astronauts-ready-for-tuesday-spacewalk-to-repair-canadarm2-robotic-arm/",
+      "material_sha256": "2a42b6b0863468514429148d84b20faf11f73f8e8fab077eb35519a369629a9c"
+    },
+    "2026-translation-004": {
+      "published": "2026-06-25",
+      "group": "https://www.nasa.gov/blogs/spacestation/2026/06/25/crew-works-eye-exams-dna-sequencing-and-spacesuit-preps/",
+      "evidence": "NASA ISS dispatch for this day",
+      "snapshot": "iss202606",
+      "source": "https://www.nasa.gov/blogs/spacestation/2026/06/25/crew-works-eye-exams-dna-sequencing-and-spacesuit-preps/",
+      "material_sha256": "e0670164cc30e5f9412c08233646aeee9ba1e6cc97f11c5a40f618384bc89849"
+    },
+    "2026-chat-005": {
+      "published": "2026-06-24",
+      "group": "https://www.nasa.gov/blogs/spacestation/2026/06/24/spacewalk-preps-and-human-research-fill-the-expedition-74-schedule/",
+      "evidence": "NASA ISS dispatch for this day",
+      "snapshot": "iss202606",
+      "source": "https://www.nasa.gov/blogs/spacestation/2026/06/24/spacewalk-preps-and-human-research-fill-the-expedition-74-schedule/",
+      "material_sha256": "b17d0137bfb600b6465708a594eb133f4af7721d5b4a55fc7a648dae697b6ce8"
+    },
+    "2026-instruction-006": {
+      "published": "2026-06-23",
+      "group": "https://www.nasa.gov/blogs/spacestation/2026/06/23/nasa-announces-spacewalkers-for-robotic-arm-repair-work/",
+      "evidence": "NASA ISS dispatch for this day",
+      "snapshot": "iss202606",
+      "source": "https://www.nasa.gov/blogs/spacestation/2026/06/23/nasa-announces-spacewalkers-for-robotic-arm-repair-work/",
+      "material_sha256": "0485bb4e181b1d9f2d7024fbad21db724285c072dfb01258875f92266c7fce46"
+    },
+    "2026-summary-007": {
+      "published": "2026-06-22",
+      "group": "https://www.nasa.gov/blogs/spacestation/2026/06/22/crew-starts-week-with-bioengineering-space-manufacturing-and-spacewalk-preps/",
+      "evidence": "NASA ISS dispatch for this day",
+      "snapshot": "iss202606",
+      "source": "https://www.nasa.gov/blogs/spacestation/2026/06/22/crew-starts-week-with-bioengineering-space-manufacturing-and-spacewalk-preps/",
+      "material_sha256": "7485a1adc472058fc34ecdf64bb6f10081a1ff9613e9ce4b08808157c704927a"
+    },
+    "2026-qa-008": {
+      "published": "2026-07-29",
+      "group": "https://www.nasa.gov/blogs/spacestation/2026/07/29/crew-conducts-futuristic-workouts-advanced-eye-exams-during-spacewalk-preps/",
+      "evidence": "NASA ISS dispatch for this day",
+      "snapshot": "iss202607",
+      "source": "https://www.nasa.gov/blogs/spacestation/2026/07/29/crew-conducts-futuristic-workouts-advanced-eye-exams-during-spacewalk-preps/",
+      "material_sha256": "5298759a1dcb467ddf7fc03528cf9348bf286066b3a984a8f6099c775e956913"
+    },
+    "2026-translation-009": {
+      "published": "2026-07-28",
+      "group": "https://www.nasa.gov/blogs/spacestation/2026/07/28/commander-jessica-meir-and-crew-check-spacesuits-prep-for-spacewalks/",
+      "evidence": "NASA ISS dispatch for this day",
+      "snapshot": "iss202607",
+      "source": "https://www.nasa.gov/blogs/spacestation/2026/07/28/commander-jessica-meir-and-crew-check-spacesuits-prep-for-spacewalks/",
+      "material_sha256": "6e27a124c8901978ac58cfc0eaebadcfbed227f88743aa2e69b61299c1ee4d60"
+    },
+    "2026-chat-010": {
+      "published": "2026-07-26",
+      "group": "https://www.nasa.gov/blogs/spacestation/2026/07/26/expedition-74-trio-returns-to-earth-inside-soyuz/",
+      "evidence": "NASA ISS dispatch for this day",
+      "snapshot": "iss202607",
+      "source": "https://www.nasa.gov/blogs/spacestation/2026/07/26/expedition-74-trio-returns-to-earth-inside-soyuz/",
+      "material_sha256": "a3dcc51a81aa41471e9dabacfd598287393b9a95c78b043ef719176397c845a5"
+    },
+    "2026-instruction-011": {
+      "published": "2026-07-26",
+      "group": "https://www.nasa.gov/blogs/spacestation/2026/07/26/expedition-74-crew-undocks-in-soyuz-for-return-to-earth/",
+      "evidence": "NASA ISS dispatch for this day",
+      "snapshot": "iss202607",
+      "source": "https://www.nasa.gov/blogs/spacestation/2026/07/26/expedition-74-crew-undocks-in-soyuz-for-return-to-earth/",
+      "material_sha256": "1dbe985e134680a4de869ac2b1900fe2d5173de1685fed5dcb299c02cfa150d7"
+    },
+    "2026-summary-012": {
+      "published": "2026-07-26",
+      "group": "https://www.nasa.gov/blogs/spacestation/2026/07/26/expedition-74-crew-aboard-soyuz-departing-station-soon-on-nasa/",
+      "evidence": "NASA ISS dispatch for this day",
+      "snapshot": "iss202607",
+      "source": "https://www.nasa.gov/blogs/spacestation/2026/07/26/expedition-74-crew-aboard-soyuz-departing-station-soon-on-nasa/",
+      "material_sha256": "e9e19d1b40b7012b7ce38f2d7e6cb403bf563eb44c4f5d203bd6cfcd38ec51b7"
+    },
+    "2026-qa-013": {
+      "published": "2026-07-25",
+      "group": "https://www.nasa.gov/blogs/spacestation/2026/07/25/expedition-74-crewmates-board-soyuz-and-close-hatch-for-departure/",
+      "evidence": "NASA ISS dispatch for this day",
+      "snapshot": "iss202607",
+      "source": "https://www.nasa.gov/blogs/spacestation/2026/07/25/expedition-74-crewmates-board-soyuz-and-close-hatch-for-departure/",
+      "material_sha256": "d626dbd2075faccb7a9ca6b0eb05ebb334cefff317c422794f057240f998dd5f"
+    },
+    "2026-translation-014": {
+      "published": "2026-08-28",
+      "group": "https://www.nasa.gov/blogs/spacestation/2026/08/28/u-s-president-speaks-to-expedition-75-crew-after-awarding-artemis-ii-crew/",
+      "evidence": "NASA ISS dispatch for this day",
+      "snapshot": "iss202608",
+      "source": "https://www.nasa.gov/blogs/spacestation/2026/08/28/u-s-president-speaks-to-expedition-75-crew-after-awarding-artemis-ii-crew/",
+      "material_sha256": "0e86c4ed42455f0d05079675b19b2e47cb9cfe0b0c9d2455c0f5d3f577e507c0"
+    },
+    "2026-chat-015": {
+      "published": "2026-08-27",
+      "group": "https://www.nasa.gov/blogs/spacestation/2026/08/27/spacewalk-preps-biomedical-science-as-station-boosts-orbit-on-thursday/",
+      "evidence": "NASA ISS dispatch for this day",
+      "snapshot": "iss202608",
+      "source": "https://www.nasa.gov/blogs/spacestation/2026/08/27/spacewalk-preps-biomedical-science-as-station-boosts-orbit-on-thursday/",
+      "material_sha256": "db095ca17f24f0abccb02ce598b7572db3dee522f2a6e2c3a0c95c2a00a4ad8f"
+    },
+    "2026-instruction-016": {
+      "published": "2026-08-27",
+      "group": "https://www.nasa.gov/blogs/spacestation/2026/08/27/nasa-northrop-grumman-complete-cygnus-xl-space-station-reboost/",
+      "evidence": "NASA ISS dispatch for this day",
+      "snapshot": "iss202608",
+      "source": "https://www.nasa.gov/blogs/spacestation/2026/08/27/nasa-northrop-grumman-complete-cygnus-xl-space-station-reboost/",
+      "material_sha256": "ca86bb382af36d41a7ada8c88c75fa41e436c9938cb68eb79051017803976e58"
+    },
+    "2026-summary-017": {
+      "published": "2026-08-26",
+      "group": "https://www.nasa.gov/blogs/spacestation/2026/08/26/expedition-75-wraps-up-third-august-spacewalk-preps-for-september-spacewalk/",
+      "evidence": "NASA ISS dispatch for this day",
+      "snapshot": "iss202608",
+      "source": "https://www.nasa.gov/blogs/spacestation/2026/08/26/expedition-75-wraps-up-third-august-spacewalk-preps-for-september-spacewalk/",
+      "material_sha256": "d2e160933621084c9f267418d4a1bb9785157390b911678022c6769ccef78980"
+    },
+    "2026-qa-018": {
+      "published": "2026-08-25",
+      "group": "https://www.nasa.gov/blogs/spacestation/2026/08/25/nasa-esa-spacewalkers-finish-installing-high-speed-antenna/",
+      "evidence": "NASA ISS dispatch for this day",
+      "snapshot": "iss202608",
+      "source": "https://www.nasa.gov/blogs/spacestation/2026/08/25/nasa-esa-spacewalkers-finish-installing-high-speed-antenna/",
+      "material_sha256": "dcf72e6741124946936453cc260c75645ceef9258e40c129eab351d7233fa042"
+    },
+    "2026-translation-019": {
+      "published": "2026-08-25",
+      "group": "https://www.nasa.gov/blogs/spacestation/2026/08/25/nasa-esa-astronauts-begin-spacewalk-to-install-antenna/",
+      "evidence": "NASA ISS dispatch for this day",
+      "snapshot": "iss202608",
+      "source": "https://www.nasa.gov/blogs/spacestation/2026/08/25/nasa-esa-astronauts-begin-spacewalk-to-install-antenna/",
+      "material_sha256": "b8fd08677bd27db12c9273a4d87aada8308145369b62f7d4eee9109ae6f4e0de"
+    },
+    "2026-chat-020": {
+      "published": "2026-09-28",
+      "group": "https://www.nasa.gov/blogs/spacestation/2026/09/28/advanced-health-research-begins-week-as-station-awaits-crew-13-mission/",
+      "evidence": "NASA ISS dispatch for this day",
+      "snapshot": "iss202609",
+      "source": "https://www.nasa.gov/blogs/spacestation/2026/09/28/advanced-health-research-begins-week-as-station-awaits-crew-13-mission/",
+      "material_sha256": "8eb7586aa12c140398543b22efca1bada3c7082c6cf10727977c10f6e46dc81c"
+    },
+    "2026-instruction-021": {
+      "published": "2026-10-30",
+      "group": "https://www.nasa.gov/blogs/spacestation/2026/10/30/space-crops-and-advanced-tech-wrap-up-week-following-spacewalk/",
+      "evidence": "NASA ISS dispatch for this day",
+      "snapshot": "iss2026",
+      "source": "https://www.nasa.gov/blogs/spacestation/2026/10/30/space-crops-and-advanced-tech-wrap-up-week-following-spacewalk/",
+      "material_sha256": "315f2fc87bc1735ae19990dff45b0433b63f0f09b2d967b0f4713fe91347168b"
+    },
+    "2026-summary-022": {
+      "published": "2026-10-29",
+      "group": "https://www.nasa.gov/blogs/spacestation/2026/10/29/spacewalkers-install-roll-out-solar-arrays-for-power-generation/",
+      "evidence": "NASA ISS dispatch for this day",
+      "snapshot": "iss2026",
+      "source": "https://www.nasa.gov/blogs/spacestation/2026/10/29/spacewalkers-install-roll-out-solar-arrays-for-power-generation/",
+      "material_sha256": "c2df7ee68f9871a0bdecf0f5dec20e6c25df3e170b6559426e8ab5645aa42c80"
+    },
+    "2026-qa-023": {
+      "published": "2026-10-29",
+      "group": "https://www.nasa.gov/blogs/spacestation/2026/10/29/astronauts-begin-spacewalk-to-install-roll-out-solar-arrays-2/",
+      "evidence": "NASA ISS dispatch for this day",
+      "snapshot": "iss2026",
+      "source": "https://www.nasa.gov/blogs/spacestation/2026/10/29/astronauts-begin-spacewalk-to-install-roll-out-solar-arrays-2/",
+      "material_sha256": "db2bfd40a51e32a1ea5461cea9accc61763076a5d80b933bd5c352a5cddf6808"
+    },
+    "2026-translation-024": {
+      "published": "2026-10-29",
+      "group": "https://www.nasa.gov/blogs/spacestation/2026/10/29/astronauts-suit-up-to-prepare-for-power-upgrade-spacewalk/",
+      "evidence": "NASA ISS dispatch for this day",
+      "snapshot": "iss2026",
+      "source": "https://www.nasa.gov/blogs/spacestation/2026/10/29/astronauts-suit-up-to-prepare-for-power-upgrade-spacewalk/",
+      "material_sha256": "7a7d2841056406a9113e5ce4512c28cac1c31c6021e2edd3c46f67f37fbfd3b1"
+    },
+    "2026-json-025": {
+      "published": "2026-11-28",
+      "group": "us6000ue4w",
+      "evidence": "USGS earthquake origin time in UTC, earliest possible event evidence",
+      "snapshot": "usgs26",
+      "source": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ue4w",
+      "material_sha256": "941d0603940ba9d6cda6be6de6678ff318ae8ec09bfd41b27bee86d0fcaa003e"
+    },
+    "2026-math-026": {
+      "published": "2026-10-26",
+      "group": "us6000u4yr",
+      "evidence": "USGS earthquake origin time in UTC, earliest possible event evidence",
+      "snapshot": "usgs26",
+      "source": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000u4yr",
+      "material_sha256": "4e76f46c098ade8a098ad701d8409af5a0b70e1793cbd002d3f30ccead065e23"
+    },
+    "2026-python-027": {
+      "published": "2026-11-21",
+      "group": "us6000ucfm",
+      "evidence": "USGS earthquake origin time in UTC, earliest possible event evidence",
+      "snapshot": "usgs26",
+      "source": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ucfm",
+      "material_sha256": "39ebc1336fc1a3bfdd8291296e641370eae0aa482583bb956a74d32f6d973478"
+    },
+    "2026-json-028": {
+      "published": "2026-11-18",
+      "group": "us7000tyx2",
+      "evidence": "USGS earthquake origin time in UTC, earliest possible event evidence",
+      "snapshot": "usgs26",
+      "source": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000tyx2",
+      "material_sha256": "7ba52bceab0387a0c2805c8032416ff47fcde185be8f89afecf8f0c75b6d3df5"
+    },
+    "2026-math-029": {
+      "published": "2026-11-15",
+      "group": "us7000tyca",
+      "evidence": "USGS earthquake origin time in UTC, earliest possible event evidence",
+      "snapshot": "usgs26",
+      "source": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000tyca",
+      "material_sha256": "317b60e0284d38c095c4fbcce0a694c3768591ca97b2a322db8f2f817a00bf1c"
+    },
+    "2026-python-030": {
+      "published": "2026-11-09",
+      "group": "us7000tx1f",
+      "evidence": "USGS earthquake origin time in UTC, earliest possible event evidence",
+      "snapshot": "usgs26",
+      "source": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000tx1f",
+      "material_sha256": "797f16cdf10d72a686ea271fe5701f883ff12b9813189666a12785bc2e290333"
+    },
+    "2026-json-031": {
+      "published": "2026-11-07",
+      "group": "us7000twrq",
+      "evidence": "USGS earthquake origin time in UTC, earliest possible event evidence",
+      "snapshot": "usgs26",
+      "source": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000twrq",
+      "material_sha256": "b8a19a8ac9b1540687762a10b0cebb23326e8654ab30bf19e235878afdda6d6e"
+    },
+    "2026-math-032": {
+      "published": "2026-10-06",
+      "group": "aka2026tuxgky",
+      "evidence": "USGS earthquake origin time in UTC, earliest possible event evidence",
+      "snapshot": "usgs26",
+      "source": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026tuxgky",
+      "material_sha256": "e442cfbacbbaf2e75eef8740843e337507eb8d4208511bedfb037134b410ff58"
+    },
+    "2026-python-033": {
+      "published": "2026-10-28",
+      "group": "us7000ttpe",
+      "evidence": "USGS earthquake origin time in UTC, earliest possible event evidence",
+      "snapshot": "usgs26",
+      "source": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000ttpe",
+      "material_sha256": "ec73d6067786c6bb5a9f86cfbaa64b966cccc33a1756ba2e540e3b98f2ae4f35"
+    },
+    "2026-json-034": {
+      "published": "2026-10-27",
+      "group": "us7000ttfb",
+      "evidence": "USGS earthquake origin time in UTC, earliest possible event evidence",
+      "snapshot": "usgs26",
+      "source": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000ttfb",
+      "material_sha256": "b17032b1ec99b6ef07c25573350249806f4c1977e9a0d5b373f3579a73747e64"
+    },
+    "2026-math-035": {
+      "published": "2026-09-14",
+      "group": "us7000thcs",
+      "evidence": "USGS earthquake origin time in UTC, earliest possible event evidence",
+      "snapshot": "usgs26",
+      "source": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000thcs",
+      "material_sha256": "bc40cfb303ffd2c06db4f8f7d6f648d76349d215cfa0a541287e30b224831105"
+    },
+    "2026-python-036": {
+      "published": "2026-10-24",
+      "group": "us6000u4jw",
+      "evidence": "USGS earthquake origin time in UTC, earliest possible event evidence",
+      "snapshot": "usgs26",
+      "source": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000u4jw",
+      "material_sha256": "16ccf9b3b1b1ee7bd2738b2cda5c3c68351370b22437ccf30e0934b08c2a69c5"
+    },
+    "2026-json-037": {
+      "published": "2026-10-22",
+      "group": "us6000u43g",
+      "evidence": "USGS earthquake origin time in UTC, earliest possible event evidence",
+      "snapshot": "usgs26",
+      "source": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000u43g",
+      "material_sha256": "903a39bf8ccb8493c8b5c5bf1c0da064d1a2a9222d863bb5951ebaca132f6020"
+    },
+    "2026-math-038": {
+      "published": "2026-09-06",
+      "group": "us7000temi",
+      "evidence": "USGS earthquake origin time in UTC, earliest possible event evidence",
+      "snapshot": "usgs26",
+      "source": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000temi",
+      "material_sha256": "9b9b38af612d79368e30be966482e45e1f658c2d2b88b8e6b529b36ac4028f92"
+    },
+    "2026-python-039": {
+      "published": "2026-10-13",
+      "group": "us6000u24c",
+      "evidence": "USGS earthquake origin time in UTC, earliest possible event evidence",
+      "snapshot": "usgs26",
+      "source": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000u24c",
+      "material_sha256": "af83bcca6b2696139c01886b543156ea5ca1ba5efbc0f617302a645e2eb3f385"
+    },
+    "2026-finance_en-040": {
+      "published": "2026-06-04",
+      "group": "treasury262026-06-01",
+      "evidence": "Official daily observations ending on this date, starting 2026-06-01",
+      "snapshot": "treasury26",
+      "source": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2026",
+      "material_sha256": "8822ed60b60dbdb57428634205149302a8aaf782651a60399604e65c1b2890e2"
+    },
+    "2026-finance_en-041": {
+      "published": "2026-06-11",
+      "group": "treasury262026-06-08",
+      "evidence": "Official daily observations ending on this date, starting 2026-06-08",
+      "snapshot": "treasury26",
+      "source": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2026",
+      "material_sha256": "3a39fb2acd839e82bcba0531a74c2fa57aa678bca0fb20fa9c814e3fc0792ccd"
+    },
+    "2026-finance_en-042": {
+      "published": "2026-06-18",
+      "group": "treasury262026-06-15",
+      "evidence": "Official daily observations ending on this date, starting 2026-06-15",
+      "snapshot": "treasury26",
+      "source": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2026",
+      "material_sha256": "2ab3386d66fd27bddcb49b3e7d1ed8d2ade8d74c27651fac3dbc1d1a9bd5e8c1"
+    },
+    "2026-finance_en-043": {
+      "published": "2026-06-26",
+      "group": "treasury262026-06-23",
+      "evidence": "Official daily observations ending on this date, starting 2026-06-23",
+      "snapshot": "treasury26",
+      "source": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2026",
+      "material_sha256": "d96cde16cc8e926314adc1b29f207e4c877bac80ae4c4d07b94842b5f04e733e"
+    },
+    "2026-finance_en-044": {
+      "published": "2026-07-06",
+      "group": "treasury262026-06-30",
+      "evidence": "Official daily observations ending on this date, starting 2026-06-30",
+      "snapshot": "treasury26",
+      "source": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2026",
+      "material_sha256": "e0ce0a18280198a817143bd8b289047474297420a3eb4433297c1753e79e4908"
+    },
+    "2026-finance_pt-045": {
+      "published": "2026-06-05",
+      "group": "ptax262026-06-01",
+      "evidence": "Official daily observations ending on this date, starting 2026-06-01",
+      "snapshot": "ptax26",
+      "source": "https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/CotacaoDolarPeriodo(dataInicial=@dataInicial,dataFinalCotacao=@dataFinalCotacao)?@dataInicial='06-01-2026'&@dataFinalCotacao='11-30-2026'&$format=json",
+      "material_sha256": "03aa055c1a25ea86fdfce9acb6a80d1c03fc37d13f6af13e0a3975b538baf0ca"
+    },
+    "2026-finance_pt-046": {
+      "published": "2026-06-12",
+      "group": "ptax262026-06-09",
+      "evidence": "Official daily observations ending on this date, starting 2026-06-09",
+      "snapshot": "ptax26",
+      "source": "https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/CotacaoDolarPeriodo(dataInicial=@dataInicial,dataFinalCotacao=@dataFinalCotacao)?@dataInicial='06-01-2026'&@dataFinalCotacao='11-30-2026'&$format=json",
+      "material_sha256": "5376efd49fd017d27267bd52c20b6be96a19f3d005c2d183ecf345079f9419da"
+    },
+    "2026-finance_pt-047": {
+      "published": "2026-06-19",
+      "group": "ptax262026-06-16",
+      "evidence": "Official daily observations ending on this date, starting 2026-06-16",
+      "snapshot": "ptax26",
+      "source": "https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/CotacaoDolarPeriodo(dataInicial=@dataInicial,dataFinalCotacao=@dataFinalCotacao)?@dataInicial='06-01-2026'&@dataFinalCotacao='11-30-2026'&$format=json",
+      "material_sha256": "33c8daa0586281b3f81be5bedb69044a274fd5581e982b117201475c1ceb32aa"
+    },
+    "2026-finance_pt-048": {
+      "published": "2026-06-26",
+      "group": "ptax262026-06-23",
+      "evidence": "Official daily observations ending on this date, starting 2026-06-23",
+      "snapshot": "ptax26",
+      "source": "https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/CotacaoDolarPeriodo(dataInicial=@dataInicial,dataFinalCotacao=@dataFinalCotacao)?@dataInicial='06-01-2026'&@dataFinalCotacao='11-30-2026'&$format=json",
+      "material_sha256": "910dbf6938612caf2b6987ddd5f3225f8adeb78289ad9895b2add589aea92895"
+    },
+    "2026-finance_pt-049": {
+      "published": "2026-07-03",
+      "group": "ptax262026-06-30",
+      "evidence": "Official daily observations ending on this date, starting 2026-06-30",
+      "snapshot": "ptax26",
+      "source": "https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/CotacaoDolarPeriodo(dataInicial=@dataInicial,dataFinalCotacao=@dataFinalCotacao)?@dataInicial='06-01-2026'&@dataFinalCotacao='11-30-2026'&$format=json",
+      "material_sha256": "ef143dcbc58515f2b2b29adbddd9a8a3829ac4d3095be7d3531717f863ae5655"
+    },
+    "2026-law_en-050": {
+      "published": "2026-09-25",
+      "group": "SCOTUS 26A388",
+      "evidence": "US Supreme Court dated disposition on slip opinion index",
+      "snapshot": "sc25",
+      "source": "https://www.supremecourt.gov/opinions/25pdf/609us2r73_k5fm.pdf",
+      "material_sha256": "9cf21a2b644528fd893e2dea00b96c94e48955120a85a20fe874e4b4c1dd7fa5"
+    },
+    "2026-law_en-051": {
+      "published": "2026-09-25",
+      "group": "SCOTUS 26A308",
+      "evidence": "US Supreme Court dated disposition on slip opinion index",
+      "snapshot": "sc25",
+      "source": "https://www.supremecourt.gov/opinions/25pdf/609us2r72_1bn2.pdf",
+      "material_sha256": "41fa2f7c5199001c37b3060fbdc2fd3f9e4d9a075bcc5805b3a1832dbdd8fa32"
+    },
+    "2026-law_en-052": {
+      "published": "2026-09-04",
+      "group": "SCOTUS 26A274",
+      "evidence": "US Supreme Court dated disposition on slip opinion index",
+      "snapshot": "sc25",
+      "source": "https://www.supremecourt.gov/opinions/25pdf/609us2r71_4h25.pdf",
+      "material_sha256": "2491fa22729ae3a88ac975e0b0dcbc8e5a2e42979c1d2f20eca936ce813fafb1"
+    },
+    "2026-law_en-053": {
+      "published": "2026-08-31",
+      "group": "SCOTUS 26A203",
+      "evidence": "US Supreme Court dated disposition on slip opinion index",
+      "snapshot": "sc25",
+      "source": "https://www.supremecourt.gov/opinions/25pdf/609us2r70_3e04.pdf",
+      "material_sha256": "4b61763111937e005884c380c3b1f040ef918c7086e9b8b4177a239bf9a416bc"
+    },
+    "2026-law_en-054": {
+      "published": "2026-08-24",
+      "group": "SCOTUS 26A124",
+      "evidence": "US Supreme Court dated disposition on slip opinion index",
+      "snapshot": "sc25",
+      "source": "https://www.supremecourt.gov/opinions/25pdf/609us2r69_11o2.pdf",
+      "material_sha256": "93175d2b0b443d9b5df49c6e95e8e7c0baa75b52a0fd47b645dec18ca26ff420"
+    },
+    "2026-law_pt-055": {
+      "published": "2026-09-01",
+      "group": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2645067",
+      "evidence": "Câmara dos Deputados dataApresentacao of this specific filing",
+      "snapshot": "br2026",
+      "source": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2645067",
+      "material_sha256": "358ddce76800d90b22faab7157347d14fef987b1eb8ab05d55cd3147fc0230ef"
+    },
+    "2026-law_pt-056": {
+      "published": "2026-09-01",
+      "group": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2645073",
+      "evidence": "Câmara dos Deputados dataApresentacao of this specific filing",
+      "snapshot": "br2026",
+      "source": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2645073",
+      "material_sha256": "15a1c224da7e9070d44b6cf30d90faefa52b3cccc7fc9e595153e8f387da8d95"
+    },
+    "2026-law_pt-057": {
+      "published": "2026-09-01",
+      "group": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2645110",
+      "evidence": "Câmara dos Deputados dataApresentacao of this specific filing",
+      "snapshot": "br2026",
+      "source": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2645110",
+      "material_sha256": "5ce31f3686c4a9e75ba60044d0c7e7a6cea173584892a11444b8d5989ba0dfce"
+    },
+    "2026-law_pt-058": {
+      "published": "2026-09-01",
+      "group": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2645169",
+      "evidence": "Câmara dos Deputados dataApresentacao of this specific filing",
+      "snapshot": "br2026",
+      "source": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2645169",
+      "material_sha256": "322a56d9af2ee82456a4edb22c342521f6938aaf3ad38bd6d4a48aa7686d8caf"
+    },
+    "2026-law_pt-059": {
+      "published": "2026-09-01",
+      "group": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2645213",
+      "evidence": "Câmara dos Deputados dataApresentacao of this specific filing",
+      "snapshot": "br2026",
+      "source": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2645213",
+      "material_sha256": "b260105dab77f7d14aca86093983e4f8585545f4903e59bebea7082aaebe883f"
+    }
+  }
+}

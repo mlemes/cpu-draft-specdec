@@ -50,3 +50,13 @@ The C1 probe writes manifests and per-request metrics under `experiments/stage-c
 [V] During the [progressive sweep](../experiments/stage-b-distillation/b5-cache-behavior/progressive.md#power-loss-recovery), per-request journals are the source for evaluation metrics. During training, `resume.pt` identifies committed metrics, packed specialists and the next batch. The controller removes the checkpoint after publishing `complete.json`.
 
 [V] The progressive sweep journals only requests with all counter samples present. A transient missing reading triggers [bounded retries](../experiments/stage-b-distillation/b5-cache-behavior/progressive.md#missing-counter-readings) from the last committed offset.
+
+### B5 follow-up · 2026-12-17
+
+[V] Frozen training rows and excluded prior records feed the split guard. New 2026 records yield 360 validation and 360 final prompts. The training allocator writes routes and a separate bank. Validation target traces feed the CPU probe. After cache eligibility, live journals feed the answer exposure check, per-prompt agreement audit and paired summary. Old acquired files remain read-only inputs. [Protocol and artifact paths](../experiments/stage-b-distillation/b5-cache-behavior/followup.md).
+
+[V] The [expert-count extension](../experiments/stage-b-distillation/b5-cache-behavior/followup.md#additional-expert-counts--december-17-2026) adds balanced banks of 12, 18 and 24 specialists. The original manifests and target journals supply the input digests and paired prompt order. Separate training, probe and live journals under `expert-counts/` feed a combined report without editing the parent results.
+
+[V] Both profiles consume identical training assignments per count. The separate cache journals feed paired per-prompt gains over each shared baseline in `expert-counts/cache/agreement_contrasts.json`. The combined live report checks identical routing between profiles before comparing timings.
+
+[V] Training-only centroid scores feed the joint router. The selected suffix returns per-request loss for the router update. Saved route histories, optimizer states and router weights support restart. Cache and live comparisons pair joint and independent banks by profile, count, prompt and repeat. [Updated XP plan](XP-plan.md).

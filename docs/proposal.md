@@ -296,6 +296,22 @@ For EMC², freeze the original JSON23 GGUF and replace Hermes evaluation with in
 
 [V] The [22 screens and held-out comparison](../experiments/stage-b-distillation/b5-cache-behavior/results/progressive-20261216/notes.md) selected Q8_0, width 1,536 and 1M supervised positions. Among multi-specialist candidates the selected bank used six specialists with six adapted FFNs. Its mean local client time was 515.1 ms against 510.5 ms for a matched shared student and 882.6 ms for the GPU target. The shared / routed ratio was 0.991 [0.975, 1.008]. Both drafts matched the full greedy reference on 50/60 prompts. Both showed lower group traffic with more cache ways. [U] This leaves exactness, weight-level residency, generalization and adaptation payback unresolved. No independent publication gate is satisfied by this development run.
 
+### Design change 2026-12-17 · after review
+
+[V] The [follow-up](../experiments/stage-b-distillation/b5-cache-behavior/followup.md) freezes the first sweep, replays first disagreements, uses 30 prompts per workload per split and permits EOG or 256 tokens. It separates live timing from counter collection, compares precision at fixed weights and widths at fixed precision, and compares training assignments at fixed inference routing. Stop before reporting aggregates on possible answer exposure or a failed bank traffic criterion. Keep the target-only path for exact reproduction. [U] Independent sealing and strict passage-origin verification remain outstanding.
+
+### Design change 2026-12-17 · additional expert counts
+
+[V] The [expert-count extension](../experiments/stage-b-distillation/b5-cache-behavior/followup.md#additional-expert-counts--december-17-2026) compares balanced 12-, 18- and 24-way banks with the balanced six-way arm at fixed active depth, precision, width and total training budget. Keep the original request order and the same cache gates. Report underused banks as diagnostic only. [U] The new arms run after the original arms, so paired prompt intervals omit possible timing drift.
+
+### Design change 2026-12-17 · precision, width and specialist count
+
+[V] Cross Q8_0 at FFN width 1,536 and Q4_K_M at 3,072 with one shared bank or 6, 12, 18 or 24 experts. Reuse training assignments at matched counts. Compare the teacher-forced gain over each profile’s shared control before contrasting the two gains. Apply the existing traffic and exposure criteria before reporting live generation. [U] These post-hoc comparisons cannot isolate quantization from width or establish generalization to new workloads.
+
+### Design change 2026-12-17 · joint training
+
+[V] The [XP plan](XP-plan.md) adds eight paired joint conditions. Compare router and FFN co-adaptation with frozen routing and independently trained suffixes for Q8_0 and Q4_K_M at 6, 12, 18 and 24 experts. Shared parameters remain frozen during adaptation. Report actual training exposure, validation coverage and test utilization. [U] Joint training changes routing and exposure together. The contrast estimates the complete procedure on development prompts.
+
 ### Adaptation cost model
 
 For an update u:

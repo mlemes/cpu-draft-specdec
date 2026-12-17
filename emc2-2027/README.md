@@ -2,7 +2,7 @@
 
 [V] **EMC² 2027 work in progress, December 17, 2026.** [Named preprint](preview/paper.pdf) · [Evidence ledger](evidence-ledger.md) · [Author checklist](easychair.md) · [AI assistance](ai-assistance.md)
 
-[V] On a Ryzen 5 5500X3D and RTX 3070, mean local client time fell from 882.6 ms to 510.5 ms with a shared CPU draft and 515.1 ms with six specialists. Both matched the full target-only greedy sequence on 50 of 60 prompts. The paired comparison showed no clear speed advantage for specialization. [U] This is a development evaluation. Independent sealed verification and author review remain outstanding.
+[V] On a Ryzen 5 5500X3D and RTX 3070, mean local client time fell from 882.6 ms to 510.5 ms with a shared CPU draft and 515.1 ms with six specialists. Both matched the full target-only greedy sequence on 50 of 60 prompts. The paired comparison showed no clear speed advantage for specialization. [V] These are 64-token prefix timings. [Diagnostic replay](../experiments/stage-b-distillation/b5-cache-behavior/followup.md) found a batch effect on some first disagreements. [U] This is a development evaluation. Independent sealed verification and author review remain outstanding.
 
 - [Tables 1–4 and workload breakdown](../experiments/stage-b-distillation/b5-cache-behavior/results/progressive-20261216/notes.md) use a local pipe, 12 constructed workloads, and a progressive screen.
 - [Table 5 and the six-workload HTTP comparison](../experiments/stage-c-end-to-end/c1-correctness/results/dev-emc2-20261215T162239Z/notes.md) use different inputs, a different draft, and a separate target-only baseline. See the [split correction](../docs/proposal.md#design-change-2026-12-15-json-split-correction-and-expanded-development-probe).

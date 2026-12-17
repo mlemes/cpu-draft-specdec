@@ -1,0 +1,932 @@
+[
+  {
+    "arm": "shared",
+    "id": "2026-finance_pt-00077",
+    "at": 46,
+    "reproduced": true,
+    "batch_sufficient": true,
+    "batch": {
+      "first": 45020,
+      "logit": 24.465614318847656,
+      "margin": 0.03308677673339844,
+      "runner_up": 24.432527542114258,
+      "second": 3070
+    },
+    "index": 1,
+    "live": {
+      "first": 45020,
+      "logit": 24.3826904296875,
+      "margin": 0.09035301208496094,
+      "runner_up": 24.29233741760254,
+      "second": 3070
+    },
+    "sequential": {
+      "first": 3070,
+      "logit": 24.443689346313477,
+      "margin": 0.06633567810058594,
+      "runner_up": 24.37735366821289,
+      "second": 45020
+    },
+    "size": 5
+  },
+  {
+    "arm": "shared",
+    "id": "2026-qa-00396",
+    "at": 27,
+    "reproduced": true,
+    "batch_sufficient": false,
+    "batch": {
+      "first": 264,
+      "logit": 38.81742858886719,
+      "margin": 0.09900665283203125,
+      "runner_up": 38.718421936035156,
+      "second": 11017
+    },
+    "index": 1,
+    "live": {
+      "first": 11017,
+      "logit": 38.96029281616211,
+      "margin": 0.278045654296875,
+      "runner_up": 38.682247161865234,
+      "second": 264
+    },
+    "sequential": {
+      "first": 264,
+      "logit": 38.87933349609375,
+      "margin": 0.08954620361328125,
+      "runner_up": 38.78978729248047,
+      "second": 11017
+    },
+    "size": 5
+  },
+  {
+    "arm": "shared",
+    "id": "2026-instruction-00155",
+    "at": 9,
+    "reproduced": true,
+    "batch_sufficient": true,
+    "batch": {
+      "first": 28580,
+      "logit": 26.074356079101562,
+      "margin": 0.08263969421386719,
+      "runner_up": 25.991716384887695,
+      "second": 15882
+    },
+    "index": 3,
+    "live": {
+      "first": 28580,
+      "logit": 26.06787872314453,
+      "margin": 0.21717262268066406,
+      "runner_up": 25.850706100463867,
+      "second": 15882
+    },
+    "sequential": {
+      "first": 15882,
+      "logit": 25.945331573486328,
+      "margin": 0.0462493896484375,
+      "runner_up": 25.89908218383789,
+      "second": 28580
+    },
+    "size": 5
+  },
+  {
+    "arm": "shared",
+    "id": "2026-chat-00191",
+    "at": 1,
+    "reproduced": true,
+    "batch_sufficient": true,
+    "batch": {
+      "first": 5768,
+      "logit": 45.164669036865234,
+      "margin": 0.027339935302734375,
+      "runner_up": 45.1373291015625,
+      "second": 3070
+    },
+    "index": 0,
+    "live": {
+      "first": 5768,
+      "logit": 45.164669036865234,
+      "margin": 0.027339935302734375,
+      "runner_up": 45.1373291015625,
+      "second": 3070
+    },
+    "sequential": {
+      "first": 3070,
+      "logit": 45.29051971435547,
+      "margin": 0.10395050048828125,
+      "runner_up": 45.18656921386719,
+      "second": 5768
+    },
+    "size": 5
+  },
+  {
+    "arm": "shared",
+    "id": "2026-finance_en-00229",
+    "at": 53,
+    "reproduced": true,
+    "batch_sufficient": false,
+    "batch": {
+      "first": 386,
+      "logit": 35.405452728271484,
+      "margin": 0.09390640258789062,
+      "runner_up": 35.311546325683594,
+      "second": 3386
+    },
+    "index": 3,
+    "live": {
+      "first": 3386,
+      "logit": 35.33650207519531,
+      "margin": 0.03200531005859375,
+      "runner_up": 35.30449676513672,
+      "second": 386
+    },
+    "sequential": {
+      "first": 386,
+      "logit": 35.2964973449707,
+      "margin": 0.08995437622070312,
+      "runner_up": 35.20654296875,
+      "second": 3386
+    },
+    "size": 5
+  },
+  {
+    "arm": "shared",
+    "id": "2026-finance_pt-00084",
+    "at": 31,
+    "reproduced": true,
+    "batch_sufficient": false,
+    "batch": {
+      "first": 44364,
+      "logit": 33.790321350097656,
+      "margin": 0.001331329345703125,
+      "runner_up": 33.78899002075195,
+      "second": 14374
+    },
+    "index": 1,
+    "live": {
+      "first": 14374,
+      "logit": 33.87207794189453,
+      "margin": 0.12265396118164062,
+      "runner_up": 33.74942398071289,
+      "second": 44364
+    },
+    "sequential": {
+      "first": 44364,
+      "logit": 33.86505889892578,
+      "margin": 0.008777618408203125,
+      "runner_up": 33.85628128051758,
+      "second": 14374
+    },
+    "size": 5
+  },
+  {
+    "arm": "shared",
+    "id": "2026-chat-00552",
+    "at": 28,
+    "reproduced": true,
+    "batch_sufficient": true,
+    "batch": {
+      "first": 429,
+      "logit": 47.86226272583008,
+      "margin": 0.08893966674804688,
+      "runner_up": 47.77332305908203,
+      "second": 323
+    },
+    "index": 1,
+    "live": {
+      "first": 429,
+      "logit": 47.71379852294922,
+      "margin": 0.009548187255859375,
+      "runner_up": 47.70425033569336,
+      "second": 323
+    },
+    "sequential": {
+      "first": 323,
+      "logit": 47.95085144042969,
+      "margin": 0.22282791137695312,
+      "runner_up": 47.728023529052734,
+      "second": 429
+    },
+    "size": 5
+  },
+  {
+    "arm": "shared",
+    "id": "2026-law_pt-00066",
+    "at": 13,
+    "reproduced": true,
+    "batch_sufficient": true,
+    "batch": {
+      "first": 16,
+      "logit": 45.0892219543457,
+      "margin": 0.10417556762695312,
+      "runner_up": 44.98504638671875,
+      "second": 15
+    },
+    "index": 2,
+    "live": {
+      "first": 16,
+      "logit": 45.07577133178711,
+      "margin": 0.14352798461914062,
+      "runner_up": 44.93224334716797,
+      "second": 15
+    },
+    "sequential": {
+      "first": 15,
+      "logit": 45.00979232788086,
+      "margin": 0.012737274169921875,
+      "runner_up": 44.99705505371094,
+      "second": 16
+    },
+    "size": 5
+  },
+  {
+    "arm": "shared",
+    "id": "2026-finance_pt-00039",
+    "at": 31,
+    "reproduced": true,
+    "batch_sufficient": false,
+    "batch": {
+      "first": 44364,
+      "logit": 33.4957389831543,
+      "margin": 0.008785247802734375,
+      "runner_up": 33.48695373535156,
+      "second": 14374
+    },
+    "index": 1,
+    "live": {
+      "first": 14374,
+      "logit": 33.602500915527344,
+      "margin": 0.08570098876953125,
+      "runner_up": 33.51679992675781,
+      "second": 44364
+    },
+    "sequential": {
+      "first": 44364,
+      "logit": 33.60657501220703,
+      "margin": 0.03862762451171875,
+      "runner_up": 33.56794738769531,
+      "second": 14374
+    },
+    "size": 5
+  },
+  {
+    "arm": "shared",
+    "id": "2026-qa-01122",
+    "at": 24,
+    "reproduced": true,
+    "batch_sufficient": false,
+    "batch": {
+      "first": 7481,
+      "logit": 34.06956100463867,
+      "margin": 0.09363937377929688,
+      "runner_up": 33.975921630859375,
+      "second": 31871
+    },
+    "index": 0,
+    "live": {
+      "first": 31871,
+      "logit": 34.00196075439453,
+      "margin": 0.12464523315429688,
+      "runner_up": 33.877315521240234,
+      "second": 7481
+    },
+    "sequential": {
+      "first": 7481,
+      "logit": 34.03166198730469,
+      "margin": 0.10087966918945312,
+      "runner_up": 33.930782318115234,
+      "second": 31871
+    },
+    "size": 5
+  },
+  {
+    "arm": "selected",
+    "id": "2026-finance_pt-00077",
+    "at": 46,
+    "reproduced": true,
+    "batch_sufficient": true,
+    "batch": {
+      "first": 45020,
+      "logit": 24.465614318847656,
+      "margin": 0.03308677673339844,
+      "runner_up": 24.432527542114258,
+      "second": 3070
+    },
+    "index": 1,
+    "live": {
+      "first": 45020,
+      "logit": 24.3826904296875,
+      "margin": 0.09035301208496094,
+      "runner_up": 24.29233741760254,
+      "second": 3070
+    },
+    "sequential": {
+      "first": 3070,
+      "logit": 24.443689346313477,
+      "margin": 0.06633567810058594,
+      "runner_up": 24.37735366821289,
+      "second": 45020
+    },
+    "size": 5
+  },
+  {
+    "arm": "selected",
+    "id": "2026-qa-00396",
+    "at": 27,
+    "reproduced": true,
+    "batch_sufficient": false,
+    "batch": {
+      "first": 264,
+      "logit": 38.81742858886719,
+      "margin": 0.09900665283203125,
+      "runner_up": 38.718421936035156,
+      "second": 11017
+    },
+    "index": 1,
+    "live": {
+      "first": 11017,
+      "logit": 38.96029281616211,
+      "margin": 0.278045654296875,
+      "runner_up": 38.682247161865234,
+      "second": 264
+    },
+    "sequential": {
+      "first": 264,
+      "logit": 38.87933349609375,
+      "margin": 0.08954620361328125,
+      "runner_up": 38.78978729248047,
+      "second": 11017
+    },
+    "size": 5
+  },
+  {
+    "arm": "selected",
+    "id": "2026-instruction-00155",
+    "at": 9,
+    "reproduced": true,
+    "batch_sufficient": true,
+    "batch": {
+      "first": 28580,
+      "logit": 26.027236938476562,
+      "margin": 0.18745803833007812,
+      "runner_up": 25.839778900146484,
+      "second": 15882
+    },
+    "index": 0,
+    "live": {
+      "first": 28580,
+      "logit": 26.06787872314453,
+      "margin": 0.21717262268066406,
+      "runner_up": 25.850706100463867,
+      "second": 15882
+    },
+    "sequential": {
+      "first": 15882,
+      "logit": 25.945331573486328,
+      "margin": 0.0462493896484375,
+      "runner_up": 25.89908218383789,
+      "second": 28580
+    },
+    "size": 5
+  },
+  {
+    "arm": "selected",
+    "id": "2026-chat-00191",
+    "at": 1,
+    "reproduced": true,
+    "batch_sufficient": true,
+    "batch": {
+      "first": 5768,
+      "logit": 45.164669036865234,
+      "margin": 0.027339935302734375,
+      "runner_up": 45.1373291015625,
+      "second": 3070
+    },
+    "index": 0,
+    "live": {
+      "first": 5768,
+      "logit": 45.164669036865234,
+      "margin": 0.027339935302734375,
+      "runner_up": 45.1373291015625,
+      "second": 3070
+    },
+    "sequential": {
+      "first": 3070,
+      "logit": 45.29051971435547,
+      "margin": 0.10395050048828125,
+      "runner_up": 45.18656921386719,
+      "second": 5768
+    },
+    "size": 5
+  },
+  {
+    "arm": "selected",
+    "id": "2026-finance_en-00229",
+    "at": 53,
+    "reproduced": true,
+    "batch_sufficient": false,
+    "batch": {
+      "first": 386,
+      "logit": 35.405452728271484,
+      "margin": 0.09390640258789062,
+      "runner_up": 35.311546325683594,
+      "second": 3386
+    },
+    "index": 3,
+    "live": {
+      "first": 3386,
+      "logit": 35.33650207519531,
+      "margin": 0.03200531005859375,
+      "runner_up": 35.30449676513672,
+      "second": 386
+    },
+    "sequential": {
+      "first": 386,
+      "logit": 35.2964973449707,
+      "margin": 0.08995437622070312,
+      "runner_up": 35.20654296875,
+      "second": 3386
+    },
+    "size": 5
+  },
+  {
+    "arm": "selected",
+    "id": "2026-finance_pt-00084",
+    "at": 31,
+    "reproduced": true,
+    "batch_sufficient": false,
+    "batch": {
+      "first": 44364,
+      "logit": 33.790321350097656,
+      "margin": 0.001331329345703125,
+      "runner_up": 33.78899002075195,
+      "second": 14374
+    },
+    "index": 1,
+    "live": {
+      "first": 14374,
+      "logit": 33.87207794189453,
+      "margin": 0.12265396118164062,
+      "runner_up": 33.74942398071289,
+      "second": 44364
+    },
+    "sequential": {
+      "first": 44364,
+      "logit": 33.86505889892578,
+      "margin": 0.008777618408203125,
+      "runner_up": 33.85628128051758,
+      "second": 14374
+    },
+    "size": 5
+  },
+  {
+    "arm": "selected",
+    "id": "2026-chat-00552",
+    "at": 28,
+    "reproduced": true,
+    "batch_sufficient": false,
+    "batch": {
+      "first": 323,
+      "logit": 47.77647018432617,
+      "margin": 0.010364532470703125,
+      "runner_up": 47.76610565185547,
+      "second": 429
+    },
+    "index": 0,
+    "live": {
+      "first": 429,
+      "logit": 47.71379852294922,
+      "margin": 0.009548187255859375,
+      "runner_up": 47.70425033569336,
+      "second": 323
+    },
+    "sequential": {
+      "first": 323,
+      "logit": 47.95085144042969,
+      "margin": 0.22282791137695312,
+      "runner_up": 47.728023529052734,
+      "second": 429
+    },
+    "size": 5
+  },
+  {
+    "arm": "selected",
+    "id": "2026-law_pt-00066",
+    "at": 13,
+    "reproduced": true,
+    "batch_sufficient": true,
+    "batch": {
+      "first": 16,
+      "logit": 45.0892219543457,
+      "margin": 0.10417556762695312,
+      "runner_up": 44.98504638671875,
+      "second": 15
+    },
+    "index": 2,
+    "live": {
+      "first": 16,
+      "logit": 45.07577133178711,
+      "margin": 0.14352798461914062,
+      "runner_up": 44.93224334716797,
+      "second": 15
+    },
+    "sequential": {
+      "first": 15,
+      "logit": 45.00979232788086,
+      "margin": 0.012737274169921875,
+      "runner_up": 44.99705505371094,
+      "second": 16
+    },
+    "size": 5
+  },
+  {
+    "arm": "selected",
+    "id": "2026-finance_pt-00039",
+    "at": 31,
+    "reproduced": true,
+    "batch_sufficient": false,
+    "batch": {
+      "first": 44364,
+      "logit": 33.4957389831543,
+      "margin": 0.008785247802734375,
+      "runner_up": 33.48695373535156,
+      "second": 14374
+    },
+    "index": 1,
+    "live": {
+      "first": 14374,
+      "logit": 33.602500915527344,
+      "margin": 0.08570098876953125,
+      "runner_up": 33.51679992675781,
+      "second": 44364
+    },
+    "sequential": {
+      "first": 44364,
+      "logit": 33.60657501220703,
+      "margin": 0.03862762451171875,
+      "runner_up": 33.56794738769531,
+      "second": 14374
+    },
+    "size": 5
+  },
+  {
+    "arm": "selected",
+    "id": "2026-qa-01122",
+    "at": 24,
+    "reproduced": true,
+    "batch_sufficient": false,
+    "batch": {
+      "first": 7481,
+      "logit": 34.06956100463867,
+      "margin": 0.09363937377929688,
+      "runner_up": 33.975921630859375,
+      "second": 31871
+    },
+    "index": 0,
+    "live": {
+      "first": 31871,
+      "logit": 34.00196075439453,
+      "margin": 0.12464523315429688,
+      "runner_up": 33.877315521240234,
+      "second": 7481
+    },
+    "sequential": {
+      "first": 7481,
+      "logit": 34.03166198730469,
+      "margin": 0.10087966918945312,
+      "runner_up": 33.930782318115234,
+      "second": 31871
+    },
+    "size": 5
+  },
+  {
+    "arm": "random",
+    "id": "2026-finance_pt-00077",
+    "at": 46,
+    "reproduced": true,
+    "batch_sufficient": true,
+    "batch": {
+      "first": 45020,
+      "logit": 24.465614318847656,
+      "margin": 0.03308677673339844,
+      "runner_up": 24.432527542114258,
+      "second": 3070
+    },
+    "index": 1,
+    "live": {
+      "first": 45020,
+      "logit": 24.3826904296875,
+      "margin": 0.09035301208496094,
+      "runner_up": 24.29233741760254,
+      "second": 3070
+    },
+    "sequential": {
+      "first": 3070,
+      "logit": 24.443689346313477,
+      "margin": 0.06633567810058594,
+      "runner_up": 24.37735366821289,
+      "second": 45020
+    },
+    "size": 5
+  },
+  {
+    "arm": "random",
+    "id": "2026-qa-00396",
+    "at": 27,
+    "reproduced": true,
+    "batch_sufficient": false,
+    "batch": {
+      "first": 264,
+      "logit": 38.81742858886719,
+      "margin": 0.09900665283203125,
+      "runner_up": 38.718421936035156,
+      "second": 11017
+    },
+    "index": 1,
+    "live": {
+      "first": 11017,
+      "logit": 38.96029281616211,
+      "margin": 0.278045654296875,
+      "runner_up": 38.682247161865234,
+      "second": 264
+    },
+    "sequential": {
+      "first": 264,
+      "logit": 38.87933349609375,
+      "margin": 0.08954620361328125,
+      "runner_up": 38.78978729248047,
+      "second": 11017
+    },
+    "size": 5
+  },
+  {
+    "arm": "random",
+    "id": "2026-instruction-00155",
+    "at": 9,
+    "reproduced": true,
+    "batch_sufficient": true,
+    "batch": {
+      "first": 28580,
+      "logit": 26.074356079101562,
+      "margin": 0.08263969421386719,
+      "runner_up": 25.991716384887695,
+      "second": 15882
+    },
+    "index": 3,
+    "live": {
+      "first": 28580,
+      "logit": 26.06787872314453,
+      "margin": 0.21717262268066406,
+      "runner_up": 25.850706100463867,
+      "second": 15882
+    },
+    "sequential": {
+      "first": 15882,
+      "logit": 25.945331573486328,
+      "margin": 0.0462493896484375,
+      "runner_up": 25.89908218383789,
+      "second": 28580
+    },
+    "size": 5
+  },
+  {
+    "arm": "random",
+    "id": "2026-chat-00191",
+    "at": 1,
+    "reproduced": true,
+    "batch_sufficient": true,
+    "batch": {
+      "first": 5768,
+      "logit": 45.164669036865234,
+      "margin": 0.027339935302734375,
+      "runner_up": 45.1373291015625,
+      "second": 3070
+    },
+    "index": 0,
+    "live": {
+      "first": 5768,
+      "logit": 45.164669036865234,
+      "margin": 0.027339935302734375,
+      "runner_up": 45.1373291015625,
+      "second": 3070
+    },
+    "sequential": {
+      "first": 3070,
+      "logit": 45.29051971435547,
+      "margin": 0.10395050048828125,
+      "runner_up": 45.18656921386719,
+      "second": 5768
+    },
+    "size": 5
+  },
+  {
+    "arm": "random",
+    "id": "2026-translation-00382",
+    "at": 60,
+    "reproduced": true,
+    "batch_sufficient": false,
+    "batch": {
+      "first": 653,
+      "logit": 24.757841110229492,
+      "margin": 0.08099937438964844,
+      "runner_up": 24.676841735839844,
+      "second": 409
+    },
+    "index": 1,
+    "live": {
+      "first": 409,
+      "logit": 25.0238037109375,
+      "margin": 0.14800643920898438,
+      "runner_up": 24.875797271728516,
+      "second": 653
+    },
+    "sequential": {
+      "first": 653,
+      "logit": 24.60324478149414,
+      "margin": 0.03368377685546875,
+      "runner_up": 24.569561004638672,
+      "second": 409
+    },
+    "size": 5
+  },
+  {
+    "arm": "random",
+    "id": "2026-finance_en-00229",
+    "at": 53,
+    "reproduced": true,
+    "batch_sufficient": false,
+    "batch": {
+      "first": 386,
+      "logit": 35.405452728271484,
+      "margin": 0.09390640258789062,
+      "runner_up": 35.311546325683594,
+      "second": 3386
+    },
+    "index": 3,
+    "live": {
+      "first": 3386,
+      "logit": 35.33650207519531,
+      "margin": 0.03200531005859375,
+      "runner_up": 35.30449676513672,
+      "second": 386
+    },
+    "sequential": {
+      "first": 386,
+      "logit": 35.2964973449707,
+      "margin": 0.08995437622070312,
+      "runner_up": 35.20654296875,
+      "second": 3386
+    },
+    "size": 5
+  },
+  {
+    "arm": "random",
+    "id": "2026-finance_pt-00084",
+    "at": 31,
+    "reproduced": true,
+    "batch_sufficient": false,
+    "batch": {
+      "first": 44364,
+      "logit": 33.790321350097656,
+      "margin": 0.001331329345703125,
+      "runner_up": 33.78899002075195,
+      "second": 14374
+    },
+    "index": 1,
+    "live": {
+      "first": 14374,
+      "logit": 33.87207794189453,
+      "margin": 0.12265396118164062,
+      "runner_up": 33.74942398071289,
+      "second": 44364
+    },
+    "sequential": {
+      "first": 44364,
+      "logit": 33.86505889892578,
+      "margin": 0.008777618408203125,
+      "runner_up": 33.85628128051758,
+      "second": 14374
+    },
+    "size": 5
+  },
+  {
+    "arm": "random",
+    "id": "2026-chat-00552",
+    "at": 28,
+    "reproduced": true,
+    "batch_sufficient": false,
+    "batch": {
+      "first": 323,
+      "logit": 47.77647018432617,
+      "margin": 0.010364532470703125,
+      "runner_up": 47.76610565185547,
+      "second": 429
+    },
+    "index": 0,
+    "live": {
+      "first": 429,
+      "logit": 47.71379852294922,
+      "margin": 0.009548187255859375,
+      "runner_up": 47.70425033569336,
+      "second": 323
+    },
+    "sequential": {
+      "first": 323,
+      "logit": 47.95085144042969,
+      "margin": 0.22282791137695312,
+      "runner_up": 47.728023529052734,
+      "second": 429
+    },
+    "size": 5
+  },
+  {
+    "arm": "random",
+    "id": "2026-law_pt-00066",
+    "at": 13,
+    "reproduced": true,
+    "batch_sufficient": true,
+    "batch": {
+      "first": 16,
+      "logit": 45.0892219543457,
+      "margin": 0.10417556762695312,
+      "runner_up": 44.98504638671875,
+      "second": 15
+    },
+    "index": 2,
+    "live": {
+      "first": 16,
+      "logit": 45.07577133178711,
+      "margin": 0.14352798461914062,
+      "runner_up": 44.93224334716797,
+      "second": 15
+    },
+    "sequential": {
+      "first": 15,
+      "logit": 45.00979232788086,
+      "margin": 0.012737274169921875,
+      "runner_up": 44.99705505371094,
+      "second": 16
+    },
+    "size": 5
+  },
+  {
+    "arm": "random",
+    "id": "2026-finance_pt-00039",
+    "at": 31,
+    "reproduced": true,
+    "batch_sufficient": false,
+    "batch": {
+      "first": 44364,
+      "logit": 33.4957389831543,
+      "margin": 0.008785247802734375,
+      "runner_up": 33.48695373535156,
+      "second": 14374
+    },
+    "index": 1,
+    "live": {
+      "first": 14374,
+      "logit": 33.602500915527344,
+      "margin": 0.08570098876953125,
+      "runner_up": 33.51679992675781,
+      "second": 44364
+    },
+    "sequential": {
+      "first": 44364,
+      "logit": 33.60657501220703,
+      "margin": 0.03862762451171875,
+      "runner_up": 33.56794738769531,
+      "second": 14374
+    },
+    "size": 5
+  },
+  {
+    "arm": "random",
+    "id": "2026-qa-01122",
+    "at": 24,
+    "reproduced": true,
+    "batch_sufficient": false,
+    "batch": {
+      "first": 7481,
+      "logit": 34.06956100463867,
+      "margin": 0.09363937377929688,
+      "runner_up": 33.975921630859375,
+      "second": 31871
+    },
+    "index": 0,
+    "live": {
+      "first": 31871,
+      "logit": 34.00196075439453,
+      "margin": 0.12464523315429688,
+      "runner_up": 33.877315521240234,
+      "second": 7481
+    },
+    "sequential": {
+      "first": 7481,
+      "logit": 34.03166198730469,
+      "margin": 0.10087966918945312,
+      "runner_up": 33.930782318115234,
+      "second": 31871
+    },
+    "size": 5
+  }
+]

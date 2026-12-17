@@ -1,10 +1,14 @@
 # CPU drafting for a GPU language model on a desktop
 
+[V] **[Updated experiment plan](docs/XP-plan.md)** · The December 17 follow-up compares independent and joint training at 6, 12, 18 and 24 experts on Q8 and Q4 drafts. The schedule covers 21 live and 25 CPU-probe conditions. [Private development dataset](https://huggingface.co/datasets/mlemes/cpu-draft-specdec-fresh12). [U] The expanded study is in progress.
+
 [V] **Development results · December 17, 2026.** On a Ryzen 5 5500X3D and RTX 3070, a shared CPU draft reduced mean local request time from 883 to 510 ms. Routing to six specialists took 515 ms. **Both drafts were faster than the GPU target alone, but each changed the greedy token sequence on 10 of 60 prompts.**
 
 [EMC² work-in-progress paper](emc2-2027/preview/paper.pdf) · [Source and audit](emc2-2027/README.md) · [Complete results](experiments/stage-b-distillation/b5-cache-behavior/results/progressive-20261216/notes.md) · [Protocol](experiments/stage-b-distillation/b5-cache-behavior/progressive.md)
 
 ## Final comparison
+
+[V] **[Review and follow-up](experiments/stage-b-distillation/b5-cache-behavior/followup.md)** · The original numbers measure 64-token prefixes. The five Python fixtures and five JSON objects were incomplete. Both main drafts returned identical IDs to each other. Replaying the final verification block reproduced five shared and four routed disagreements on sequential history. The follow-up has 360 validation and 360 final prompts, a balanced specialist bank and separate counter probes. [U] New performance results are pending.
 
 [V] Batch one, greedy Qwen3-8B Q4_K_M on CUDA, 64 generated tokens and up to four sequential CPU guesses per round. Six threads use a 12-layer Q8_0 draft pruned from Qwen3-0.6B. We selected the configuration on 60 validation prompts, then compared four conditions on 60 different prompts from 12 workloads. Times include the local pipe exchange, prefill, routing, verification and rollback. They exclude startup and recovery time.
 
@@ -15,7 +19,7 @@
 | Six specialists | 515.1 | 728.3 | 1.71× [1.63, 1.80] | 50/60 |
 | Same bank, shuffled routes | 519.2 | 736.5 | 1.70× [1.61, 1.80] | 49/60 |
 
-[V] Five repeats per prompt gave 1,200 warm requests. Exact sequences were stable within each condition. The direct shared / specialist time ratio was 0.991 [0.975, 1.008]. There is no clear latency advantage for specialization. After excluding complete sets touched by worker restart flags or swap activity, both drafts gave 1.72× on the remaining 100 matched sets. [U] Output quality, the cause of disagreement and performance under independent sealed evaluation remain open.
+[V] Five repeats per prompt gave 1,200 warm requests. Exact sequences were stable within each condition. The direct shared / specialist time ratio was 0.991 [0.975, 1.008]. There is no clear latency advantage for specialization. After excluding complete sets touched by worker restart flags or swap activity, both drafts gave 1.72× on the remaining 100 matched sets. [U] Output quality, the remaining causes of disagreement and performance under independent sealed evaluation remain open.
 
 [V] The selected bank adapts the last six feed-forward layers after training on 1M distinct supervised positions. Both drafts generated much less group memory traffic under an 84 MiB cache allocation than at 24 MiB. [E] Active tensor layout is about 56.93 MB per token. [U] The counters cannot establish residency of particular weights.
 

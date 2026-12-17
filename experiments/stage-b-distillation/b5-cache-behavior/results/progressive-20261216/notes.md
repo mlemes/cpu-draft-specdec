@@ -15,7 +15,7 @@
 | Clustered | 89.3 | 424.4 | 515.1 | 728.3 | 1.713 [1.629, 1.801] | 68.55% | 50/60 |
 | Shuffled | 87.7 | 430.4 | 519.2 | 736.5 | 1.700 [1.609, 1.798] | 67.10% | 49/60 |
 
-[V] Exact IDs compares entire returned sequences against the same-repeat target-only reference. Outputs were stable across repeats for each arm and prompt. The corresponding counts over 300 warm observations are 250, 250 and 245. Proposal acceptance pools accepted and proposed tokens across calls. Neither metric scores task quality. [U] The mechanism of divergence remains untested.
+[V] Exact IDs compares entire returned sequences against the same-repeat target-only reference. Outputs were stable across repeats for each arm and prompt. The corresponding counts over 300 warm observations are 250, 250 and 245. Proposal acceptance pools accepted and proposed tokens across calls. Neither metric scores task quality. [V] [Matched-prefix replay](../../followup.md) reproduced some first differences by changing only the last target batch. [U] This leaves other differences unexplained.
 
 [V] The shared / clustered ratio of mean client times was **0.991 [0.975, 1.008]**. Shuffled / clustered was **1.008 [0.987, 1.030]**. Values above one favor clustering. Percentile intervals resample 60 prompt IDs 10,000 times with paired arms and all repeats grouped (seed zero). The p95 is the 285th ordered observation of 300. The intervals quantify variation across these prompts, without accounting for model retraining or the selection process.
 
@@ -83,4 +83,4 @@
 
 [V] Run `python3 -I emc2-2027/audit_sweep.py` from the checkout root. The public metrics retain timings, pair IDs, counts, counter samples and lengths. Full generated token arrays are represented by SHA-256 of compact JSON arrays. The audit uses these digests to reproduce agreement without distributing text. Validation summaries retain per-prompt scores and the digests of the local acquisition files. The source index identifies 47 input snapshots. The manifest records the checkout before uncommitted changes, the frozen llama.cpp revision and artifact digests. Full local records remain under `/mnt/hdd1/cpu-draft-specdec/runs/progressive-20261216/`.
 
-[U] Independent sealed evaluation, causal diagnosis of divergent IDs and quality scoring are outstanding. The final set was excluded from model ranking but participated in contamination checks. The separate HTTP run uses other inputs, weights and timing boundaries.
+[U] Independent sealed evaluation, full attribution of divergent IDs and quality scoring are outstanding. The final set was excluded from model ranking but participated in contamination checks. The separate HTTP run uses other inputs, weights and timing boundaries.

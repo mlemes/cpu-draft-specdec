@@ -75,3 +75,13 @@
 [V] The progressive controller holds a single-writer lock. Its stages use request journals and atomic checkpoints to resume after an interruption. The operator restores the benchmark environment before [relaunching the service](../experiments/stage-b-distillation/b5-cache-behavior/progressive.md#power-loss-recovery).
 
 [V] The resctrl reader distinguishes the kernel's `Unavailable` signal from other invalid readings. The progressive controller owns [worker retries](../experiments/stage-b-distillation/b5-cache-behavior/progressive.md#missing-counter-readings) for that signal.
+
+### B5 follow-up · 2026-12-17
+
+[V] The direct worker returns IDs before detokenization. The controller samples group counters outside the local request timer. A separate teacher-forced probe owns CAT contrasts. Matched-prefix replay rebuilds target history and records top-two logits. The training allocator balances answer positions while keeping the original inference centroids. [Protocol and artifact paths](../experiments/stage-b-distillation/b5-cache-behavior/followup.md).
+
+[V] The [expert-count extension](../experiments/stage-b-distillation/b5-cache-behavior/followup.md#additional-expert-counts--december-17-2026) adds balanced banks of 12, 18 and 24 specialists. The controller waits on the same hardware lock, reuses the existing CPU probe and live worker, and loads one six-layer suffix per request.
+
+[V] Each bank carries its base GGUF path, expected tensor byte count and prompt router. The new live worker uses the same direct timing boundaries for Q4_K_M and Q8_0. Matched counts share a router. The single active FFN suffix occupies six layers.
+
+[V] The joint trainer samples one expert, updates the six active FFNs on target labels and updates a linear router on the selected experts’ costs. Inactive training states live in host memory. The exported CPU router consumes only prompt features and uses deterministic argmax. [Updated XP plan](XP-plan.md).

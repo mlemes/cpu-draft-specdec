@@ -4,10 +4,10 @@ language model even when the two run sequentially? Does
 routing each prompt to a specialist help? We screened 22
 draft configurations on a Ryzen 5 5500X3D and RTX 3070.
 For 60 held-out development prompts across 12 workloads,
-a shared CPU draft reduced mean local request time from
+a shared CPU draft reduced mean warm time for 64 tokens from
 883 to 510 ms ($1.73\times$). A six-specialist draft took
 515 ms ($1.71\times$). Each reproduced the target-only
-greedy token sequence on 50 of 60 prompts. Routing improved
+greedy token sequence on the same 50 prompts. Routing improved
 validation agreement over shuffled assignments but showed
 no clear latency advantage over the shared model. In a
 separate HTTP study, CPU drafting sped up structured JSON
@@ -17,17 +17,16 @@ greedy equivalence.}
 
 \newcommand{\ConclusionText}{%
 On this desktop the shared draft delivered the clearest
-tradeoff. It saved 372 ms per warm request on the twelve-task
-mix, required a single set of feed-forward weights and
-matched the selected bank's count of exact sequences.
+tradeoff. It saved 372 ms per warm 64-token request on this
+mix and returned the same IDs as the selected bank on every
+prompt with just one set of feed-forward weights.
 The cache allocation experiment supports a benefit from
 more cache capacity for both models. It provides no
 evidence that specialization is necessary for that benefit.
 
 For an application requiring exact greedy reproduction, ten
 mismatching prompts are a reason to withhold deployment.
-A useful next check would replay the common prefix before
-the first unequal ID and compare the top target logits and
-chosen token in both execution paths. [U] The cause of
-divergence, task accuracy, and transfer to independent
-prompts remain open.}
+Use the target alone for that requirement. Batch shape
+accounted for some first differences in replay. [U] The
+remaining disagreements, completion quality and transfer to
+independent prompts remain open.}

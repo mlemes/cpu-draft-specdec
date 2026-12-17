@@ -1,0 +1,68 @@
+{
+  "1536-Q8_0": {
+    "sha256": "425c6ffb9fd16709ab1a65e494eec335af968fa854626644d06b85585e9461bf",
+    "stored_tensor_bytes": 139587072,
+    "parameters_excluding_input": 52968960,
+    "map_sha256": "6eaa8b5d09370a67df32919af8c2fb43152e8a29e0871b120902efa1bd7e4d78",
+    "output_type": "Q8_0",
+    "lookup_bytes": 607744,
+    "embedding_row_bytes": 544,
+    "estimated_active_bytes": 56934432,
+    "estimated_five_token_union_max_bytes": 56936608
+  },
+  "1536-Q4_K_M": {
+    "sha256": "d9b8e22143644a45be9fb79365c0de0c3f2a3bb4079a8bcc5e2b9e320b594563",
+    "stored_tensor_bytes": 79858176,
+    "parameters_excluding_input": 52968960,
+    "map_sha256": "6eaa8b5d09370a67df32919af8c2fb43152e8a29e0871b120902efa1bd7e4d78",
+    "output_type": "Q6_K",
+    "lookup_bytes": 607744,
+    "embedding_row_bytes": 288,
+    "estimated_active_bytes": 36100896,
+    "estimated_five_token_union_max_bytes": 36102048
+  },
+  "1536-Q6_K": {
+    "sha256": "f34101df1dc9400a2c6efd6cc84312bfa80de68facbe3a11d6d8aea8c3f24bd5",
+    "stored_tensor_bytes": 107922432,
+    "parameters_excluding_input": 52968960,
+    "map_sha256": "6eaa8b5d09370a67df32919af8c2fb43152e8a29e0871b120902efa1bd7e4d78",
+    "output_type": "Q6_K",
+    "lookup_bytes": 607744,
+    "embedding_row_bytes": 420,
+    "estimated_active_bytes": 44109732,
+    "estimated_five_token_union_max_bytes": 44111412
+  },
+  "2048-Q6_K": {
+    "sha256": "bbc34679428f906674ac71375238d3adb3fa633ede9cca8ddd02d14cdf727f6d",
+    "stored_tensor_bytes": 115663872,
+    "parameters_excluding_input": 62406144,
+    "map_sha256": "6eaa8b5d09370a67df32919af8c2fb43152e8a29e0871b120902efa1bd7e4d78",
+    "output_type": "Q6_K",
+    "lookup_bytes": 607744,
+    "embedding_row_bytes": 420,
+    "estimated_active_bytes": 51851172,
+    "estimated_five_token_union_max_bytes": 51852852
+  },
+  "2048-Q4_K_M": {
+    "sha256": "d3173c1dd6d07e0d65ca76fe940e913477427439686e4d745de9b54d4b597b10",
+    "stored_tensor_bytes": 85572096,
+    "parameters_excluding_input": 62406144,
+    "map_sha256": "6eaa8b5d09370a67df32919af8c2fb43152e8a29e0871b120902efa1bd7e4d78",
+    "output_type": "Q6_K",
+    "lookup_bytes": 607744,
+    "embedding_row_bytes": 288,
+    "estimated_active_bytes": 41814816,
+    "estimated_five_token_union_max_bytes": 41815968
+  },
+  "3072-Q4_K_M": {
+    "sha256": "b7deb9e20f4ac40edb728e5ee09eab845dd84d333ff18eb0083d041a6f55fd2c",
+    "stored_tensor_bytes": 96999936,
+    "parameters_excluding_input": 81280512,
+    "map_sha256": "6eaa8b5d09370a67df32919af8c2fb43152e8a29e0871b120902efa1bd7e4d78",
+    "output_type": "Q6_K",
+    "lookup_bytes": 607744,
+    "embedding_row_bytes": 288,
+    "estimated_active_bytes": 53242656,
+    "estimated_five_token_union_max_bytes": 53243808
+  }
+}

@@ -71,6 +71,28 @@ def audit():
                       for i, j in keys)
         print(d, len(keys), round(ms("target") / ms("shared"), 3),
               round(ms("target") / ms("selected"), 3), matches // 5)
+    def same(a,b,i,j):
+        return cells[a,i,j]['sequence_sha256']==cells[b,i,j]['sequence_sha256']
+
+    probes = json.loads((RUN.parent/'followup-20261217/first-differences.json').read_text())
+    if not all(same('shared','selected',i,j) for i,j in pairs):
+        raise ValueError('shared and selected disagree')
+    for arm in ('shared','selected','random'):
+        matches = {i for i in ids if same('target',arm,i,0)}
+        other = {i for i in ids if cells['target',i,0]['domain'] not in ('json','math','python')}
+        for group in (matches,other):
+            def total(a):
+                return sum(cells[a,i,j]['client_ms'] for i,j in pairs if i in group)
+            print(arm,len(group),'prompts, target/arm',total('target')/total(arm))
+        data = [x for x in probes if x['arm']==arm]
+        if len(data)!=len(ids)-len(matches) or {x['id'] for x in data}!=set(ids)-matches:
+            raise ValueError('incorrect probe population')
+        for x in data:
+            if (not x['reproduced'] or x['sequential']['first']==x['live']['first']
+                    or x['batch_sufficient']!=(x['batch']['first']==x['live']['first'])
+                    or not 0<=x['index']<x['size']<=5 or not 0<x['at']<64):
+                raise ValueError('inconsistent first difference')
+        print(arm,'batch reproduced live choice',sum(x['batch_sufficient'] for x in data),'of',len(data))
     screens = load("screens")
     for name, screen in screens.items():
         main = screen["summary"]["main"]

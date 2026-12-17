@@ -1,0 +1,75 @@
+{
+  "run_id": "followup-20261217",
+  "git_base": "a108945d26e3e46b0f58eea120a70ff36c41204f",
+  "llama_commit": "29b52d398b294509746ec0a3f28948a3107c0213",
+  "status": "development",
+  "sha256": {
+    "validation.jsonl": "fec61045a3a28a4fab308d11dc9f63db81b668ff59133434888d90ea23d4d92c",
+    "test.jsonl": "3159426fcdef1da9d0ee6b8eab9e9ef522c2ac02b52301dd78f42c36cd4ea5ed",
+    "diagnosis/summary.json": "99cc86cc4a28ea794f3f2bc6c6fc97039d6d23a375d266eec858ee15fddf47e6",
+    "balanced/bank.bin": "d64abb92093da8bcbd4d95b6e873f5edd04c6062a42b84306c4a320104856801",
+    "allocation/router.json": "f354476816dfbd531deb4c746e003884e45884ea7afe1d1e002dc3970979490b",
+    "allocation/counts.json": "80855b8013791802628239a934bb9ee1b53d300aa35b4f998ed1ae9c33cb1e6e"
+  },
+  "diagnostic_inputs": {
+    "gguf/Qwen3-8B-Q4_K_M.gguf": "d98cdcbd03e17ce47681435b5150e34c1417f50b5c0019dd560e4882c5745785",
+    "Q8_0-1536-1000000-6-6-cluster/bank.bin": "a9d40986dd94bc19555912f8f0bbfff234f9d3baacf9d5d558e644da5478797a",
+    "Q8_0-1536-1000000-1-6-shared/bank.bin": "6b26c178b84bf2f2493b8054146566d7a856a8edbf650053e2a4cf979f7136f0",
+    "Q8_0-1536-1000000-base/shared.gguf": "425c6ffb9fd16709ab1a65e494eec335af968fa854626644d06b85585e9461bf",
+    "final/metrics.jsonl": "3cda3132436f4cde25f2d28b4420177ebf1055e083aba9dfb91ea578aed21b49",
+    "test/rows.jsonl": "8e04f77b07ee98f03412f9ccef1982671356c95279455c86d1b6e1e638249a98",
+    "followup-20261217/live_sweep": "f06bfcc8c95560323c48845f740a8557d28158164f77372dc7d639ab3780cdfe",
+    "configs/live_sweep.cpp": "930dc773cd8b114afa74ad011aa9fe10a3b236318fa7bd7913f4fa763fb6e6cc",
+    "configs/followup_live.py": "2984a556e3a2a738f59543a8fb7cd08a2db7259c5ce990ca2a10ed7fbd7303ca"
+  },
+  "sources": {
+    "storm2026": {
+      "url": "https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d2026_c20261119.csv.gz",
+      "sha256": "dc9f5ada3c40a567a3035a01617c400135fbc4fa64ed79ab9f00aeff1169a237",
+      "earliest": "2026-01-01",
+      "latest": "2026-08-30",
+      "validation": 150,
+      "test": 150
+    },
+    "usgs26": {
+      "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&starttime=2026-01-01&endtime=2026-05-31&minmagnitude=4.5",
+      "sha256": "bbb00f8aefce629b205354f990ccc689ab3f37588737c365dd3363ca7ddd5990",
+      "earliest": "2026-01-01",
+      "latest": "2026-05-30",
+      "validation": 90,
+      "test": 90
+    },
+    "treasury26": {
+      "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2026",
+      "sha256": "88b3c06eb93d6a4568ab06f56545669a130290ad2916c1896ec05a9b75c71a7b",
+      "earliest": "2026-01-05",
+      "latest": "2026-12-15",
+      "validation": 30,
+      "test": 30
+    },
+    "fx26": {
+      "url": "https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/CotacaoMoedaPeriodo(moeda=@moeda,dataInicial=@dataInicial,dataFinalCotacao=@dataFinalCotacao)?@moeda='EUR'&@dataInicial='06-01-2026'&@dataFinalCotacao='11-30-2026'&$format=json",
+      "sha256": "194efa7e39ecd6dbb3d29102001cdd9ad0c83cda0941025fae57a4cbf3b5b579",
+      "earliest": "2026-06-01",
+      "latest": "2026-11-30",
+      "validation": 30,
+      "test": 30
+    },
+    "fr26": {
+      "url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bpublication_date%5D%5Bgte%5D=2026-02-01&conditions%5Bpublication_date%5D%5Blte%5D=2026-05-31&conditions%5Btype%5D%5B%5D=RULE&per_page=1000&page=1",
+      "sha256": "52fb154f91482dae3cdb1788ce078a433e617a41cb4a516e3fe5e62e7d7d6407",
+      "earliest": "2026-02-03",
+      "latest": "2026-05-29",
+      "validation": 30,
+      "test": 30
+    },
+    "evalbill": {
+      "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?siglaTipo=PL&dataApresentacaoInicio=2026-06-01&dataApresentacaoFim=2026-07-31&itens=100&pagina=1",
+      "sha256": "a547157482dfd8960e596006f064ad8ad0d85e35a2bd4336289d5167ab8acf03",
+      "earliest": "2026-06-01",
+      "latest": "2026-06-03",
+      "validation": 30,
+      "test": 30
+    }
+  }
+}

@@ -169,7 +169,9 @@ MBM nor occupancy identifies individual resident tensors.
 \paragraph{Does the routing signal survive selection?}
 Table~\ref{tab:bank} shows that the shared 12-FFN control led at 86.59\%.
 Only nine of twelve and fourteen of twenty-four clusters
-received validation traffic. Increasing the number of
+received validation traffic. Four of the 24 clusters had just
+one training example each. This limits what the comparison
+can say about adequately trained specialists. Increasing the number of
 available specialists did not consistently raise agreement.
 The best clustered bank used six specialists and six FFNs.
 Its 86.20\% exceeded its shuffled control by 1.17 percentage
@@ -189,7 +191,12 @@ They use the same base draft (425c6ffb9fd1). We shuffle
 arm and prompt order with seed 1234. Each of five repeats
 uses the same 60 prompts in the same order across arms.
 We separate 20 first calls. All 1,200 warm calls returned
-64 tokens each.
+64 tokens each. The five Python prompts asked for a copy
+of the input first. All five target outputs stopped inside
+that fixture. All five JSON objects were incomplete.
+These times measure fixed prefixes. Excluding all three
+earthquake workloads leaves 45 prompts and time ratios of
+$1.63\times$ (shared) and $1.62\times$ (routed).
 
 The client clock runs from route selection through receipt
 of token IDs over a synchronous local pipe. It includes
@@ -222,6 +229,22 @@ matched with the routed draft despite a $2.02\times$ time
 ratio. Acceptance is a property of proposed tokens. It
 cannot certify the final sequence.
 
+\paragraph{First disagreements.}
+The two drafts returned identical IDs to each other on all
+60 prompts. Restricting the time ratios to the 50 exact
+prompts gives $1.74\times$ shared and $1.72\times$ routed.
+Both exclusions are descriptive and change the task mix.
+
+[V] For each draft we replayed the ten first differences
+from repeat one. We rebuilt the target cache sequentially
+through the prefix before the disputed block, then compared
+single-token calls with the recorded verification block at
+the same output position. All ten sequential choices matched
+the original reference. The block alone reproduced the live
+choice in five shared and four routed cases. Earlier execution
+history may matter in the rest. [U] We cannot attribute
+the disagreements to a specific kernel or rollback error.
+
 \WorkloadTable
 Table~\ref{tab:workload} shows the risk of pooling workload
 results. For example, English finance had the largest
@@ -240,7 +263,8 @@ activity. Removing a prompt--repeat set if any arm had
 either flag left 100 matched sets across 50 prompts. Both
 drafts gave $1.72\times$ on this subset. This descriptive
 check changes the prompt mix and cannot remove all
-effects of interruption.
+effects of interruption. The reported ratios exclude failed
+attempts and cannot predict sustained service throughput.
 
 \section{A Separate Workload Check}
 \TimingTable

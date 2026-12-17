@@ -63,6 +63,14 @@ struct Decoder {
         }
         if(llama_process(ctx,LLAMA_PROCESS_TYPE_DECODE,batch)) throw std::runtime_error("decode");
     }
+    json top_two(int index) {
+        const auto * x=llama_get_logits_ith(ctx,index);
+        int first=best(index), second=first==0 ? 1 : 0;
+        for(int i=0;i<nv;++i)
+            if(i!=first && x[i]>x[second]) second=i;
+        return {{"first",first},{"second",second},{"logit",x[first]},
+                {"runner_up",x[second]},{"margin",x[first]-x[second]}};
+    }
     int best(int index=-1) {
         auto * x=llama_get_logits_ith(ctx,index);
         if(!x) throw std::runtime_error("logits");
@@ -88,7 +96,11 @@ int main(int argc,char ** argv) try {
     while (std::getline(std::cin,line)) {
         auto row=json::parse(line);
         auto text=row.at("prompt").get<std::string>();
-        int pos=row.at("prompt_n"), limit=64, gamma=draft ? 4 : 0;
+        int pos=row.at("prompt_n"), limit=row.value("cap",64), gamma=draft ? 4 : 0;
+        const int probe=row.value("diagnose_at",-1);
+        const bool direct=row.value("direct",false);
+        if(limit<=0 || limit>512 || probe>=limit) throw std::runtime_error("bad limit or probe");
+        if(!pos && direct) pos=-llama_tokenize(vocab,text.data(),text.size(),nullptr,0,true,true);
         if (pos<=0 || pos+limit>2048) throw std::runtime_error("bad length");
         Tokens prefix(pos);
         auto t0=Clock::now();
@@ -103,8 +115,14 @@ int main(int argc,char ** argv) try {
         target.feed(prefix,0);
         int pending=target.best();
         auto elapsed=[](auto start){return std::chrono::duration<double,std::milli>(Clock::now()-start).count();};
-        std::cout << json{{"prefill_ms",elapsed(t0)}}.dump() << std::endl;
-        if (!std::getline(std::cin,line) || line!="go") throw std::runtime_error("controller");
+        const double prefill=elapsed(t0);
+        if(!direct) {
+            std::cout << json{{"prefill_ms",prefill}}.dump() << std::endl;
+            if (!std::getline(std::cin,line) || line!="go") throw std::runtime_error("controller");
+        }
+        json diagnostic;
+        Tokens probe_block;
+        int probe_pos=-1, probe_index=-1;
         t0=Clock::now();
         Tokens output;
         int accepted=0,proposed=0;
@@ -125,6 +143,13 @@ int main(int argc,char ** argv) try {
             int hits=0;
             while (true) {
                 pending=target.best(hits);
+                // The next output index is the size of the committed prefix.
+                if(probe==int(output.size())) {
+                    diagnostic["live"]=target.top_two(hits);
+                    probe_block=verify;
+                    probe_pos=pos;
+                    probe_index=hits;
+                }
                 if (hits==n || pending!=verify[hits+1] || llama_vocab_is_eog(vocab,pending)) break;
                 output.push_back(pending);
                 ++hits;
@@ -138,8 +163,39 @@ int main(int argc,char ** argv) try {
                 draft->trim(pos);
             }
         }
-        std::cout << json{{"decode_ms",elapsed(t0)},{"tokens",output},{"proposed",proposed},
-                          {"accepted",accepted}}.dump() << std::endl;
+        json result={{"decode_ms",elapsed(t0)},{"tokens",output},{"proposed",proposed},
+                     {"accepted",accepted},{"prefill_ms",prefill},{"prompt_n",prefix.size()},
+                     {"ended",llama_vocab_is_eog(vocab,pending)}};
+        if(probe>=0) {
+            if(probe_pos<0 || probe_pos+probe_index+1!=int(prefix.size())+probe ||
+               probe>=int(output.size())) throw std::runtime_error("missing probe or position mismatch");
+            // Rebuild the cache from identical tokens for each contrast. Change
+            // only the final block's batch shape on a common sequential history.
+            int before=probe_pos-int(prefix.size());
+            for(int i=0;i<=probe_index;++i)
+                if(probe_block.at(i)!=output.at(before+i)) throw std::runtime_error("prefix mismatch");
+            for(bool batched:{false,true}) {
+                target.clear();
+                target.feed(prefix,0);
+                for(int i=0;i<(batched ? before : probe);++i)
+                    target.feed({output.at(i)},int(prefix.size())+i);
+                if(batched) target.feed(probe_block,probe_pos,true);
+                diagnostic[batched ? "batch" : "sequential"]=target.top_two(batched ? probe_index : -1);
+            }
+            diagnostic["size"]=probe_block.size();
+            diagnostic["index"]=probe_index;
+            result["probe"]=diagnostic;
+        }
+        std::cout << result.dump() << std::endl;
+        if(row.value("text",false)) {
+            // A second response is outside the client timer.
+            std::string decoded(256*output.size()+16,' ');
+            int count=llama_detokenize(vocab,output.data(),int(output.size()),decoded.data(),
+                                       int(decoded.size()),false,true);
+            if(count<0) throw std::runtime_error("detokenization failed");
+            decoded.resize(count);
+            std::cout << json(decoded).dump(-1,' ',false,json::error_handler_t::replace) << std::endl;
+        }
     }
     return 0;
 } catch(const std::exception & e) {

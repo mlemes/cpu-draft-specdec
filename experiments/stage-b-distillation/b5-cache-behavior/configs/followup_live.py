@@ -17,7 +17,7 @@ SHARED = OLD/'Q8_0-1536-1000000-1-6-shared/bank.bin'
 SELECTED = OLD/'Q8_0-1536-1000000-6-6-cluster/bank.bin'
 
 
-def live(rc, binary, bank, select, cap, items, emit, log):
+def live(rc, binary, bank, select, cap, items, emit, log, *, gamma=None):
     check_host(rc)
     tasks = rc.root/GROUP_NAME/'tasks'
     cmd = [sys.executable, '-m', 'measure.exec_in_group', tasks, '--',
@@ -37,6 +37,8 @@ def live(rc, binary, bank, select, cap, items, emit, log):
                 before = host(rc)
                 request = dict(prompt=item['prompt'], prompt_n=item.get('prompt_n', 0),
                                cap=cap, direct=True, text=True, diagnose_at=item.get('at', -1))
+                if gamma is not None:
+                    request['gamma'] = gamma
                 start = time.perf_counter_ns()
                 request['route'] = select(item)
                 routed = time.perf_counter_ns()
@@ -44,6 +46,8 @@ def live(rc, binary, bank, select, cap, items, emit, log):
                 line = proc.stdout.readline()
                 stop = time.perf_counter_ns()
                 result = json.loads(line)
+                if gamma is not None and result.get('gamma') != gamma:
+                    raise ValueError('worker block length mismatch')
                 text = json.loads(proc.stdout.readline())
                 after = host(rc)
                 emit(dict(id=item['id'], domain=item['domain'], state=state,

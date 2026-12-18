@@ -85,3 +85,7 @@
 [V] Each bank carries its base GGUF path, expected tensor byte count and prompt router. The new live worker uses the same direct timing boundaries for Q4_K_M and Q8_0. Matched counts share a router. The single active FFN suffix occupies six layers.
 
 [V] The joint trainer samples one expert, updates the six active FFNs on target labels and updates a linear router on the selected experts’ costs. Inactive training states live in host memory. The exported CPU router consumes only prompt features and uses deterministic argmax. [Updated XP plan](XP-plan.md).
+
+### Block length follow-up, 2026-12-18
+
+[V] The b5 block sweep reuses the shared Q8_0 bank and the greedy live worker. The controller sends a per-request maximum of 2, 4 or 6 draft tokens, or zero for the target alone. The worker checks and returns that setting. Calls that omit it retain the four-guess default with a draft. One exclusive controller lock serializes the expert sweep and this follow-up.

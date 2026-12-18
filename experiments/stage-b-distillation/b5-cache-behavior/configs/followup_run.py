@@ -87,7 +87,7 @@ def observe(root, rc, split, model, banks, route):
     report(out,result)
 
 
-def report(out, results):
+def report(out, results, *, comparisons=('shared','original','shuffled'), control='balanced'):
     summary = {}
     refs = results['target']
     flagged = {(r['repeat'],r['id']) for rows in results.values() for r in rows
@@ -138,8 +138,8 @@ def report(out, results):
             clean_requests=len(clean), clean_ms=mean(clean) if clean else None,
             restart_rows=sum(bool(r.get('after_restart')) for r in rows),
             unavailable_boundaries=sum(r[t]['mbm_llc'] is None for r in rows for t in ('before','after')))
-    for a in ('shared','original','shuffled'):
-        summary[a+'_over_balanced_ci'] = ratio(times[a],times['balanced'])
+    for a in comparisons:
+        summary[f'{a}_over_{control}_ci'] = ratio(times[a],times[control])
     write(out/'agreement.json',audit)
     write(out/'summary.json',summary)
 

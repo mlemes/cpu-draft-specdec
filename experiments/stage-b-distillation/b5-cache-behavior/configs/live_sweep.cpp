@@ -96,7 +96,10 @@ int main(int argc,char ** argv) try {
     while (std::getline(std::cin,line)) {
         auto row=json::parse(line);
         auto text=row.at("prompt").get<std::string>();
-        int pos=row.at("prompt_n"), limit=row.value("cap",64), gamma=draft ? 4 : 0;
+        int pos=row.at("prompt_n"), limit=row.value("cap",64);
+        const int gamma=row.value("gamma",draft ? 4 : 0);
+        if (draft ? (gamma!=2 && gamma!=4 && gamma!=6) : gamma!=0)
+            throw std::runtime_error("invalid speculation length");
         const int probe=row.value("diagnose_at",-1);
         const bool direct=row.value("direct",false);
         if(limit<=0 || limit>512 || probe>=limit) throw std::runtime_error("bad limit or probe");
@@ -166,6 +169,7 @@ int main(int argc,char ** argv) try {
         json result={{"decode_ms",elapsed(t0)},{"tokens",output},{"proposed",proposed},
                      {"accepted",accepted},{"prefill_ms",prefill},{"prompt_n",prefix.size()},
                      {"ended",llama_vocab_is_eog(vocab,pending)}};
+        if (row.contains("gamma")) result["gamma"]=gamma;
         if(probe>=0) {
             if(probe_pos<0 || probe_pos+probe_index+1!=int(prefix.size())+probe ||
                probe>=int(output.size())) throw std::runtime_error("missing probe or position mismatch");

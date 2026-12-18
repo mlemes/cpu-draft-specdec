@@ -60,3 +60,7 @@ The C1 probe writes manifests and per-request metrics under `experiments/stage-c
 [V] Both profiles consume identical training assignments per count. The separate cache journals feed paired per-prompt gains over each shared baseline in `expert-counts/cache/agreement_contrasts.json`. The combined live report checks identical routing between profiles before comparing timings.
 
 [V] Training-only centroid scores feed the joint router. The selected suffix returns per-request loss for the router update. Saved route histories, optimizer states and router weights support restart. Cache and live comparisons pair joint and independent banks by profile, count, prompt and repeat. [Updated XP plan](XP-plan.md).
+
+### Block length follow-up, 2026-12-18
+
+[V] The parent test digest and shared Q8_0 model hashes gate the new `block-lengths/` manifest. Each repeat has a target journal and separate g2, g4 and g6 journals. Resume checks the request order and block lengths. Warm responses supply `agreement.json`, `summary.json` and `cache.json`. Cache statistics exclude missing boundaries, MBM resets and zero-token replies, retaining valid occupancy decreases. Request-level MBM includes prefill. The group occupancy gauge does not identify individual weights.

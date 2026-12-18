@@ -125,3 +125,11 @@
 ### Acquisition note · 17 December 2026
 
 [V] The parent benchmark shared the desktop with development work. The full software test run overlapped repeat index 2 of the original six-way Q8 bank from 14:12:34 to 14:13:16 Brasília time. Data packaging and publication also overlapped that acquisition period. [U] These activities may affect timing. Keep the full results and check sensitivity to omitting repeat index 2 across all arms before interpreting small differences.
+
+## Block length follow-up, 2026-12-18
+
+[V] The follow-up holds the shared Q8_0 draft fixed at width 1,536 with six adapted FFNs. It uses the same 360 development test prompts, Qwen3-8B target and 256-token output cap. The runner shuffles prompts once per repeat and runs target-only and blocks of up to 2, 4 and 6 guesses in shuffled order. All four conditions are acquired fresh over five repeats for 7,200 warm requests. The shared draft avoids any change in routing. This is an exploratory reuse of the test set.
+
+[V] From the repository root, run `bash experiments/stage-b-distillation/b5-cache-behavior/configs/run_block_sweep.sh /mnt/hdd1/cpu-draft-specdec/runs/followup-20261217` to start or resume. The launcher waits for the expert sweep lock and checks both final reports. A missing report stops the follow-up.
+
+[V] Compare target-relative local client latency, paired time ratios against four guesses, proposal acceptance, exact token and termination matches, and p95 latency. Only the actually proposed tokens count as proposals. A block can end early at the output cap or an end token. Counters cover the whole request and the resctrl group. They cannot establish continuous residency of the draft weights.

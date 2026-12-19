@@ -1,6 +1,6 @@
 # More layers at lower precision
 
-> [V] Historical development experiment. The [completed progressive sweep](results/progressive-20261216/notes.md) compares the selected bank and a matched shared control in live generation. The protocols and prompts differ.
+> [V] Historical development experiment. The [completed progressive sweep](results/progressive-20261216/notes.md) compares the selected bank and a matched shared control in live generation. The [subsequent 360-prompt comparison](results/followup-20261217/notes.md) covers Q8 and Q4 specialists and a separate shared-Q8 block-length test. The protocols and prompts differ.
 
 [V] Development setup, 2026-12-15 local time. The [preparation manifest](configs/depth-inventory.json) pins eight exports, the separate paper reference, source checkpoints, input hashes and lookup map. Preparing files performs no inference. [V] The [completed monitored sweep](results/depth-20261216T030126Z/notes.md) reports timing, next-token agreement and group-level evidence of cache reuse.
 

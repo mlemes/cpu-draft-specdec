@@ -1,4 +1,6 @@
-# B5 review follow-up · 2026-12-17
+# B5 review follow-up · December 17–18, 2026
+
+[V] **Complete.** [Specialist and length results](results/followup-20261217/notes.md) · [All workloads](results/followup-20261217/workloads.csv) · [Evidence map](#completed-results-and-export-map). The 21-condition study and the separate block comparison used the same 360 prompts. Neither study found a draft that matched all target outputs.
 
 [V] This is a separate development run. The original [22 screens and 60-prompt results](results/progressive-20261216/notes.md) are frozen. The manuscript reports their fixed-length timings and the diagnostic replay below. The new training and evaluation must stay separate from those numbers.
 
@@ -56,3 +58,25 @@ bash experiments/stage-b-distillation/b5-cache-behavior/configs/run_followup.sh 
 ```sh
 bash experiments/stage-b-distillation/b5-cache-behavior/configs/run_expert_counts.sh /mnt/hdd1/cpu-draft-specdec/runs/followup-20261217
 ```
+
+## Block length protocol
+
+[V] The [pinned block runner](https://github.com/mlemes/cpu-draft-specdec/blob/1bf1ce81d24eeab7b586027f7ef6345e470ae016/experiments/stage-b-distillation/b5-cache-behavior/configs/block_sweep.py) varies only the maximum number of guesses for the shared Q8 draft. It reacquires the target, uses five randomized repeats and stores 20 journals. Each journal has one first call followed by 360 warm requests. Two, four and six are maxima because the cap or termination can shorten a block. Report acceptance per proposed token and the speedup against this run's target. The original specialist comparison retains its own four-guess results.
+
+[V] The [length results](results/followup-20261217/notes.md#two-four-and-six-guesses) include an analysis excluding swap-affected sets. The primary estimates retain every completed warm request. The block runner is pinned separately from the specialist runner. Its [launcher](https://github.com/mlemes/cpu-draft-specdec/blob/1bf1ce81d24eeab7b586027f7ef6345e470ae016/experiments/stage-b-distillation/b5-cache-behavior/configs/run_block_sweep.sh) requires both earlier reports and the hardware lock.
+
+## Completed results and export map
+
+[V] Paths in the left column are relative to `/mnt/hdd1/cpu-draft-specdec/runs/followup-20261217/`. Unaggregated journals remain on the measurement host. The [run index](results/followup-20261217/run-index.json) records manifest digests, acquisition checkouts, the llama.cpp revision and selected input and binary hashes. The run date in the directory is its start date.
+
+| Local source | Repository evidence | Interpretation |
+|---|---|---|
+| `cache/summary.json`, `expert-counts/cache/summary.json` | [CPU probes](results/followup-20261217/probes.json) | 9 parent and 16 extension conditions. Top-1 is a mean of per-request rates at 14 ways. The traffic ratio compares 14 with four ways on 36 paired prompts. |
+| `expert-counts/cache/{agreement,joint}_contrasts.json` | [Width and precision interaction](results/followup-20261217/interaction.json), [joint differences](results/followup-20261217/joint.json) | Paired validation contrasts in percentage points |
+| `allocation/counts.json`, `expert-counts/<arm>/counts.json` | [Six-way allocation](results/followup-20261217/coverage.json), [extension exposure](results/followup-20261217/training.json) | Distinct examples and supervised positions. Extension totals count two epochs. |
+| `expert-counts/final/expert_counts.json` | [Routing and time ratios](results/followup-20261217/routing.json) | Per-expert validation and final counts, coverage flags and matched comparisons |
+| `expert-counts/final/summary.json` | [Four-guess results](results/followup-20261217/live.json) | Five parent conditions and 16 new ones. Filtered sets use the union of flags across all 21. |
+| `block-lengths/summary.json`, `block-lengths/cache.json` | [Length results](results/followup-20261217/blocks.json), [group counters](results/followup-20261217/block-counters.json) | New four-condition acquisition. The counter scope includes prefill. |
+| `final/`, `expert-counts/final/`, `block-lengths/` warm journals and summaries | [Repeat means](results/followup-20261217/repeats.csv), [workloads](results/followup-20261217/workloads.csv) | `experts` and `length` identify independent target timings. The sensitivity ratio omits repeat index 2 on both sides. |
+
+[V] The JSON arrays for ratios and contrasts give the point estimate, lower bound and upper bound. The common test SHA-256 begins `3159426f`. [U] Reusing development prompts and the acquisition team's own evaluation pipeline limits external validity. Source dates do not establish first publication of every passage.

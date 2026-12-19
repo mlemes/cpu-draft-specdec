@@ -1,6 +1,6 @@
 # One learned specialist per request
 
-> [V] Historical development experiment. The [completed progressive sweep](results/progressive-20261216/notes.md) compares the selected bank and a matched shared control in live generation. The protocols and prompts differ.
+> [V] Historical development experiment. The [completed progressive sweep](results/progressive-20261216/notes.md) compares the selected bank and a matched shared control in live generation. The [subsequent 360-prompt comparison](results/followup-20261217/notes.md) covers Q8 and Q4 specialists and a separate shared-Q8 block-length test. The protocols and prompts differ.
 
 [V] Development pilot on 2026-12-16. [Results](results/specialists-20261216T160743Z/notes.md) · [Record provenance](results/specialists-20261216T160743Z/sources.json) · [Run manifest](results/specialists-20261216T160743Z/manifest.json)
 

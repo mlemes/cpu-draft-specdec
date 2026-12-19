@@ -1,6 +1,6 @@
 # Data flow
 
-[V] December 17, 2026. The [completed development sweep](../experiments/stage-b-distillation/b5-cache-behavior/results/progressive-20261216/notes.md) uses a sequential local worker. The original research design below also describes planned components.
+[V] December 18, 2026. The [completed specialist and length studies](../experiments/stage-b-distillation/b5-cache-behavior/results/followup-20261217/notes.md) cover 360 final prompts. See the [latest protocol](#completed-b5-exports--december-18-2026). The earlier [60-prompt sweep](../experiments/stage-b-distillation/b5-cache-behavior/results/progressive-20261216/notes.md) uses a sequential local worker. The original research design below also describes planned components.
 
 Large artifacts live under `/mnt/hdd1/cpu-draft-specdec/` (abbreviated `$HDD` below). Only small results and manifests are committed.
 
@@ -57,6 +57,14 @@ The C1 probe writes manifests and per-request metrics under `experiments/stage-c
 
 [V] The [expert-count extension](../experiments/stage-b-distillation/b5-cache-behavior/followup.md#additional-expert-counts--december-17-2026) adds balanced banks of 12, 18 and 24 specialists. The original manifests and target journals supply the input digests and paired prompt order. Separate training, probe and live journals under `expert-counts/` feed a combined report without editing the parent results.
 
-[V] Both profiles consume identical training assignments per count. The separate cache journals feed paired per-prompt gains over each shared baseline in `expert-counts/cache/agreement_contrasts.json`. The combined live report checks identical routing between profiles before comparing timings.
+[V] Independent profiles consume identical training assignments per count. The separate cache journals feed paired per-prompt gains over each shared baseline in `expert-counts/cache/agreement_contrasts.json`. The combined live report checks identical routing between profiles before comparing timings.
 
 [V] Training-only centroid scores feed the joint router. The selected suffix returns per-request loss for the router update. Saved route histories, optimizer states and router weights support restart. Cache and live comparisons pair joint and independent banks by profile, count, prompt and repeat. [Updated XP plan](XP-plan.md).
+
+### Completed B5 exports · December 18, 2026
+
+[V] The parent produced five four-guess live conditions, including the target. The extension replayed its prompt order and paired 16 additional arms with the parent target. The combined [live summary](../experiments/stage-b-distillation/b5-cache-behavior/results/followup-20261217/live.json) applies the swap and restart filter across all 21 arms. The [training exposure](../experiments/stage-b-distillation/b5-cache-behavior/results/followup-20261217/training.json) and [route counts](../experiments/stage-b-distillation/b5-cache-behavior/results/followup-20261217/routing.json) preserve zero-use experts. Coverage failures stay visible as diagnostics.
+
+[V] The block acquisition verified the parent test digest and shared weights. It wrote an independent target and three draft journals per repeat under `block-lengths/`. Resume checks prompt order and the maximum guess count. Five sets of paired warm rows fed the [length summary](../experiments/stage-b-distillation/b5-cache-behavior/results/followup-20261217/blocks.json). A missing counter boundary excludes only the counter pair. Target-only measurements never cross between the two live analyses.
+
+[V] [Source mapping](../experiments/stage-b-distillation/b5-cache-behavior/followup.md#completed-results-and-export-map) · [Run fingerprints](../experiments/stage-b-distillation/b5-cache-behavior/results/followup-20261217/run-index.json). The repository exports aggregates. Local journals retain unaggregated IDs, termination, replies and counter samples.

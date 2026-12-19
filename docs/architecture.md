@@ -1,8 +1,8 @@
 # Architecture
 
-[V] December 17, 2026. The [completed development sweep](../experiments/stage-b-distillation/b5-cache-behavior/results/progressive-20261216/notes.md) uses a sequential local worker. The original research design below also describes planned components.
+[V] December 18, 2026. The [completed specialist and length studies](../experiments/stage-b-distillation/b5-cache-behavior/results/followup-20261217/notes.md) cover 360 final prompts. See the [latest protocol](#sequential-drafting-and-block-length--december-18-2026). The earlier [60-prompt sweep](../experiments/stage-b-distillation/b5-cache-behavior/results/progressive-20261216/notes.md) uses a sequential local worker. The original research design below also describes planned components.
 
-## Measured configuration
+## Measured configuration in the 60-prompt sweep
 
 [V] The [live worker](../experiments/stage-b-distillation/b5-cache-behavior/configs/live_sweep.cpp) uses a CPU Q8_0 student (hidden 512, FFN 1,536) and CUDA Qwen3-8B Q4_K_M. A TF-IDF centroid chooses one of six suffixes for the request. The [bank](../experiments/stage-b-distillation/b5-cache-behavior/configs/specialist_bank.h) copies six layers of quantized gate, up and down projections into existing slots when the route changes. A shared control uses the same slots and a single suffix. Drafting precedes verification. No overlap or per-token routing is used in this comparison.
 
@@ -82,6 +82,14 @@
 
 [V] The [expert-count extension](../experiments/stage-b-distillation/b5-cache-behavior/followup.md#additional-expert-counts--december-17-2026) adds balanced banks of 12, 18 and 24 specialists. The controller waits on the same hardware lock, reuses the existing CPU probe and live worker, and loads one six-layer suffix per request.
 
-[V] Each bank carries its base GGUF path, expected tensor byte count and prompt router. The new live worker uses the same direct timing boundaries for Q4_K_M and Q8_0. Matched counts share a router. The single active FFN suffix occupies six layers.
+[V] Each bank carries its base GGUF path, expected tensor byte count and prompt router. The new live worker uses the same direct timing boundaries for Q4_K_M and Q8_0. Matched independent counts share a router. Joint banks learn separate routers. The single active FFN suffix occupies six layers.
 
 [V] The joint trainer samples one expert, updates the six active FFNs on target labels and updates a linear router on the selected experts’ costs. Inactive training states live in host memory. The exported CPU router consumes only prompt features and uses deterministic argmax. [Updated XP plan](XP-plan.md).
+
+### Sequential drafting and block length · December 18, 2026
+
+[V] The [completed comparison](../experiments/stage-b-distillation/b5-cache-behavior/results/followup-20261217/notes.md) uses a 12-layer Qwen3-0.6B derivative with 512 hidden units and a 32,768-ID head. Q8_0 uses 1,536-wide FFNs and Q4_K_M uses 3,072. One prompt selects one suffix for the final six FFNs. Shared, independent and joint banks use the same sequential CPU loop. The learned router makes one deterministic choice at inference. The independent banks alone share their routing assignments across widths.
+
+[V] The [block runner](https://github.com/mlemes/cpu-draft-specdec/blob/1bf1ce81d24eeab7b586027f7ef6345e470ae016/experiments/stage-b-distillation/b5-cache-behavior/configs/block_sweep.py) sends the worker a maximum of 2, 4 or 6 guesses with the shared Q8 weights, or zero for the GPU alone. The worker checks the limit and echoes it. The CPU proposes sequentially, then the GPU verifies the block. The engines roll back rejected history. The controller records ID receipt before reading text or sampling counters. The desktop lock serializes acquisitions.
+
+[V] The traffic screen passed for all 25 CPU configurations. The longest run can touch more input rows than the original five-row estimate covers. [U] CAT capacity and group counters cannot establish continuous weight residency.

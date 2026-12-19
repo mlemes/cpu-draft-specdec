@@ -2,7 +2,7 @@
 
 [V] **Completed December 17, 2026 UTC.** [Results and sensitivity analysis](results/progressive-20261216/notes.md) · [Final summary](results/progressive-20261216/summary.json) · [Screening evidence](results/progressive-20261216/screens.json). The shared and clustered drafts achieved 1.73× and 1.71× over target alone. Both matched 50 of 60 greedy sequences.
 
-[V] [Follow-up and diagnostic replay](followup.md) distinguish the original fixed-prefix study from the longer generation protocol.
+[V] [Diagnostic replay](followup.md) covers the original fixed-prefix study. The [completed specialist and length results](results/followup-20261217/notes.md) use 360 prompts with a 256-token cap and separate target timings.
 
 [V] Development protocol, 2026-12-16. [Candidate generator](../../../src/train/sweep.py) · [Controller](configs/progressive_run.py) · [Live comparison](configs/final_sweep.py)
 

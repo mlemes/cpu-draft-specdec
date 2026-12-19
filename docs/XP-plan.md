@@ -1,10 +1,12 @@
 # XP plan · CPU speculative decoding with independent and joint expert training
 
-**Development study · 17 December 2026 · Ryzen 5 5500X3D and RTX 3070**
+**Completed development study · December 17–18, 2026 · Ryzen 5 5500X3D and RTX 3070**
+
+[V] [All conditions and results](../experiments/stage-b-distillation/b5-cache-behavior/results/followup-20261217/notes.md) · [Per-workload measurements](../experiments/stage-b-distillation/b5-cache-behavior/results/followup-20261217/workloads.csv). The specialist comparison completed 37,800 warm requests and 49,500 CPU probes. The separate length comparison added 7,200 warm requests. Both used the same 360 final prompts. No speculative condition passed exact greedy reproduction.
 
 **Question** — At fixed active depth and training budget, does training the router and experts together improve next-token agreement, full-output agreement or live latency? Does the effect depend on expert count or on the draft's width and quantization?
 
-[V] denotes a checked configuration, schedule or observation. [E] denotes an estimate with stated assumptions. [U] denotes an unresolved question. Counts below describe the planned schedule, conditional on passing the gates.
+[V] denotes a checked configuration, schedule or observation. [E] denotes an estimate with stated assumptions. [U] denotes an unresolved question. The tables retain the planned comparisons and decision criteria.
 
 [V] [Private dataset on Hugging Face](https://huggingface.co/datasets/mlemes/cpu-draft-specdec-fresh12/tree/3425a9343db90a1ffbf4d47cdf81ed2817d2fdb9) · Revision `3425a9343db90a1ffbf4d47cdf81ed2817d2fdb9`. The `prompts` configuration contains train, validation and test records. Join the `teacher` training configuration on `id` for the exact prompt and answer IDs. The two views refer to the same 6,378 training records. All six uploaded files were downloaded and verified by SHA-256.
 
@@ -25,7 +27,7 @@
 | Original Q8 six-expert bank with natural cluster assignments | Compare with the token-balanced independent Q8 six-expert bank |
 | Same balanced Q8 six-expert bank with permuted routes | Test routing while retaining the same weights and route histogram |
 
-[V] The five-condition parent measures these controls plus shared Q8 and balanced independent Q8 at six experts. The queued extension adds the remaining eight independent or shared conditions and eight joint conditions. Those 16 new conditions are shuffled within repeats. They replay each parent target's prompt order. The parent runs earlier. Time drift can affect comparisons with it, particularly the Q8 six-expert joint comparison.
+[V] The five-condition parent measured these controls plus shared Q8 and balanced independent Q8 at six experts. The extension added the remaining eight independent or shared conditions and eight joint conditions. The 16 new conditions ran in shuffled order within repeats. They used the earlier parent target's prompt order. Time drift can affect comparisons with it, particularly the Q8 six-expert joint comparison.
 
 ## 2. What changes during training
 
@@ -89,7 +91,7 @@
 | US Treasury and Brazilian central bank | English finance, Portuguese finance |
 | Federal Register and Brazilian Chamber of Deputies | English law, Portuguese law |
 
-[V] Training records are dated after April 29, 2025 in 2025. Holdouts use 2026 observations, filings or publications. The split guard screens source groups, normalized material, near-duplicates and repeated finance dates within workloads. Check normalized target answers against training examples before releasing aggregates. [U] Source dates cannot prove that every passage first became public after the models' release. These constructed tasks reuse source families and instruction wording. The final prompts have already informed follow-up decisions through partial results. Treat all extensions as exploratory. Independent sealed evaluation remains required before publication.
+[V] Training records date from May through December 2025. Holdouts use 2026 observations, filings or publications. The split guard screens source groups, normalized material, near-duplicates and repeated finance dates within workloads. The parent and length runs flagged no normalized target-answer collisions with training examples. [U] Source dates cannot prove that every passage first became public after the models' release. These constructed tasks reuse source families and instruction wording. The final prompts have already informed follow-up decisions through partial results. Treat all extensions as exploratory. Independent sealed evaluation remains required before publication.
 
 [V] The GPU target is Qwen3-8B Q4_K_M. The CPU draft runs on six pinned cores with SMT off, the performance governor and 14 cache ways. Batch size is one. Use a 2,048-token context, greedy decoding, up to four sequential guesses per verification block, and end of generation or a 256-token cap. Seed 1234 controls training and scheduling. The local pipe timer spans routing to receipt of IDs, including tokenization, prefill, drafting, verification and rollback. Startup, recovery, counter reads and detokenization are excluded. Counter reads are attempted outside the live timer. Missing reads are recorded. First calls are separate from warm observations.
 
@@ -104,13 +106,14 @@
 
 ## 6. Schedule, recovery and evidence
 
-| Scheduled work | Conditions | Warm observations | Separate first calls |
+| Completed work | Conditions | Warm observations | Separate first calls |
 |---|---:|---:|---:|
 | Live generation | 21 | 37,800 | 105 |
 | CPU probes | 25 | 49,500 | 250 |
-| Total | — | 87,300 | 355 |
+| Block length including fresh target | 4 | 7,200 | 20 |
+| Total | — | 94,500 | 375 |
 
-[V] These counts exclude validation reference generation, training, replay and discarded attempts. The original five-arm acquisition is separate from the 16-arm extension. The extension waits on the hardware lock and verifies the parent summary and inputs before training. It shuffles all new arms within each repeat. The planned counts are conditional on all checks passing.
+[V] These counts exclude validation reference generation, training, replay and discarded attempts. The original five-arm acquisition is separate from the 16-arm extension. The extension waited on the hardware lock and verified the parent summary and inputs before training. It shuffled all new arms within each repeat. All 25 probes passed the cache screen. Fourteen banks remained diagnostic because of validation coverage.
 
 [V] Local run directory is `/mnt/hdd1/cpu-draft-specdec/runs/followup-20261217/`. The parent service is `specdec-followup-eval-20261217`. The extension is `specdec-expert-counts-20261217`. Check `controller.log` and `expert-counts.log`. Each committed request is synced. The joint trainer checks for a checkpoint after each router window once 60 seconds have elapsed and also saves at the final window. It saves expert weights and optimizer states, router, sampled routes, random state and metric offset. [U] Window time and disk writes can extend the interval. Relaunch after a reboot requires restoring the operator's host settings.
 
@@ -125,3 +128,11 @@
 ### Acquisition note · 17 December 2026
 
 [V] The parent benchmark shared the desktop with development work. The full software test run overlapped repeat index 2 of the original six-way Q8 bank from 14:12:34 to 14:13:16 Brasília time. Data packaging and publication also overlapped that acquisition period. [U] These activities may affect timing. Keep the full results and check sensitivity to omitting repeat index 2 across all arms before interpreting small differences.
+
+[V] [Repeat sensitivity](../experiments/stage-b-distillation/b5-cache-behavior/results/followup-20261217/repeats.csv) shows that excluding repeat 2 changes shared Q8 from 1.024× to 1.021× and balanced Q8 from 1.018× to 1.030×. Their ordering is sensitive to repeat selection.
+
+## 7. Block length comparison · December 18, 2026
+
+[V] The [block experiment](../experiments/stage-b-distillation/b5-cache-behavior/results/followup-20261217/notes.md#two-four-and-six-guesses) fixed the shared Q8 draft, suffix, target, test-set digest, cap and timing boundaries. It acquired the GPU target and maxima of 2, 4 and 6 sequential guesses in shuffled order in each repeat. Early termination and the cap can shorten a block. The denominator for acceptance is actual proposals. The reference for all three ratios is the newly acquired target.
+
+[V] In five repeats the two-guess mean was 1,883.9 ms against 1,944.8 ms target-only. The speedup interval includes one. Four and six guesses were slower than target-only. The fresh four-guess mean increased relative to the earlier acquisition. Desktop work and swap activity limit interpretation. [U] A general best block length remains unknown. The six-guess run has whole-request group counters and no separate seven-row residency demonstration.

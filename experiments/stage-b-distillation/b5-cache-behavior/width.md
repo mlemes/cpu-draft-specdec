@@ -1,6 +1,6 @@
 # Wider feed-forward layers at lower precision
 
-> [V] Historical development experiment. The [completed progressive sweep](results/progressive-20261216/notes.md) compares the selected bank and a matched shared control in live generation. The protocols and prompts differ.
+> [V] Historical development experiment. The [completed progressive sweep](results/progressive-20261216/notes.md) compares the selected bank and a matched shared control in live generation. The [subsequent 360-prompt comparison](results/followup-20261217/notes.md) covers Q8 and Q4 specialists and a separate shared-Q8 block-length test. The protocols and prompts differ.
 
 [V] Development experiment, 2026-12-16. The [depth protocol](depth.md) supplies the controls, prompts, worker and cache measurement method. The new comparison retains 12 layers and changes only the number of intermediate SwiGLU neurons retained per layer during structured pruning of Qwen3-0.6B.
 

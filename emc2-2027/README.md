@@ -1,5 +1,7 @@
 # Does a CPU Draft Need Specialists? Sequential Speculative Decoding on a Desktop
 
+[V] **Evidence update · December 18, 2026.** The [later specialist and block-length studies](../experiments/stage-b-distillation/b5-cache-behavior/results/followup-20261217/notes.md) use 360 prompts, a 256-token cap and a revised local timer. The PDFs report the earlier 60-prompt protocol. The larger study did not establish a latency advantage for six balanced specialists over shared Q8. The [ledger](evidence-ledger.md#later-development-evidence) separates the two new target baselines from the paper tables.
+
 [V] **EMC² 2027 work in progress, December 17, 2026.** [Named preprint](preview/paper.pdf) · [Evidence ledger](evidence-ledger.md) · [Author checklist](easychair.md) · [AI assistance](ai-assistance.md)
 
 [V] On a Ryzen 5 5500X3D and RTX 3070, mean local client time fell from 882.6 ms to 510.5 ms with a shared CPU draft and 515.1 ms with six specialists. Both matched the full target-only greedy sequence on 50 of 60 prompts. The paired comparison showed no clear speed advantage for specialization. [V] These are 64-token prefix timings. [Diagnostic replay](../experiments/stage-b-distillation/b5-cache-behavior/followup.md) found a batch effect on some first disagreements. [U] This is a development evaluation. Independent sealed verification and author review remain outstanding.

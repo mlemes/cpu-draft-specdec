@@ -1,5 +1,7 @@
 # A small CPU model that drafts for a large GPU model: speculative decoding and distillation on a desktop PC
 
+> [V] **December 18, 2026 update.** The [360-prompt development study](../experiments/stage-b-distillation/b5-cache-behavior/results/followup-20261217/notes.md) found no clear time advantage for six balanced specialists over a shared Q8 draft. The separate two-guess comparison measured 1.032× [0.995, 1.068] against its own target baseline. Exact token sequences and termination matched on 237/360 prompts. The historical measurements below use different protocols.
+
 > [V] **December 17, 2026 update.** The [later 12-workload sweep](../experiments/stage-b-distillation/b5-cache-behavior/results/progressive-20261216/notes.md) found 1.73× local client speedup for the shared draft and 1.71× for six specialists. Both matched 50/60 target-only sequences. These separate development measurements use new students and inputs. See the [current paper](../emc2-2027/preview/paper.pdf).
 
 > **Correction, 2026-12-15 [V].** This historical article predates a split audit. The teacher input used for the base JSON domain included 91/100 Hermes evaluation prompts and reference answers. We withdraw the Hermes comparisons and mixed text-match counts as evidence for unseen requests. The error arose in the original JSON split, independently of extra structured data. See the [corrected protocol](proposal.md#design-change-2026-12-15-json-split-correction-and-expanded-development-probe). [U] The magnitude of any inflation is unknown.

@@ -1,0 +1,26 @@
+{
+  "g2": {
+    "valid_requests": 1295,
+    "missing_requests": 505,
+    "mbm_bytes_per_token": 3265679.768030577,
+    "mean_end_llc_bytes": 81569281.1861004
+  },
+  "g4": {
+    "valid_requests": 1324,
+    "missing_requests": 476,
+    "mbm_bytes_per_token": 4549003.923893908,
+    "mean_end_llc_bytes": 81352833.93353474
+  },
+  "target": {
+    "valid_requests": 1345,
+    "missing_requests": 455,
+    "mbm_bytes_per_token": 667904.5324062578,
+    "mean_end_llc_bytes": 17552160.92788104
+  },
+  "g6": {
+    "valid_requests": 1326,
+    "missing_requests": 474,
+    "mbm_bytes_per_token": 6205248.974914919,
+    "mean_end_llc_bytes": 81281876.56108597
+  }
+}

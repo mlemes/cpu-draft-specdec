@@ -1,6 +1,6 @@
 # CPU draft, GPU target: cache-resident speculative decoding
 
-Original proposal dated 2026-11-20. [V] The [progressive development experiment](../experiments/stage-b-distillation/b5-cache-behavior/results/progressive-20261216/notes.md) completed on December 17, 2026 UTC. The original hypotheses and later design changes are recorded below.
+Original proposal dated 2026-11-20. [V] The [progressive development experiment](../experiments/stage-b-distillation/b5-cache-behavior/results/progressive-20261216/notes.md) completed on December 17, 2026 UTC. The [specialist and block-length studies](../experiments/stage-b-distillation/b5-cache-behavior/results/followup-20261217/notes.md) completed on December 18, 2026 Brasília time. The original hypotheses and later design changes are recorded below.
 
 ## Evidence labels
 
@@ -311,6 +311,12 @@ For EMC², freeze the original JSON23 GGUF and replace Hermes evaluation with in
 ### Design change 2026-12-17 · joint training
 
 [V] The [XP plan](XP-plan.md) adds eight paired joint conditions. Compare router and FFN co-adaptation with frozen routing and independently trained suffixes for Q8_0 and Q4_K_M at 6, 12, 18 and 24 experts. Shared parameters remain frozen during adaptation. Report actual training exposure, validation coverage and test utilization. [U] Joint training changes routing and exposure together. The contrast estimates the complete procedure on development prompts.
+
+### Design change 2026-12-18 · block length and completed specialist comparison
+
+[V] The [specialist study](../experiments/stage-b-distillation/b5-cache-behavior/results/followup-20261217/notes.md#four-guesses-across-21-conditions) completed 21 live conditions and 25 CPU probes. The shared and balanced six-way Q8 drafts matched 240 and 239 of 360 target sequences respectively, counting identical termination across all five repeats. The paired shared-to-balanced time ratio was 0.994 [0.985, 1.003]. Fourteen banks missed the validation coverage threshold. Every joint bank is diagnostic.
+
+[V] The [length comparison](../experiments/stage-b-distillation/b5-cache-behavior/results/followup-20261217/notes.md#two-four-and-six-guesses) reused the shared Q8 weights and final prompts, acquiring its own target baseline alongside two, four and six guesses. Mean local speedups over the target were 1.032×, 0.908× and 0.837×. The two-guess interval included parity and all three p95 times exceeded the target. The comparison used sequential CPU drafting. [U] These development results leave the correctness and independent evaluation gates open. Keep the original 60-prompt study separate.
 
 ### Adaptation cost model
 

@@ -1,14 +1,32 @@
 # CPU drafting for a GPU language model on a desktop
 
-[V] **[Updated experiment plan](docs/XP-plan.md)** · The December 17 follow-up compares independent and joint training at 6, 12, 18 and 24 experts on Q8 and Q4 drafts. The schedule covers 21 live and 25 CPU-probe conditions. [Private development dataset](https://huggingface.co/datasets/mlemes/cpu-draft-specdec-fresh12). [U] The expanded study is in progress.
+[V] **Development results · December 18, 2026.** On a Ryzen 5 5500X3D and RTX 3070, the shared Q8 draft and the balanced six-specialist bank had similar mean latency. Two guesses gave the lowest mean latency in the separate block-length study. **No draft matched the GPU target on all 360 prompts.** Use the target alone when exact greedy output matters.
 
-[V] **Development results · December 17, 2026.** On a Ryzen 5 5500X3D and RTX 3070, a shared CPU draft reduced mean local request time from 883 to 510 ms. Routing to six specialists took 515 ms. **Both drafts were faster than the GPU target alone, but each changed the greedy token sequence on 10 of 60 prompts.**
+[Full results](experiments/stage-b-distillation/b5-cache-behavior/results/followup-20261217/notes.md) · [Workloads](experiments/stage-b-distillation/b5-cache-behavior/results/followup-20261217/workloads.csv) · [Experiment plan](docs/XP-plan.md) · [Protocol](experiments/stage-b-distillation/b5-cache-behavior/followup.md) · [Private development dataset](https://huggingface.co/datasets/mlemes/cpu-draft-specdec-fresh12)
 
-[EMC² work-in-progress paper](emc2-2027/preview/paper.pdf) · [Source and audit](emc2-2027/README.md) · [Complete results](experiments/stage-b-distillation/b5-cache-behavior/results/progressive-20261216/notes.md) · [Protocol](experiments/stage-b-distillation/b5-cache-behavior/progressive.md)
+## Pruned Qwen3 draft on 360 prompts
 
-## Final comparison
+[V] Six CPU cores ran a 12-layer draft pruned from Qwen3-0.6B. Greedy Qwen3-8B Q4_K_M ran on the GPU. Each study used the same 12 workloads, five repeats per prompt and a 256-token cap. The local pipe timer runs from routing to receipt of IDs. Speedup is the study's target mean divided by the row mean. Exact counts require matching token IDs and termination in all five repeats.
 
-[V] **[Review and follow-up](experiments/stage-b-distillation/b5-cache-behavior/followup.md)** · The original numbers measure 64-token prefixes. The five Python fixtures and five JSON objects were incomplete. Both main drafts returned identical IDs to each other. Replaying the final verification block reproduced five shared and four routed disagreements on sequential history. The follow-up has 360 validation and 360 final prompts, a balanced specialist bank and separate counter probes. [U] New performance results are pending.
+| Study | Condition | Mean ms | p95 ms | Speedup [paired 95% CI] | Exact / 360 |
+|---|---|---:|---:|---:|---:|
+| Specialists | Target only | 1945.4 | 3433.0 | 1.000× | 360 |
+| Specialists | Shared Q8, 4 guesses | 1899.6 | 3733.2 | 1.024× [1.004, 1.046] | 240 |
+| Specialists | Balanced Q8, 6 experts, 4 guesses | 1910.2 | 3763.9 | 1.018× [0.996, 1.042] | 239 |
+| Block length | Fresh target only | 1944.8 | 3432.3 | 1.000× | 360 |
+| Block length | Shared Q8, 2 guesses | 1883.9 | 3469.7 | 1.032× [0.995, 1.068] | 237 |
+| Block length | Shared Q8, 4 guesses | 2142.9 | 4202.6 | 0.908× [0.861, 0.953] | 240 |
+| Block length | Shared Q8, 6 guesses | 2323.7 | 4639.5 | 0.837× [0.805, 0.868] | 240 |
+
+[V] The shared-to-balanced time ratio was 0.994 [0.985, 1.003]. Of 21 live conditions, 14 banks missed the validation coverage threshold, including all eight joint banks. The joint Q8 bank with 24 experts used only five on the final set. All 25 CPU probes passed the memory-traffic screen. [U] Group counters cannot prove continuous L3 residency.
+
+[V] The two-guess interval includes parity and its p95 exceeded the target's. Four guesses produced different timings across acquisitions. See [repeat means](experiments/stage-b-distillation/b5-cache-behavior/results/followup-20261217/repeats.csv) for variation and [the block comparison](experiments/stage-b-distillation/b5-cache-behavior/results/followup-20261217/notes.md#two-four-and-six-guesses) for swap sensitivity. JSON benefited at every length on these prompts. Six guesses slowed chat, Python and both legal workloads. [U] A general routing policy and task quality remain unverified.
+
+## Earlier 60-prompt study in the EMC² draft
+
+[Work-in-progress paper](emc2-2027/preview/paper.pdf) · [Source and audit](emc2-2027/README.md) · [Original results](experiments/stage-b-distillation/b5-cache-behavior/results/progressive-20261216/notes.md) · [Protocol](experiments/stage-b-distillation/b5-cache-behavior/progressive.md)
+
+[V] **[Review and follow-up](experiments/stage-b-distillation/b5-cache-behavior/followup.md)** · The original numbers measure 64-token prefixes. The five Python fixtures and five JSON objects were incomplete. Both main drafts returned identical IDs to each other. Replaying the final verification block reproduced five shared and four routed disagreements on sequential history. The later study uses a fresh target baseline and allows longer answers.
 
 [V] Batch one, greedy Qwen3-8B Q4_K_M on CUDA, 64 generated tokens and up to four sequential CPU guesses per round. Six threads use a 12-layer Q8_0 draft pruned from Qwen3-0.6B. We selected the configuration on 60 validation prompts, then compared four conditions on 60 different prompts from 12 workloads. Times include the local pipe exchange, prefill, routing, verification and rollback. They exclude startup and recovery time.
 
@@ -37,7 +55,7 @@
 
 ## Next steps
 
-[U] Replay the first divergent target decision at a matched prefix, repeat the comparison under independently sealed evaluation, and test whether batching or overlap changes the sequential result.
+[U] The cause of some greedy disagreements remains open. Replay the first differing token at matched prefixes and repeat the comparison under independently sealed evaluation.
 
 ## Project documentation
 

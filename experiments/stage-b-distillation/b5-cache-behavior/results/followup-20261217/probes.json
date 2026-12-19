@@ -1,0 +1,327 @@
+{
+  "1536-Q8_0": {
+    "traffic_ratio_ci": [
+      0.0679664887375641,
+      0.06749836766163099,
+      0.06850851132312817
+    ],
+    "eligible": true,
+    "top1": 0.5513429359518807,
+    "decode_us_per_token": 1711.2264966975883,
+    "end_group_occupancy_B": 84209390.93333334,
+    "restarted": 79,
+    "swap_flags": 0
+  },
+  "1536-Q4_K_M": {
+    "traffic_ratio_ci": [
+      0.0004065898191393836,
+      0.00033977586051669697,
+      0.0004853784294861867
+    ],
+    "eligible": true,
+    "top1": 0.549149432872888,
+    "decode_us_per_token": 1653.089325544913,
+    "end_group_occupancy_B": 82399723.52,
+    "restarted": 66,
+    "swap_flags": 1
+  },
+  "1536-Q6_K": {
+    "traffic_ratio_ci": [
+      0.008053523643165106,
+      0.007739145254761718,
+      0.008415110040840426
+    ],
+    "eligible": true,
+    "top1": 0.5513188773315189,
+    "decode_us_per_token": 1696.288946045214,
+    "end_group_occupancy_B": 83313022.29333334,
+    "restarted": 80,
+    "swap_flags": 0
+  },
+  "2048-Q6_K": {
+    "traffic_ratio_ci": [
+      0.012874478669043093,
+      0.01232072952690537,
+      0.013477374931767693
+    ],
+    "eligible": true,
+    "top1": 0.4450057412962523,
+    "decode_us_per_token": 1887.1228944868128,
+    "end_group_occupancy_B": 84726033.06666666,
+    "restarted": 71,
+    "swap_flags": 4
+  },
+  "2048-Q4_K_M": {
+    "traffic_ratio_ci": [
+      0.004358416422734244,
+      0.004150151624205604,
+      0.004606933980894364
+    ],
+    "eligible": true,
+    "top1": 0.44327872497190757,
+    "decode_us_per_token": 1720.4312103264074,
+    "end_group_occupancy_B": 83559956.48,
+    "restarted": 83,
+    "swap_flags": 0
+  },
+  "3072-Q4_K_M": {
+    "traffic_ratio_ci": [
+      0.01294494643339571,
+      0.012304098485177491,
+      0.013731276864032343
+    ],
+    "eligible": true,
+    "top1": 0.5430267170328793,
+    "decode_us_per_token": 1879.6031614074375,
+    "end_group_occupancy_B": 84924115.62666667,
+    "restarted": 73,
+    "swap_flags": 0
+  },
+  "shared": {
+    "traffic_ratio_ci": [
+      0.03335030983636649,
+      0.03262386114239421,
+      0.03412152480078406
+    ],
+    "eligible": true,
+    "top1": 0.5654660622567461,
+    "decode_us_per_token": 1675.7028731820687,
+    "end_group_occupancy_B": 84685073.06666666,
+    "restarted": 44,
+    "swap_flags": 1
+  },
+  "original": {
+    "traffic_ratio_ci": [
+      0.03476606361434633,
+      0.03405519816767851,
+      0.035544012479145036
+    ],
+    "eligible": true,
+    "top1": 0.5637954332576677,
+    "decode_us_per_token": 1711.108277797571,
+    "end_group_occupancy_B": 86387725.65333334,
+    "restarted": 65,
+    "swap_flags": 0
+  },
+  "balanced": {
+    "traffic_ratio_ci": [
+      0.03496041138011815,
+      0.03432644716758087,
+      0.035688023360496875
+    ],
+    "eligible": true,
+    "top1": 0.5612705519333582,
+    "decode_us_per_token": 1706.8333649354415,
+    "end_group_occupancy_B": 86289093.97333333,
+    "restarted": 65,
+    "swap_flags": 0
+  },
+  "q4-k1": {
+    "traffic_ratio_ci": [
+      0.026465790804721646,
+      0.02561263039227052,
+      0.02736450859025467
+    ],
+    "eligible": true,
+    "top1": 0.5505564830009352,
+    "decode_us_per_token": 2105.9417079203204,
+    "end_group_occupancy_B": 85226373.12,
+    "restarted": 200,
+    "swap_flags": 7
+  },
+  "q4-k6": {
+    "traffic_ratio_ci": [
+      0.027338108878021416,
+      0.02638005831131498,
+      0.028435831072848507
+    ],
+    "eligible": true,
+    "top1": 0.5547269714869809,
+    "decode_us_per_token": 2670.8416574373714,
+    "end_group_occupancy_B": 86085003.94666667,
+    "restarted": 124,
+    "swap_flags": 33
+  },
+  "k12": {
+    "traffic_ratio_ci": [
+      0.036046099612369986,
+      0.03510427702371111,
+      0.03709518594607826
+    ],
+    "eligible": true,
+    "top1": 0.5554661869284946,
+    "decode_us_per_token": 2916.2612185247312,
+    "end_group_occupancy_B": 86161353.38666667,
+    "restarted": 137,
+    "swap_flags": 42
+  },
+  "q4-k12": {
+    "traffic_ratio_ci": [
+      0.026674670022539294,
+      0.02574383926937962,
+      0.027678675011398056
+    ],
+    "eligible": true,
+    "top1": 0.5494009210814778,
+    "decode_us_per_token": 2628.5567047286017,
+    "end_group_occupancy_B": 86138006.18666667,
+    "restarted": 167,
+    "swap_flags": 35
+  },
+  "k18": {
+    "traffic_ratio_ci": [
+      0.034901667805140826,
+      0.03410325197847832,
+      0.03578844941482752
+    ],
+    "eligible": true,
+    "top1": 0.555161542631839,
+    "decode_us_per_token": 1942.6997510954275,
+    "end_group_occupancy_B": 86226452.48,
+    "restarted": 139,
+    "swap_flags": 2
+  },
+  "q4-k18": {
+    "traffic_ratio_ci": [
+      0.026931226900084697,
+      0.025962266446946627,
+      0.028018193037824796
+    ],
+    "eligible": true,
+    "top1": 0.5469594498313578,
+    "decode_us_per_token": 2137.2446557079575,
+    "end_group_occupancy_B": 86253131.09333333,
+    "restarted": 135,
+    "swap_flags": 4
+  },
+  "k24": {
+    "traffic_ratio_ci": [
+      0.03388404831688728,
+      0.032924340131622605,
+      0.034852629686888355
+    ],
+    "eligible": true,
+    "top1": 0.5523901773429346,
+    "decode_us_per_token": 1775.220095426015,
+    "end_group_occupancy_B": 86264763.73333333,
+    "restarted": 150,
+    "swap_flags": 1
+  },
+  "q4-k24": {
+    "traffic_ratio_ci": [
+      0.026001776066295883,
+      0.025397769091281365,
+      0.02661802064824356
+    ],
+    "eligible": true,
+    "top1": 0.5446097099959275,
+    "decode_us_per_token": 2352.7566466203766,
+    "end_group_occupancy_B": 86200784.21333334,
+    "restarted": 143,
+    "swap_flags": 1
+  },
+  "joint-q8-k6": {
+    "traffic_ratio_ci": [
+      0.035094334027680654,
+      0.03434090272694676,
+      0.03593147981440855
+    ],
+    "eligible": true,
+    "top1": 0.5651496779347679,
+    "decode_us_per_token": 1852.7979749526821,
+    "end_group_occupancy_B": 86207993.17333333,
+    "restarted": 155,
+    "swap_flags": 4
+  },
+  "joint-q8-k12": {
+    "traffic_ratio_ci": [
+      0.0367653655834052,
+      0.03590291282195444,
+      0.03772903069815644
+    ],
+    "eligible": true,
+    "top1": 0.5639198994537209,
+    "decode_us_per_token": 2739.5974997436892,
+    "end_group_occupancy_B": 86225278.29333334,
+    "restarted": 96,
+    "swap_flags": 15
+  },
+  "joint-q8-k18": {
+    "traffic_ratio_ci": [
+      0.03415887731543113,
+      0.033306506449257395,
+      0.03507501859126511
+    ],
+    "eligible": true,
+    "top1": 0.5648518423466924,
+    "decode_us_per_token": 1958.4774360540016,
+    "end_group_occupancy_B": 85992024.74666667,
+    "restarted": 127,
+    "swap_flags": 20
+  },
+  "joint-q8-k24": {
+    "traffic_ratio_ci": [
+      0.033290109291026965,
+      0.03215461027425275,
+      0.034424684081140564
+    ],
+    "eligible": true,
+    "top1": 0.5682361841283126,
+    "decode_us_per_token": 1764.6753981154252,
+    "end_group_occupancy_B": 85948416,
+    "restarted": 144,
+    "swap_flags": 0
+  },
+  "joint-q4-k6": {
+    "traffic_ratio_ci": [
+      0.027972508035030194,
+      0.027128691843208864,
+      0.028886108134113127
+    ],
+    "eligible": true,
+    "top1": 0.5546665901684016,
+    "decode_us_per_token": 2220.2464597352105,
+    "end_group_occupancy_B": 85938885.97333333,
+    "restarted": 130,
+    "swap_flags": 9
+  },
+  "joint-q4-k12": {
+    "traffic_ratio_ci": [
+      0.026153497654301458,
+      0.02517532503426953,
+      0.0272010605547201
+    ],
+    "eligible": true,
+    "top1": 0.5560869569259317,
+    "decode_us_per_token": 3042.4179782050796,
+    "end_group_occupancy_B": 86226916.69333333,
+    "restarted": 129,
+    "swap_flags": 35
+  },
+  "joint-q4-k18": {
+    "traffic_ratio_ci": [
+      0.026948066930206422,
+      0.026169365121172166,
+      0.02781395973587122
+    ],
+    "eligible": true,
+    "top1": 0.5553616767122699,
+    "decode_us_per_token": 2174.8885591969492,
+    "end_group_occupancy_B": 86159032.32,
+    "restarted": 166,
+    "swap_flags": 7
+  },
+  "joint-q4-k24": {
+    "traffic_ratio_ci": [
+      0.027580891059411767,
+      0.026200225985832975,
+      0.029115266950646493
+    ],
+    "eligible": true,
+    "top1": 0.5588352882178559,
+    "decode_us_per_token": 2208.158487058387,
+    "end_group_occupancy_B": 86146034.34666666,
+    "restarted": 143,
+    "swap_flags": 4
+  }
+}

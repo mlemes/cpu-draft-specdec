@@ -1,5 +1,16 @@
 # Evidence ledger for the revised EMC² development paper
 
+## Later development evidence
+
+[V] The [December 18 results](../experiments/stage-b-distillation/b5-cache-behavior/results/followup-20261217/notes.md) are outside Tables 1–5. The 60-prompt prefix timings in the paper cannot predict the speedup for longer generations. The new client timer excludes counter reads and detokenization. The final 360 prompts were reused for the length comparison. Each row below uses its own target acquisition.
+
+| Evidence | Reference and result | Limit |
+|---|---|---|
+| [21 live conditions](../experiments/stage-b-distillation/b5-cache-behavior/results/followup-20261217/live.json) | Target 1,945.4 ms. Shared Q8 1,899.6 ms, balanced six-way Q8 1,910.2 ms. Exact 240/360 and 239/360. | [Fourteen banks](../experiments/stage-b-distillation/b5-cache-behavior/results/followup-20261217/routing.json) missed the coverage threshold. |
+| [Block lengths](../experiments/stage-b-distillation/b5-cache-behavior/results/followup-20261217/blocks.json) | Fresh target 1,944.8 ms. Two, four and six guesses gave 1.032×, 0.908× and 0.837×. | Two-guess 95% CI [0.995, 1.068]. All draft p95 times exceeded target-only. [Repeat sensitivity](../experiments/stage-b-distillation/b5-cache-behavior/results/followup-20261217/repeats.csv) matters. |
+
+[V] [Protocol and source map](../experiments/stage-b-distillation/b5-cache-behavior/followup.md#completed-results-and-export-map). The 25 validation probes measure group traffic. [U] No continuous-residency, semantic-quality or independent replication claim follows from these runs.
+
 ## Main study · progressive-20261216
 
 [V] The [development run](../experiments/stage-b-distillation/b5-cache-behavior/results/progressive-20261216/notes.md) finished December 17 at 02:38:28 UTC. Paths below use the [export directory](../experiments/stage-b-distillation/b5-cache-behavior/results/progressive-20261216/) unless stated otherwise. The [protocol](../experiments/stage-b-distillation/b5-cache-behavior/progressive.md) defines the experiment. `95ffedf` identifies the checkout with local changes at acquisition. Use artifact hashes to identify the actual files.

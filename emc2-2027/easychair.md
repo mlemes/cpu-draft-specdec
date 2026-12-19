@@ -7,7 +7,7 @@
 - [x] Both working PDFs compile with the unmodified AAAI style. Each fits the four-page main-text limit. The anonymous PDF passed the local identifier and font checks.
 - [ ] Confirm the workshop's review anonymity and extra fields in the authenticated form. [U] Its public instructions do not resolve them. [AAAI main-conference submission rules](https://aaai.org/conference/aaai/aaai-27/submission-instructions/) require anonymous review. Use the locally built `preview/review.pdf` if applicable. The named copy is a preprint proof.
 - [ ] Confirm the byline, affiliation and corresponding author details. Use the exact title and abstract in the author-approved PDF. The canonical prose is [author-prose.tex](author-prose.tex).
-- [ ] Check the [later development evidence](evidence-ledger.md#later-development-evidence) when reviewing the abstract and conclusion. Keep the 64-token prefix ratios scoped to their original prompts.
+- [ ] Check the [current evidence map](evidence-ledger.md#current-paper) when reviewing the abstract and conclusion. Keep the 64-token prefix ratios scoped to their original prompts.
 - [ ] Review the disclosure, evidence, overlap with previous writing and duplicate-submission policy. Keep identifying sources, the named preprint and the evidence ledger out of any anonymous upload. Public preprint availability can affect anonymity.
 - [ ] Address the [project publication gate](../docs/proposal.md#design-change-2026-11-27-second-evaluation-pass-under-ml-referee-planned) before publication. [V] Proceedings archiving is optional under the CFP. [U] The author's preference is unconfirmed.
 - [ ] After author approval, verify the final PDF and page count. No workshop submission or archival decision has been made.

@@ -2,7 +2,7 @@
 
 [V] **Complete.** [Specialist and length results](results/followup-20261217/notes.md) · [All workloads](results/followup-20261217/workloads.csv) · [Evidence map](#completed-results-and-export-map). The 21-condition study and the separate block comparison used the same 360 prompts. Neither study found a draft that matched all target outputs.
 
-[V] This is a separate development run. The original [22 screens and 60-prompt results](results/progressive-20261216/notes.md) are frozen. The manuscript reports their fixed-length timings and the diagnostic replay below. The new training and evaluation must stay separate from those numbers.
+[V] This is a separate development run. The original [22 screens and 60-prompt results](results/progressive-20261216/notes.md) are frozen. The [revised manuscript](../../../emc2-2027/preview/paper.pdf) reports the 360-prompt comparisons. It uses the earlier fixed-length timings and diagnostic replay below only to discuss limitations.
 
 ## What the original run supports
 

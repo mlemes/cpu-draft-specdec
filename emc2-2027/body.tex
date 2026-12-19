@@ -30,12 +30,13 @@ store multiple sets of weights and select one per request.
 This could improve proposals without increasing the number
 of active layers, at the expense of routing and weight copies.
 
-We study both decisions with a single local client. Our
-primary experiment pairs a shared student with a routed
-one at the same active tensor budget. A separate HTTP
-experiment tests how changing proposal length interacts
-with the workload. We distinguish measured observations
-[V], layout estimates [E] and open questions [U].
+We ask whether specialists repay that expense and how
+many tokens a single draft should propose. We measure
+these choices separately, with an independently timed
+target-only baseline for each study. Repeating the same
+four-guess configuration in both studies gives us a check
+on timing stability. We distinguish observations [V],
+layout estimates [E] and open questions [U].
 
 \subsection{Related Work}
 Speculative sampling can preserve a target distribution
@@ -75,17 +76,49 @@ but scores a reduced vocabulary, related to FR-Spec
 special IDs and frequent training responses. A map restores
 target IDs. The verifier can emit an omitted token.
 
-Each student trains for four epochs on hard greedy labels
-from the GPU target. We then adapt only the final $L$
-feed-forward networks (FFNs) for two more epochs, using
-AdamW at learning rates $3\cdot10^{-4}$ and $1.5\cdot10^{-4}$
-in the two phases. The shared control adapts on all prompts.
-With $K$ specialists we fit spherical $k$-means to training
-prompt TF-IDF vectors and adapt one copy of the FFN
-suffix per cluster on its assigned examples. At inference
-we choose one cluster for the whole request. A route change
-copies its quantized matrices into the same CPU slots.
-Attention and the rest of the student remain shared.
+We compare two draft profiles. Q8 uses Q8\_0 with
+feed-forward width 1,536. Q4 uses Q4\_K\_M with width
+3,072. Excluding the input embedding, they activate
+53.0M and 81.3M parameters respectively. [E] Counting
+packed tensors, the ID map and one embedding row gives
+56.93 and 53.24 decimal MB per token, excluding attention
+state, scratch and routing. Width and quantization change
+together in this live comparison.
+
+\paragraph{One suffix per request.}
+[V] Each profile trains for four epochs on the same
+6,378 examples with one million distinct supervised answer
+positions. The GPU target supplies hard greedy labels,
+capped at 192 tokens per example. We adapt only the last
+six feed-forward networks (FFNs) for two further epochs.
+AdamW uses learning rates $3\cdot10^{-4}$ for base training
+and $1.5\cdot10^{-4}$ for adaptation. We quantize after
+training. The shared draft adapts one suffix on all examples.
+Each bank of $K$ specialists divides the same two million
+position visits among $K$ copies of that suffix. A change of
+route copies the selected matrices into the same CPU slots.
+All attention layers remain shared.
+
+For independent training we fit spherical $k$-means to
+training prompt TF-IDF vectors. To balance exposure we
+assign confident examples first to their nearest center
+with remaining token budget, keeping examples intact.
+At inference we choose the nearest center without quotas.
+With six experts, balancing moved 1,635 training examples.
+The actual counts ranged from 166,371 to 166,856
+answer positions per expert per epoch.
+
+For joint training a linear router transforms the same
+centroid scores. We sample one expert per example from
+a mixture of 80\% router probabilities and 20\% uniform
+exploration. The selected suffix learns from the labels.
+A score-function update trains the router on the selected
+expert's loss relative to the previous window's average,
+using up to 256 examples per update. Router AdamW uses
+learning rate 0.03 and zero weight decay. Inference takes the
+highest score with no exploration. Routing and training
+exposure can both change, so this compares the complete
+procedures.
 
 \paragraph{Twelve development workloads.}
 We derive chat, instruction following, summarization,
@@ -100,224 +133,215 @@ tasks with recurring instructions. A router can learn those
 instructions without recognizing the underlying subject.
 
 Training records span May through December 2025.
-Separate 2026 sets
-supply five prompts per workload for selection and five for
-final comparison. We separate source groups and screen for
-overlapping material and repeated answers. Held-out answers
-inform exclusion checks. [U] Dates identify new events and
-cannot rule out prior publication of related text or facts.
-The study is a development evaluation, without independent
-sealing or a score for semantic correctness.
+Separate 2026 validation and final sets each contain 30
+prompts per workload, ten per instruction variant. We
+exclude overlapping source groups and screen normalized
+material, near duplicates and repeated finance dates.
+The answer screen flagged no target answers duplicated
+in training. [U] Record dates cannot establish when every
+passage became public. Source families and wording recur
+across splits. Partial results informed later comparisons
+on the same prompts. These are development sets.
 
-\section{Selection and Cache Measurements}
-[V] We count distinct supervised token positions, excluding
-prompt tokens, padding and repeated epochs. Nested budgets
-of 10K, 100K and 1M use 71, 639 and 6,378 examples.
-Workload budgets differ by at most one token. We shorten
-only the last answer per workload. Training answers are
-capped at 192 tokens and evaluation answers at 64.
+\section{Measurement Protocol}
+\paragraph{Validation and memory traffic.}
+[V] Teacher-forced top-1 measures how often the draft's
+first choice matches the next target ID given the reference
+prefix. We average each prompt's match fraction over up to
+64 positions, then average over the 360 validation prompts.
+We also run six frozen controls before adaptation. At fixed
+width 1,536 and weights, Q8\_0, Q6\_K and Q4\_K\_M
+score 55.13\%, 55.13\% and 54.91\% respectively.
 
-\ScreenTable
-We first screen nine precision, width and data combinations
-with one adapted FFN (Table~\ref{tab:screen}). Width and
-precision vary together, so their separate effects cannot
-be inferred. We retain the profile with the highest average
-fraction of target tokens predicted correctly given the
-reference prefix. We then cross $K\in\{1,6,12,24\}$ with
-$L\in\{1,6,12\}$ at that profile, reusing its first control.
-We advance the highest-scoring multi-specialist bank for a
-routing comparison, even if a shared model scores higher.
+We disable simultaneous multithreading, pin six physical
+cores, set the performance
+governor and allocate 14 of 16 L3 ways (84\,MiB) to the
+worker. The CPU probe replays a subset of 36 validation
+prompts at four ways (24\,MiB). Background tasks use disjoint
+ways. We measure decode bytes per token for the resource
+control group using memory bandwidth monitoring (MBM).
+We compare the same 36 prompts at both allocations in
+five repeats. A configuration passes if its estimated
+five-row tensor footprint fits 84\,MiB and the upper 95\%
+bound on the 14-way to four-way traffic ratio is below one.
 
-We also train a bank on fixed workload pairs. A two-layer
-prompt classifier predicts those assignments. Access to the
-true workload supplies a diagnostic control. Only clustering
-and predicted routing compete for the final comparison.
-This yields 22 distinct validation configurations. For each
-of the 11 multi-specialist cases we also shuffle assignments
-among prompts while keeping route counts fixed.
+All 25 configurations passed. The shared Q8 traffic ratio
+was 0.0334 [0.0326, 0.0341] and the balanced six-expert
+Q8 ratio was 0.0350 [0.0343, 0.0357]. Both benefit from
+capacity in this probe. [U] The group counters cannot
+identify individual resident weights. The five-row estimate
+does not cover every possible six-guess block.
 
-\paragraph{What fits.}
-[E] The selected Q8\_0 draft has 52,968,960 parameters
-outside the input embedding. Its tensors occupy 139.59 MB.
-Counting one embedding row, the output map and remaining
-tensors gives 56.93 MB per token. One six-layer suffix is
-15.04 MB within that footprint. The six stored alternatives
-add a 90.24 MB bank in RAM. These estimates exclude activations and cache state.
+\paragraph{Live timing.}
+[V] Each greedy request starts with a fresh prefix and a
+2,048-token context. Generation ends at a stop token or
+256 output tokens. The local client timer runs from route
+selection to receipt of IDs via a synchronous pipe. It
+includes tokenization, weight copies, prefill, CPU drafting,
+GPU verification and rollback. It excludes worker startup,
+recovery, counter reads and detokenization. An unavailable
+counter does not invalidate the timing.
+
+Each condition has five repeats of the same 360 prompts,
+excluding one first call per repeat. We shuffle prompts
+within repeats with seed 1234 and pair by repeat and
+prompt. Speedup divides mean target-only time by mean
+assisted time. We report empirical p95 over warm calls.
+Paired 95\% percentile intervals resample prompt IDs
+10,000 times with seed zero, keeping repeats together.
+They describe prompt variation conditional on the run.
+They exclude retraining and host variability and have no
+adjustment for multiple comparisons.
+
+[V] A prompt counts as exact only if every repeat reproduces
+both the same-repeat target IDs and termination. Acceptance
+divides accepted guesses by actual proposals. A stop or the
+output cap can shorten a block. Acceptance and validation
+top-1 cannot certify the returned sequence.
+
+\section{Do Specialists Help?}
+\LiveTable
+[V] The specialist study fixes the maximum at four guesses.
+We first run five conditions in randomized order within
+repeats (Table~\ref{tab:live}). These five use the GPU target alone
+or a Q8 draft. The original bank uses
+natural clusters. The balanced bank redistributes training
+examples. The shuffled control permutes the balanced
+bank's routes, preserving the histogram and weights.
+The shared and balanced suffix files have SHA-256 prefixes
+6b26c178b84b and d64abb92093d. Both use base 425c6ffb9fd1.
+
+The shared draft achieved $1.024\times$ [1.004, 1.046]
+and the balanced bank $1.018\times$ [0.996, 1.042].
+Their direct shared-to-balanced time ratio was 0.994
+[0.985, 1.003]. Shuffled routing took 1.020 [1.009, 1.031]
+times as long as balanced routing. This suggests that
+assignment mattered within the bank. It offers no clear
+reason to store six suffixes in place of one. Both drafts
+increased p95 by over 300 ms. Shared prefill rose from
+56 to 87 ms while decode fell from 1,889 to 1,812 ms.
+The balanced bank accepted 22.10\% of guesses versus
+21.92\% with sharing, yet matched one fewer prompt.
+None of the 20 draft conditions in this study passed the
+exact test on all 360 prompts.
 
 \BankTable
-\paragraph{Capacity test.}
-[V] We disable SMT, pin threads to cores 0--5 under the
-performance governor and reserve two of sixteen L3 ways
-for other processes. Using Linux resctrl we allocate 14 ways
-(84\,MiB) or four (24\,MiB) to the CPU probe. We measure
-group memory bandwidth monitoring (MBM) byte deltas
-per decoded token and end-of-decode cache occupancy.
-Each of five repeats starts with a separate first request
-at each allocation, followed by the warm series. We use all 60 validation prompts at 14 ways
-and the same one per workload at both allocations for
-the paired traffic comparison.
+\paragraph{Expert count and training.}
+The extension runs 16 more conditions in randomized order
+within each repeat using the original target measurements
+and prompt order. Table~\ref{tab:bank} includes these
+conditions and the earlier shared and balanced Q8 controls.
+At six independent experts, validation top-1 changed by
+$+0.42$ percentage points from shared Q4 and by $-0.42$
+from shared Q8. The difference of gains was $+0.84$
+points [0.28, 1.38]. The wider Q4 bank still trailed shared
+Q8 in both validation agreement and mean request time.
 
-Eligibility requires a layout estimate of at most 84\,MiB and
-a 95\% upper confidence bound below one for the ratio
-of mean MBM bytes per token at 14 versus four ways.
-All 22 passed. For six adapted FFNs this ratio was
-0.034 [0.033, 0.035] with the shared model and
-0.036 [0.034, 0.038] with six specialists. Both show much
-less group traffic under the larger allocation. Neither
-MBM nor occupancy identifies individual resident tensors.
+We require 30 distinct training examples per specialist.
+If any expert receives fewer than five validation requests,
+we treat the bank as diagnostic. Fourteen banks fell below
+that coverage threshold, including all eight joint banks.
+Joint training increased validation top-1 in seven of
+eight matched comparisons. For Q8 with 24 experts the
+gain was 1.58 points [1.26, 1.92]. Yet the joint router
+sent 287 of 360 final prompts to one expert and used
+only five experts. The independent-to-joint time ratio
+was 1.005 [0.993, 1.016]. The fastest observed mean
+therefore provides weak evidence for scaling the bank.
 
-\paragraph{Does the routing signal survive selection?}
-Table~\ref{tab:bank} shows that the shared 12-FFN control led at 86.59\%.
-Only nine of twelve and fourteen of twenty-four clusters
-received validation traffic. Four of the 24 clusters had just
-one training example each. This limits what the comparison
-can say about adequately trained specialists. Increasing the number of
-available specialists did not consistently raise agreement.
-The best clustered bank used six specialists and six FFNs.
-Its 86.20\% exceeded its shuffled control by 1.17 percentage
-points [0.52, 1.85]. Both workload-based selectors scored
-85.91\%. These comparisons are exploratory after selection.
-The final shared comparator has six adapted FFNs (86.33\%)
-to match the selected bank's depth.
+\section{How Many Guesses?}
+\LengthTable
+[V] We repeated the shared Q8 comparison, varying the
+maximum number of guesses $\gamma$ over two, four and
+six. We reacquired the target and all three conditions in
+shuffled order within each repeat. The test-set digest
+(3159426fcdef), shared weights and output cap stayed
+fixed. These 7,200 warm requests have their own baseline,
+separate from the 37,800 in the specialist study.
 
-\section{Live Generation on Held-Out Prompts}
-\LiveTable
-[V] We compare the GPU target alone, the matched shared
-draft, the selected bank and its shuffled routing control.
-Each greedy worker uses a 2,048-token context, up to four
-guesses per round and a fresh prefix per request. The shared and routed banks
-have SHA-256 prefixes 6b26c178b84b and a9d40986dd94.
-They use the same base draft (425c6ffb9fd1). We shuffle
-arm and prompt order with seed 1234. Each of five repeats
-uses the same 60 prompts in the same order across arms.
-We separate 20 first calls. All 1,200 warm calls returned
-64 tokens each. The five Python prompts asked for a copy
-of the input first. All five target outputs stopped inside
-that fixture. All five JSON objects were incomplete.
-These times measure fixed prefixes. Excluding all three
-earthquake workloads leaves 45 prompts and time ratios of
-$1.63\times$ (shared) and $1.62\times$ (routed).
-
-The client clock runs from route selection through receipt
-of token IDs over a synchronous local pipe. It includes
-tokenization, weight changes, prefill, a counter handshake,
-CPU drafting, GPU verification and rollback. It excludes
-worker startup and retry overhead. Prefill includes the first
-target prediction. We divide mean target-only client time
-by mean draft-assisted time. Intervals use 10,000 paired
-percentile bootstrap samples of prompt IDs (seed zero),
-holding five repeats together. They describe variation across
-the sampled prompts conditional on this run.
-
-\paragraph{Speed and agreement.}
-Both CPU drafts reduced mean time and empirical p95
-(Table~\ref{tab:live}). For the shared draft, mean prefill
-rose from 56 to 86 ms while generation fell from 826 to
-423 ms. The routed draft spent 89 ms on prefill and 424 ms
-on generation. Cluster selection itself averaged 0.23 ms.
-The direct shared-to-routed duration ratio was
-0.991 [0.975, 1.008]. The shuffled-to-routed ratio was
-1.008 [0.987, 1.030]. The small differences do not establish
-a live latency benefit from choosing the learned route.
-
-The shared and routed drafts had 68.8\% and 68.5\% of
-proposals accepted. Each reproduced the same-repeat target
-sequence on 250 of 300 requests. Outputs within each arm
-were stable across repeats, so this represents 50 of 60
-distinct prompts. In Portuguese finance only two of five
-matched with the routed draft despite a $2.02\times$ time
-ratio. Acceptance is a property of proposed tokens. It
-cannot certify the final sequence.
-
-\paragraph{First disagreements.}
-The two drafts returned identical IDs to each other on all
-60 prompts. Restricting the time ratios to the 50 exact
-prompts gives $1.74\times$ shared and $1.72\times$ routed.
-Both exclusions are descriptive and change the task mix.
-
-[V] For each draft we replayed the ten first differences
-from repeat one. We rebuilt the target cache sequentially
-through the prefix before the disputed block, then compared
-single-token calls with the recorded verification block at
-the same output position. All ten sequential choices matched
-the original reference. The block alone reproduced the live
-choice in five shared and four routed cases. Earlier execution
-history may matter in the rest. [U] We cannot attribute
-the disagreements to a specific kernel or rollback error.
+Two guesses took 0.879 [0.830, 0.930] times the four-guess
+mean. Six took 1.084 [1.025, 1.145] times that mean.
+The two-guess speedup against the GPU alone was
+$1.032\times$ [0.995, 1.068]. Its mean fell by 61 ms
+while p95 rose by 37 ms (Table~\ref{tab:length}).
+With two guesses the draft spent 92 ms in prefill and
+1,791 ms in decode, compared with 56 and 1,888 ms
+for the GPU alone. Increasing the maximum from two to
+six more than halved the fraction of proposals accepted.
 
 \WorkloadTable
-Table~\ref{tab:workload} shows the risk of pooling workload
-results. For example, English finance had the largest
-routed speedup, yet one of its five outputs diverged.
-Portuguese finance had three divergences. The two tasks
-use different data and calculations, so their contrast
-cannot isolate a language effect.
+\paragraph{Workload and tail latency.}
+The aggregate hides opposing responses to longer blocks
+(Table~\ref{tab:workload}). For JSON, all three lengths
+reproduced the target on every prompt. Six guesses gave
+the largest mean speedup, yet JSON p95 rose from 1,286
+to 1,850 ms. Four guesses gave a smaller mean speedup
+and a lower p95 of 1,080 ms. In Python all three lengths
+slowed the client. English and Portuguese finance even
+fell on opposite sides of parity at two guesses. Their
+inputs and calculations differ, precluding a language
+effect estimate. These exploratory workload averages
+cannot validate a policy for routing new requests.
 
-\paragraph{Interruptions.}
-An unavailable counter invalidated the current attempt.
-We resumed from committed requests after worker restart
-and warmup. Of 1,200 warm observations, 316 immediately
-followed a restart (68 target, 89 shared, 77 routed and 82
-shuffled). Two shuffled requests recorded swap
-activity. Removing a prompt--repeat set if any arm had
-either flag left 100 matched sets across 50 prompts. Both
-drafts gave $1.72\times$ on this subset. This descriptive
-check changes the prompt mix and cannot remove all
-effects of interruption. The reported ratios exclude failed
-attempts and cannot predict sustained service throughput.
+\paragraph{Output agreement.}
+With two guesses, 123 prompts failed the exact test.
+For translation, a $1.12\times$ speedup accompanied only
+12 exact prompts out of 30. Across workloads the target
+averaged 143.6 output tokens and the two-guess condition
+143.7. The target reached the cap on 295 of 1,800 calls
+and the draft on 285. Restricting the ratio to the 237 exact
+prompts gives $1.036\times$ and changes the workload mix.
+We check JSON fields and Python syntax and signatures.
+[U] These checks do not establish semantic quality or
+explain the first token disagreement.
 
-\section{A Separate Workload Check}
-\TimingTable
-[V] The size of the gain depends on the measurement
-setting. In a separate localhost HTTP experiment we used
-the same target and a different frozen Q8\_0 student
-(f615c0d91900) distilled on 96M tokens with top-32 target
-scores. SMT was enabled, cache ways shared and other GPU
-clients present. We withdrew historical Hermes results
-\citep{hermes2024} after finding 91 of 100 requests with
-reference answers in the teacher input. We retained those
-weights and used a new JSON source. No normalized
-evaluation prefix or user turn matched the screened teacher
-inputs. This change cannot isolate the effect of leakage.
+\section{Limits of the Timing Evidence}
+[V] Four guesses went from $1.024\times$ in the specialist
+study to $0.908\times$ [0.861, 0.953] in the length study.
+The two target means differed by less than 1 ms. In the
+second study, four-guess repeat means ranged from 1,886
+to 2,408 ms. This range exceeds the differences
+between most banks. The system shared the desktop with
+development work, including software tests during the
+first study and large disk reads during the second.
 
-Each workload has 100 prompts from WikiText-103
-\citep{wikitext}, Portuguese Copom minutes \citep{copom},
-JSON Mode Verifiable \citep{jsonmode}, HumanEval
-\citep{humaneval}, GSM8K \citep{math} or translation of
-English passages into Brazilian Portuguese \citep{alice}.
-For each fixed block length we compare five warm repeats
-against the same server without a draft. Decoding is greedy
-with the same context and output cap as above. The client
-opens a fresh loopback connection per request and parses
-the response. Server time adds prefill and generation.
-Decode throughput averages individual rates, excluding
-the first token. HTTP and pipe ratios have different
-baselines, students and prompts.
+Dropping the third repeat from the specialist study, when
+testing overlapped one bank, reverses the shared and
+balanced speedup ordering (1.021 versus 1.030). Excluding
+a paired set whenever any condition recorded swap activity
+or a restart leaves just 311 of 1,800 sets across 21 conditions.
+The four-condition length study had no worker restarts.
+Excluding swap-affected sets leaves 1,252 sets with speedups
+of 1.110, 1.012 and 0.927 for two, four and six guesses.
+These subsets change the prompt mix. [U] Neither check
+isolates the cause of the timing variation.
 
-With six guesses, JSON reached $1.65\times$ decode
-throughput and $1.35\times$ client speedup. All 100 token
-sequences matched. Four versus six guesses gave a client
-duration ratio of 1.006 [0.989, 1.023]. English at two
-guesses gained 7\% in decode throughput but lost the gain
-after prefill. Only 45 of 100 English strings matched
-the target at this length. In a translation case at four
-guesses, the same string arose from two different token
-sequences. We therefore keep text comparisons separate
-from comparisons of IDs. On Copom at six guesses, mean client time
-fell by 59 ms while p95 rose by 105 ms. All three lengths
-slowed Python, math and translation. The five earthquake
-Python prompts in the pipe study gave $2.03\times$
-with routing. A task label alone is a poor deployment rule.
+\paragraph{An earlier fixed-prefix result.}
+[V] In an earlier 60-prompt comparison, shared Q8 achieved
+$1.73\times$ on fixed 64-token prefixes. The timer included
+a counter handshake and all five target JSON outputs
+were incomplete. The longer study changed both prompts
+and timing boundaries. That earlier result cannot estimate
+the effect of output length alone.
 
-\paragraph{Limits of these comparisons.}
-The six-workload study ran on a shared desktop. The
-twelve-workload study partitioned L3, but capacity control
-does not isolate the CPU scheduler or GPU. In particular,
-the restart analysis measures successful attempts and does
-not estimate time to finish a batch of requests under counter
-failures. The 60 prompts also reuse task templates, with
-only five examples per workload. A claim about an entire
-domain would require more varied independent requests.
+In that earlier study the shared draft matched 50 of 60
+target sequences. At each first disagreement we rebuilt
+the prefix before the disputed block by decoding one
+token at a time. Replaying the recorded verification block
+then reproduced the live choice in five of ten cases.
+Single-token replay matched the reference in all ten.
+[U] This observation motivates testing sensitivity to batch
+shape on the longer prompts. It cannot diagnose their
+disagreements.
+
+\paragraph{Limits of the cache evidence.}
+[V] In the length study, both counter boundaries were usable
+on 1,295, 1,324 and 1,326 of 1,800 requests for two, four
+and six guesses respectively. These readings include prefill.
+The traffic contrast reported above uses the separate,
+teacher-forced probe with validated counters. [U] Neither
+measurement isolates the effect of cache allocation on
+end-to-end latency.
 
 \section{Conclusion}
 \ConclusionText

@@ -1,32 +1,31 @@
 \newcommand{\AbstractText}{%
-On a consumer desktop, can a CPU draft speed up a GPU
-language model even when the two run sequentially? Does
-routing each prompt to a specialist help? We screened 22
-draft configurations on a Ryzen 5 5500X3D and RTX 3070.
-For 60 held-out development prompts across 12 workloads,
-a shared CPU draft reduced mean warm time for 64 tokens from
-883 to 510 ms ($1.73\times$). A six-specialist draft took
-515 ms ($1.71\times$). Each reproduced the target-only
-greedy token sequence on the same 50 prompts. Routing improved
-validation agreement over shuffled assignments but showed
-no clear latency advantage over the shared model. In a
-separate HTTP study, CPU drafting sped up structured JSON
-and slowed Python completion. The gains depend on the
-workload, and faster generation alone cannot establish
-greedy equivalence.}
+Can a CPU draft reduce latency when the GPU waits for its
+proposals? We tested a pruned Qwen3 draft on a Ryzen 5
+5500X3D and an RTX 3070 using 360 development prompts
+across 12 workloads. With four guesses, a shared draft
+averaged 1,900 ms per request and a balanced bank of six
+specialists averaged 1,910 ms. The target alone took
+1,945 ms. We found no clear latency advantage for the bank. The shared and routed drafts
+reproduced greedy target IDs and termination on 240 and
+239 prompts, respectively.
+In a separate comparison of two, four and six guesses, two
+had the lowest mean time. Its speedup was $1.032\times$
+(95\% paired interval 0.995--1.068), its 95th-percentile
+latency increased, and it matched the target on 237 of
+360 prompts across all five repeats.
+Four guesses fell below parity in this second comparison.
+The timing variation and output differences limit the case
+for deploying sequential CPU drafting on this desktop.}
 
 \newcommand{\ConclusionText}{%
-On this desktop the shared draft delivered the clearest
-tradeoff. It saved 372 ms per warm 64-token request on this
-mix and returned the same IDs as the selected bank on every
-prompt with just one set of feed-forward weights.
-The cache allocation experiment supports a benefit from
-more cache capacity for both models. It provides no
-evidence that specialization is necessary for that benefit.
-
-For an application requiring exact greedy reproduction, ten
-mismatching prompts are a reason to withhold deployment.
-Use the target alone for that requirement. Batch shape
-accounted for some first differences in replay. [U] The
-remaining disagreements, completion quality and transfer to
-independent prompts remain open.}
+The shared draft is the simpler reference for further
+experiments. Balancing six specialists did not establish a
+latency benefit over sharing, and larger banks often left
+experts unused. Two guesses reduced mean time relative
+to four in the length study. The interval for two guesses
+against the GPU alone included parity. Even the sign of the four-guess gain
+changed between runs. For exact greedy reproduction we
+would retain the target alone. The next step is to isolate
+the first differing target decision on the longer requests
+and repeat the paired timings on independently sealed
+prompts under tighter control of background activity.}

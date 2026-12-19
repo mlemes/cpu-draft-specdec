@@ -2,7 +2,7 @@
 
 [V] **Development results · December 18, 2026.** On a Ryzen 5 5500X3D and RTX 3070, the shared Q8 draft and the balanced six-specialist bank had similar mean latency. Two guesses gave the lowest mean latency in the separate block-length study. **No draft matched the GPU target on all 360 prompts.** Use the target alone when exact greedy output matters.
 
-[Full results](experiments/stage-b-distillation/b5-cache-behavior/results/followup-20261217/notes.md) · [Workloads](experiments/stage-b-distillation/b5-cache-behavior/results/followup-20261217/workloads.csv) · [Experiment plan](docs/XP-plan.md) · [Protocol](experiments/stage-b-distillation/b5-cache-behavior/followup.md) · [Private development dataset](https://huggingface.co/datasets/mlemes/cpu-draft-specdec-fresh12)
+[Revised EMC² paper](emc2-2027/preview/paper.pdf) · [Source and evidence](emc2-2027/README.md) · [Full results](experiments/stage-b-distillation/b5-cache-behavior/results/followup-20261217/notes.md) · [Workloads](experiments/stage-b-distillation/b5-cache-behavior/results/followup-20261217/workloads.csv) · [Experiment plan](docs/XP-plan.md) · [Protocol](experiments/stage-b-distillation/b5-cache-behavior/followup.md) · [Private development dataset](https://huggingface.co/datasets/mlemes/cpu-draft-specdec-fresh12)
 
 ## Pruned Qwen3 draft on 360 prompts
 
@@ -22,9 +22,9 @@
 
 [V] The two-guess interval includes parity and its p95 exceeded the target's. Four guesses produced different timings across acquisitions. See [repeat means](experiments/stage-b-distillation/b5-cache-behavior/results/followup-20261217/repeats.csv) for variation and [the block comparison](experiments/stage-b-distillation/b5-cache-behavior/results/followup-20261217/notes.md#two-four-and-six-guesses) for swap sensitivity. JSON benefited at every length on these prompts. Six guesses slowed chat, Python and both legal workloads. [U] A general routing policy and task quality remain unverified.
 
-## Earlier 60-prompt study in the EMC² draft
+## Earlier 60-prompt study
 
-[Work-in-progress paper](emc2-2027/preview/paper.pdf) · [Source and audit](emc2-2027/README.md) · [Original results](experiments/stage-b-distillation/b5-cache-behavior/results/progressive-20261216/notes.md) · [Protocol](experiments/stage-b-distillation/b5-cache-behavior/progressive.md)
+[Original results](experiments/stage-b-distillation/b5-cache-behavior/results/progressive-20261216/notes.md) · [Protocol](experiments/stage-b-distillation/b5-cache-behavior/progressive.md)
 
 [V] **[Review and follow-up](experiments/stage-b-distillation/b5-cache-behavior/followup.md)** · The original numbers measure 64-token prefixes. The five Python fixtures and five JSON objects were incomplete. Both main drafts returned identical IDs to each other. Replaying the final verification block reproduced five shared and four routed disagreements on sequential history. The later study uses a fresh target baseline and allows longer answers.
 

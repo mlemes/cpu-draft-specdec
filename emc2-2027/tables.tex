@@ -1,56 +1,22 @@
-% Rows are produced by audit.py from the complete paired observations.
-\input{numbers}
-\newcommand{\TimingTable}{%
-\begin{table}[t]
-\centering
-\begin{tabular}{@{}lrrrr@{}}
-\hline
-Workload & $\gamma$ & Decode & Server & Client [95\% CI]\\
-\hline
-\TimingRows
-\hline
-\end{tabular}
-\caption{HTTP study. Warm CPU draft speedups over GPU target alone.
-Decode compares mean generation rates. Server and client compare
-total durations. Intervals resample prompt IDs with all five repeats.}
-\label{tab:time}
-\end{table}}
-
-
-\newcommand{\ScreenTable}{%
-\begin{table}[t]
-\centering
-\begin{tabular}{@{}lrrrr@{}}
-\hline
-Precision & FFN width & 10K & 100K & 1M\\
-\hline
-Q4\_K\_M & 3,072 & 12.86 & 60.91 & 85.44\\
-Q6\_K & 2,048 & 28.31 & 64.19 & 80.70\\
-Q8\_0 & 1,536 & 17.84 & 63.57 & 85.83\\
-\hline
-\end{tabular}
-\caption{Mean validation top-1 agreement (\%) with one
-adapted FFN. Columns count supervised positions. Each
-prediction conditions on the target prefix.}
-\label{tab:screen}
-\end{table}}
-
 \newcommand{\LiveTable}{%
 \begin{table}[t]
 \centering
-\begin{tabular}{@{}lrrlr@{}}
+\begin{tabular}{@{}lrrrr@{}}
 \hline
-Arm & Mean & p95 & Speedup [95\% CI] & IDs\\
+Condition & Mean & p95 & Speedup & Exact \\
 \hline
-Target & 883 & 905 & 1.00 & 60\\
-Shared & 510 & 728 & 1.73 [1.64, 1.82] & 50\\
-Routed & 515 & 728 & 1.71 [1.63, 1.80] & 50\\
-Shuffled & 519 & 736 & 1.70 [1.61, 1.80] & 49\\
+Target only & 1945 & 3433 & 1.000 & 360 \\
+Shared & 1900 & 3733 & 1.024 & 240 \\
+Balanced & 1910 & 3764 & 1.018 & 239 \\
+Original & 2003 & 3936 & 0.971 & 239 \\
+Shuffled & 1949 & 3900 & 0.998 & 236 \\
 \hline
 \end{tabular}
-\caption{Local pipe study. Warm client time in milliseconds
-over 300 calls per arm. The last column counts exact token
-sequence matches among 60 distinct prompts.}
+\caption{Specialist study, four guesses. Each row has 1,800
+warm calls. Times are local client milliseconds. Speedup
+divides target mean by row mean. Exact counts prompts
+out of 360 matching IDs and termination in all five repeats.
+The three routed controls use six Q8 specialists each.}
 \label{tab:live}
 \end{table}}
 
@@ -59,44 +25,82 @@ sequence matches among 60 distinct prompts.}
 \centering
 \begin{tabular}{@{}lrrrr@{}}
 \hline
-& & \multicolumn{3}{c}{Adapted FFNs}\\
-Bank size & Used & 1 & 6 & 12\\
+Training & Used/$K$ & Top-1 & Mean & Exact \\
 \hline
-1 (shared) & 1 & 85.83 & 86.33 & 86.59\\
-6 & 6 & 85.94 & 86.20 & 85.78\\
-12 & 9 & 85.99 & 85.83 & 86.07\\
-24 & 14 & 85.78 & 85.96 & 85.62\\
+Q8 Shared & 1/1 & 56.55 & 1900 & 240 \\
+Q8 Indep. & 6/6 & 56.13 & 1910 & 239 \\
+Q8 Indep.$^{\dagger}$ & 10/12 & 55.55 & 1876 & 241 \\
+Q8 Indep.$^{\dagger}$ & 12/18 & 55.52 & 1876 & 240 \\
+Q8 Indep.$^{\dagger}$ & 15/24 & 55.24 & 1874 & 241 \\
+Q8 Joint$^{\dagger}$ & 5/6 & 56.51 & 1916 & 238 \\
+Q8 Joint$^{\dagger}$ & 9/12 & 56.39 & 1888 & 236 \\
+Q8 Joint$^{\dagger}$ & 7/18 & 56.49 & 1883 & 240 \\
+Q8 Joint$^{\dagger}$ & 5/24 & 56.82 & 1866 & 241 \\
+\hline
+Q4 Shared & 1/1 & 55.06 & 1966 & 236 \\
+Q4 Indep. & 6/6 & 55.47 & 1967 & 238 \\
+Q4 Indep.$^{\dagger}$ & 10/12 & 54.94 & 1972 & 239 \\
+Q4 Indep.$^{\dagger}$ & 12/18 & 54.70 & 1996 & 238 \\
+Q4 Indep.$^{\dagger}$ & 15/24 & 54.46 & 2153 & 237 \\
+Q4 Joint$^{\dagger}$ & 3/6 & 55.47 & 1955 & 238 \\
+Q4 Joint$^{\dagger}$ & 10/12 & 55.61 & 1955 & 240 \\
+Q4 Joint$^{\dagger}$ & 9/18 & 55.54 & 1957 & 236 \\
+Q4 Joint$^{\dagger}$ & 10/24 & 55.88 & 2106 & 239 \\
 \hline
 \end{tabular}
-\caption{Validation agreement (\%) at Q8\_0 and 1M positions.
-Used counts distinct routes taken by the 60 prompts. All
-multi-specialist rows use prompt clustering.}
+\caption{Four-guess study. Used counts distinct experts
+selected on the 360 final prompts in repeat one. Top-1 is
+teacher-forced validation agreement (\%). Mean and exact
+use Table~\ref{tab:live}'s definitions. $\dagger$ marks banks
+with fewer than five validation prompts for at least one
+expert. These rows are diagnostic only.}
 \label{tab:bank}
+\end{table}}
+
+\newcommand{\LengthTable}{%
+\begin{table}[t]
+\centering
+\begin{tabular}{@{}lrrrrr@{}}
+\hline
+$\gamma$ & Mean & p95 & Speedup & Acc. & Exact \\
+\hline
+GPU & 1945 & 3432 & 1.000 & --- & 360 \\
+2 & 1884 & 3470 & 1.032 & 34.2 & 237 \\
+4 & 2143 & 4203 & 0.908 & 21.9 & 240 \\
+6 & 2324 & 4640 & 0.837 & 15.8 & 240 \\
+\hline
+\end{tabular}
+\caption{Block-length study. Each maximum $\gamma$ uses
+the shared Q8 draft. GPU is the fresh target-only baseline.
+Acc. is the percentage of proposed tokens accepted.
+Timing and exact counts follow Table~\ref{tab:live}.}
+\label{tab:length}
 \end{table}}
 
 \newcommand{\WorkloadTable}{%
 \begin{table}[t]
 \centering
-\begin{tabular}{@{}lrrr@{}}
+\begin{tabular}{@{}lrrrr@{}}
 \hline
-Workload & Shared & Routed & Exact\\
+Workload & $\gamma{=}2$ & $\gamma{=}4$ & $\gamma{=}6$ & Exact (2) \\
 \hline
-Chat & 1.30 & 1.33 & 3/5 \\
-Instruction & 1.58 & 1.56 & 4/5 \\
-Summary & 1.40 & 1.39 & 5/5 \\
-Question answering & 1.55 & 1.59 & 3/5 \\
-Translation & 1.48 & 1.46 & 5/5 \\
-JSON & 2.14 & 2.11 & 5/5 \\
-Arithmetic & 2.08 & 2.04 & 5/5 \\
-Python & 2.13 & 2.03 & 5/5 \\
-Finance (EN) & 2.12 & 2.23 & 4/5 \\
-Finance (PT) & 2.10 & 2.02 & 2/5 \\
-Law (EN) & 1.69 & 1.60 & 5/5 \\
-Law (PT) & 1.86 & 1.83 & 4/5 \\
+Chat & 0.94 & 0.65 & 0.75 & 15 \\
+Instruction & 1.01 & 0.91 & 0.78 & 21 \\
+Summary & 0.83 & 0.98 & 0.85 & 19 \\
+QA & 1.12 & 0.88 & 1.02 & 22 \\
+Translation & 1.12 & 1.06 & 0.89 & 12 \\
+JSON & 1.24 & 1.27 & 1.30 & 30 \\
+Arithmetic & 1.17 & 1.07 & 0.89 & 22 \\
+Python & 0.97 & 0.82 & 0.63 & 26 \\
+Finance (EN) & 0.93 & 0.82 & 0.77 & 22 \\
+Finance (PT) & 1.11 & 1.03 & 0.93 & 18 \\
+Law (EN) & 0.99 & 0.87 & 0.77 & 17 \\
+Law (PT) & 1.04 & 0.85 & 0.82 & 13 \\
 \hline
 \end{tabular}
-\caption{Local pipe speedups versus target-only per workload.
-Each ratio uses 25 paired calls. Exact counts distinct
-prompts with identical routed and target-only token IDs.}
+\caption{Block-length study. Each speedup compares 150
+warm requests against the corresponding GPU-only
+requests. Exact (2) counts prompts out of 30 matching
+across all five repeats with two guesses.}
 \label{tab:workload}
 \end{table}}
